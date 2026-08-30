@@ -14,19 +14,34 @@ at source time is a file in the wrong place.
 
 | File | Holds | First needed |
 |:--|:--|:--|
-| `baselines.R`     | `swiss_roll()`, `s_curve()`, `severed_sphere()` | Ch 11 |
+| `artefacts.R`     | `read_run()`, `write_run()`, `provenance()`, `run_digest()` | Ch 4 |
+| `baselines.R`     | `swiss_roll()`, `s_curve()`, `severed_sphere()`, `short_circuit_index()`, `non_planarity()` | Ch 11 |
 | `constants.R`     | θ grid, sample sizes, palette option, tolerances | Ch 3 |
 | `constructions.R` | product and lift constructions, irreducible-loss bound | Ch 8 |
 | `folding.R`       | `fold()`, the ambient embedding, `crease_assignment()`, `branch_gap()`, `facet_gap()` | Ch 2 |
 | `figure-export.R` | geometry for the interactive figures, with isometry asserted | Ch 1 |
 | `metrics.R`       | Procrustes RMSE, $Q_{NX}$, T/C/kNN, `reference_dist()`, `metric_floor()` | Ch 4 |
-| `methods.R`       | the embedding registry — nine methods | Ch 4 |
-| `patterns.R`      | `miura_ori()`, `yoshimura()`, `waterbomb()` | Ch 2 |
+| `methods.R`       | the embedding registry — eight methods, plus the autoencoder declared unavailable | Ch 4 |
+| `patterns.R`      | `miura_ori()`; `yoshimura()` builds but does not fold, `waterbomb()` stops | Ch 2 |
 | `plotting.R`      | crease-pattern and embedding plots | Ch 2 |
 | `sampling.R`      | `sample_manifold()`, noise models, `boundary=` | Ch 3 |
 
 Tests live in `tests/testthat/` and run in CI via
 `.github/workflows/helpers.yml`.
+
+## Reading an artefact
+
+Every chapter from 4 onward opens with a `read_run()` of a committed `.rds` and
+the digest the chapter was written against:
+
+```r
+grid <- read_run("data/processed/benchmark-grid.rds", "3f0c1ad2e8b4c9d1")
+```
+
+It refuses an artefact with no provenance, one written by a `--quick` run, and
+one whose numbers are not the numbers the prose around the call was read off.
+The digest ignores the provenance block, so re-running a producer and reproducing
+its results does not fire it.
 
 ## The object contract
 
@@ -35,14 +50,18 @@ class attribute — no S4, no R6, no S7. Every field below is required.
 
 ### `crease_pattern` — a flat, unfolded crease pattern
 
-Returned by `miura_ori()`, `yoshimura()`, `waterbomb()`.
+Returned by `miura_ori()`. `yoshimura()` returns one too — the flat pattern is
+valid and Chapter 8 discusses it — but `fold()` refuses it (PLAN.md R1-1), and
+`waterbomb()` stops (PLAN.md E2). **The book ships one family that folds.** No
+registry may name a family that cannot be built and folded, and
+`scripts/check-artefact-producers.R` enforces that rather than restating it.
 
 ```
 list(
   vertices = <V x 2 double>,   # coordinates in the unfolded plane, the chart U
   facets   = <list of integer vectors>,   # vertex indices, counter-clockwise
   creases  = <data.frame(i, j, assignment)>,  # assignment in "M", "V", "B"
-  family   = <"miura" | "yoshimura" | "waterbomb">,
+  family   = <"miura" | "yoshimura">,        # only "miura" folds
   params   = <named list of the generating parameters>
 )
 ```

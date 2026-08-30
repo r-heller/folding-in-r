@@ -448,6 +448,16 @@ diagnostic also found the Miura's labels had been assigned by a parity rule
 chosen to satisfy Maekawa and matched the actual folding on 36 of 60 creases;
 derived from the geometry they now satisfy Maekawa at 16 of 16.
 
+> **Corrected in Phase 18 — this closure was wrong, and wrongly evidenced.**
+> "They now satisfy Maekawa at 16 of 16" was true and proved nothing. So did the
+> parity labels it replaced, and so does the global inverse of either, because
+> |M - V| = 2 is invariant under swapping M with V. The derivation shipped here
+> ordered the two facets sharing a crease by facet index and the axis by the
+> crease's stored (i, j); both are arbitrary and each negates the sign, so the
+> new labels agreed with the geometry on exactly half the interior creases --
+> the same half-right as the rule they replaced, differently arranged. See
+> ROADMAP.md section 5 and the Phase 18 entry below.
+
 ### Other remediation in this phase
 
 - `irreducible_loss()` and `metric_floor()` were separate implementations of the
@@ -459,6 +469,14 @@ derived from the geometry they now satisfy Maekawa at 16 of 16.
   disconnection and returns NULL.
 - The E1 artefacts carry provenance, and `--quick` writes its own files rather
   than overwriting the evidence for the decision that changed the book's spine.
+
+  > **Half of this was false when written, and stayed false for four days.**
+  > `.e1_save()` landed here at `8640a2d`; the three artefacts on disk dated from
+  > `94833e7`, four days earlier, and nothing regenerated them. All three carried
+  > `attr(x, "provenance") == NULL` while this line and `CHAPTERS.md` both
+  > asserted otherwise. The `--quick` half was true. Regenerated in Phase 18,
+  > and `scripts/check-artefact-producers.R` now fails on any committed artefact
+  > without a provenance block carrying an `r_sha`.
 - `experiments/e2-waterbomb/*.R` could not run: every `source()` pointed at the
   pre-move directory.
 - The ambient contraction and the Swiss-roll chart defect now have producers in
@@ -519,3 +537,292 @@ no implementation, and `CHAPTERS.md` already gives Chapter 7 its own three
 artefacts. `torch` stays in the lockfile. The registry declares the method
 unavailable, `embed()` returns NULL before attempting anything, and the grid
 records the declared reason rather than dropping the row.
+
+## Phase 18 — trust repair
+
+`ROADMAP.md` is the status audit this phase works from: eight read-only audits at
+commit `85fe50a`, then adversarial verification of every S0/S1 finding, then
+synthesis. **19 findings went to verification; 2 were confirmed as stated and 17
+were downgraded or refuted** — several of the proposed fixes would have made
+things worse, and section 9 records them as things not to do. The phase order
+follows section 7.
+
+### The crease labels, and what "closed" has to mean
+
+The finding that reorders the plan. Phase 16 recorded the Miura's
+mountain/valley labels as fixed, on the evidence that the new derivation
+satisfies Maekawa at 16 of 16 interior vertices. It does. So does the parity rule
+it replaced, and so does the global inverse of either: **|M − V| = 2 is invariant
+under swapping M with V**, so it cannot discriminate between a labelling and its
+opposite, let alone between two that differ on half the creases. The acceptance
+property was exactly symmetric to the class of error present.
+
+`crease_assignment()` took the two facets sharing a crease in **facet-index**
+order and the axis in the crease's **stored (i, j)** order, then read the sign of
+a triple product. Both orderings are arbitrary and each negates that sign. On
+`miura_ori(5, 5)` the derived labels agreed with the stored ones on 16 of 40
+interior creases, and — measured against a criterion that shares no code with
+either — both were right on exactly 50%.
+
+The fix makes the ordering canonical rather than incidental. In a consistently
+wound mesh every interior edge is walked once in each direction, so "the facet
+that walks i → j" names one facet without reference to how the facets happen to
+be numbered. With `nP` its winding normal, `nM` the other's and `u` the crease
+direction, `(nP × nM) · u > 0` is mountain — and reversing the stored crease
+direction swaps `nP` with `nM` *and* negates `u`, leaving the product alone.
+`.check_winding()` refuses the whole computation on a mesh that is not oriented,
+rather than returning labels that are a coin flip.
+
+`miura_ori()`'s stored labels are now the geometry's, in closed form: the zigzag
+creases are constant in `i` (each is a ridge or a trough of the corrugation along
+its entire length) and the horizontal creases alternate, mountain when `i + j` is
+even. That is 3M/1V at every interior vertex, so Maekawa still holds — it was
+never the constraint that fixed the labels. The comment in `patterns.R` that
+derived the old rule *from* Maekawa is replaced; the reasoning was valid and the
+conclusion was one of two labellings the argument could not separate.
+
+**What settles ROADMAP.md's open question 1.** The audit's two ridge-versus-trough
+measurements disagreed (0/N against 25%) and neither was authoritative. Both
+compared heights: crease-midpoint z against the mean z of the opposite facet
+points. On the Miura's horizontal creases both adjacent facets span the same two
+heights, so that difference is identically zero and the test was reading
+floating-point noise. Projecting onto the facet normals instead keeps the
+horizontal component of the fold, which is where those creases carry their whole
+signal. The criterion is well posed at every size, α and θ swept, and it agrees
+with the corrected derivation everywhere.
+
+### The closure rule this phase adopts
+
+*An item closes when there is a named executable assertion that fails on the
+pre-fix tree and passes after, and the commit message says which.*
+
+For this one that is `tests/testthat/test-crease-assignment.R`, which recomputes
+the labels by an independent route — normals flipped to +z and the side of the
+sheet the surrounding material sits on, rather than the winding — and compares.
+On the pre-fix tree, six of its seven tests fail, 167 assertions in all:
+
+| test | pre-fix |
+|---|---|
+| the independent criterion is well posed | 160 pass (it is the reference) |
+| `crease_assignment()` agrees with it | **80 fail** |
+| the stored labels agree with it | **84 fail** |
+| assignment is invariant to crease direction | **fails** |
+| assignment is invariant to facet order | **fails** |
+| Maekawa holds, and is too weak to catch this | **fails** |
+| an unwound mesh is refused | **errors** (no such guard) |
+
+The last of those tests asserts the weakness directly: the correct labelling, its
+global inverse and the retired parity rule all satisfy Maekawa, and the parity
+rule agrees with the correct labelling on exactly half the creases.
+
+### `js/fold-figure.html` gets a producer
+
+The figure had been drawing the retired labels — solid for mountain, dashed for
+valley — and nothing in the repository could regenerate it. An artefact with no
+producer cannot be corrected, only replaced by hand, which is how it came to
+disagree with the code in the first place.
+
+`scripts/build-fold-figure.R` rebuilds the `window.__FOLD_GEOM__` block from
+`miura_ori()` and `fold()`, asserts isometry over all twenty frames, refuses to
+write if the stored labels disagree with `crease_assignment()`, and takes
+`--check` for CI. It reproduces the shipped block **byte for byte** apart from
+the twelve corrected labels — same 16 facets, same 20 frames, same 3,840
+coordinates, same isometry error — which is the evidence that nothing about the
+figure moved except what was wrong with it.
+
+### Re-verifying the closures, by measurement
+
+Six items the remediation ledger recorded as closed were still open. Each is now
+closed against an assertion that fails on the tree as it stood.
+
+**`EMBED_DIM_DEFAULT` still shadowed `EMBED_DIM`** after R1-4 recorded the
+duplicate removed. Two names, one quantity, both spelled `2L`, and six functions
+defaulting to the second. Collapsed onto `EMBED_DIM`; `test-methods.R` now greps
+`R/` for `EMBED_DIM[A-Za-z0-9_]*` and asserts there is exactly one such name, so
+the next duplicate cannot arrive quietly either.
+
+**`PATTERN_GRID` still carried sizes for the yoshimura and the waterbomb.** The
+defence was that a size is not a promise the pattern folds, and that the hard
+rule lived on `run-benchmark-grid.R`'s `PATTERNS` list. That distinction did not
+survive contact: E1's `FAMILIES` named the withdrawn yoshimura for four days and
+halted on its first cell every time, because the rule was stated about one list
+and this one looked exempt. A registry keyed by family name *is* a declaration.
+`PATTERN_GRID` now names one family, and the check below enforces it on every
+registry it can find.
+
+**`rank_metrics()` had zero callers** and a comment written in the present tense
+about compute that has never been spent. The measurement in it is real -- 5.85 s
+of separate calls against 0.44 s -- and the function is tested; what was wrong
+was describing a prepared optimisation as a live one. Corrected in place; items
+1.5 and 3.2 are where it gets its two consumers.
+
+**`R/README.md` still listed three pattern families and nine methods.** One
+family folds and the autoencoder is declared unavailable.
+
+**The E1 provenance claim** was false in both documents that made it -- see the
+Phase 16 entry above.
+
+### Tests that could not fail
+
+`scripts/check-artefact-producers.R` is the check the chain never had. It runs on
+base R and `readRDS` alone, deliberately: the check that the evidence layer is
+intact must not be gated on a library restore. It asserts that every artefact the
+governing documents name has exactly one declaring producer (producers now carry
+`# @artefact` lines), that every committed artefact carries a provenance block
+with an `r_sha` and was not written by `--quick`, and that every family named in
+a registry can be built *and folded*. Genuinely open artefacts are listed with
+the roadmap item that closes them, and the check fails if one of those entries
+stops being true in either direction.
+
+**`test-figure-export.R`'s refusal test never called the guard it claimed to
+test.** It re-implemented the isometry check inline and asserted that its own
+`stop()` fired; deleting the production guard left the file at 27 of 27 passing.
+Confirmed by deleting it. It now reaches the guard the only way that works --
+`.fold_miura()` derives the placement from `pattern$params` and never reads
+`pattern$vertices`, so moving one flat vertex leaves `fold()` working and makes
+the flat panel stop being the unfolding of the folded one. With the guard
+deleted the test now fails.
+
+**`fold_figure_static()` drew a different view from the one it measured.**
+Confirmed: `visible_facets()` takes `(sx, sy)` as the picture plane and `depth`
+toward the camera; the static figure re-derived all three from the same four trig
+calls with the last two exchanged. Panel A therefore greyed the facets hidden in
+a view panel B never showed, and its subtitle counted them. There is now one
+`.view_project()`, and `fold_figure_data()` separates the geometry from the
+drawing so it can be asserted against. The test is a property of the drawn panel
+rather than a second copy of the projection: every facet panel A greys must, in
+the coordinates panel B is drawn in, sit under a facet drawn in front of it.
+Restoring the swap turns it red.
+
+**`embed_lle()` and `embed_laplacian()` could return `NULL` for every input** with
+the suite green, and so could return the wrong eigenvectors. Measured on
+`miura_ori(6, 6)` at theta = 0.5, n = 400, over three seeds:
+
+| | correct | with the trivial eigenvector kept |
+|---|---|---|
+| `embed_lle` | qnx@10 0.871-0.921 | 0.190-0.198 |
+| `embed_laplacian` | 0.757-0.784 | 0.342-0.395 |
+
+The floors sit in the gap. Both mutations are now caught -- `return(NULL)` in
+both bodies gives 2 failures and 2 errors, `[1:d]` for `[2:(d + 1L)]` gives 8.
+
+**`non_planarity()` lived only in `scripts/experiment-e1.R`.** It is the x-axis
+of Chapter 11's core figure, and a quantity defined inside a script has no
+producer a chapter can call. Moved to `R/baselines.R`, beside
+`short_circuit_index()`, and arm A now records it per cell rather than only the
+redesign that had to add it.
+
+**Renamed rather than made true:** `"the R and browser visibility computations
+agree"` executes no JavaScript and never did. It is now called what it is, a pin
+on `visible_facets()` at three views. A real parity check needs the shipped
+script run under Node with a canvas; ROADMAP.md carries it as open.
+
+### Phase 2 — the gates that fire on the first line of prose
+
+Done ahead of Phase 1's compute rather than after it: every one of these is a
+check that would have fired on the first real chapter, and finding that out
+during drafting is the expensive way.
+
+**The contract lint was checking twelve exempt stubs and nothing else.** Line 275
+looped `check_contract` over `body_rmd` although line 30 had built `prose_rmd`
+for it, so the appendices -- the only written prose in the tree -- were never
+checked, while every file it did check was an exempt stub. A check whose entire
+input is exempt reports clean forever. It is split now: `check_anchors` over
+`prose_rmd`, `check_contract` over the chapters.
+
+The mnemonic no longer comes from stripping a trailing word off the first
+section anchor. That cannot tell `intro-answer-key` (mnemonic `intro`) from
+`folding-geometry-question` (mnemonic `folding-geometry`) -- one regex strips too
+little and the other too much, and there is no regex that gets both. It comes
+from the chapter's H1 anchor, which says which it is.
+
+**The nine-slot contract gets a narrative subset.** Chapters 1 and 13 present no
+method and measure nothing; `-setup`, `-results`, `-diagnostics` and `-reproduce`
+buy a reader nothing there, and an introduction's "Results" section is a forward
+reference to an artefact that does not exist yet -- which `CHAPTERS.md` already
+warns about two paragraphs into Chapter 1's own entry. They carry five slots in
+the same order and may carry more.
+
+That is also what `Chapter 1's four anchors conflict with the lint` really
+needed. Renaming all four would still have left `results`, `diagnostics` and
+`reproduce` missing and the chapter still failing; the roadmap's fix was
+incomplete. Three anchors renamed onto contract slots, `intro-roadmap` kept as a
+non-contract extra, and the two middle rows swapped because `background` precedes
+`core` in the contract's order -- recorded as the editorial change it is.
+
+**`eval = FALSE` was the global default,** with 145 chunks specified against it
+and no check. A figure chunk that does not evaluate produces no figure, and knitr
+drops its caption, its `fig.alt` and its `fig:` anchor with it: the figure leaves
+the book's numbering, every `\@ref()` to it resolves to nothing, and the build is
+green. `_common.R` sets `eval = TRUE`; a chunk shown without being run says so per
+chunk, with a label beginning `norun-`, and the lint rejects any other
+`eval = FALSE` and rejects it outright on a figure chunk.
+
+**Chapter 1's HTML branch dropped the figure out of HTML's numbering.**
+`asis_output()` emits raw HTML and knitr applies `fig.cap` and `fig.alt` to plot
+output only, so the iframe branch carried none of them: the figure was numbered in
+PDF and EPUB and not in HTML, which shifts every later figure number in the book
+between formats. The branch writes the `figure` div, the `(\#fig:)` marker
+bookdown numbers from, and the iframe title itself -- all three read from the
+chunk's own options, so the two branches cannot describe the figure differently.
+The fixed 940 px height becomes `clamp(520px, 78vh, 940px)` while it is open.
+
+**`read_run()` did not exist.** `PLAN.md` and `CHAPTERS.md` both say every chapter
+from 4 onward opens with one, plus a digest check. What a chapter would have used
+instead is `readRDS()`, which accepts a `--quick` smoke test, an artefact with no
+provenance, and a regenerated run whose numbers no longer match the sentence
+beside them -- all three silently. `R/artefacts.R` holds `read_run()`,
+`write_run()`, `provenance()` and `run_digest()`, with the provenance block
+`PLAN.md` asks for: repo SHA, `R/` SHA, dirty-tree state, R version, platform,
+BLAS, package versions, date, elapsed, cores.
+
+The digest strips provenance before hashing. That is the design, not an
+oversight: provenance carries a SHA, a timestamp and an elapsed time, so hashing
+it would fire the check on every regeneration even when the numbers did not, and
+a check that always fires is one that gets deleted.
+
+**The bibliography could not cite the methods the book is about.** Part II names
+a method per chapter; `book.bib` carried Isomap, LLE, t-SNE and UMAP and stopped.
+Thirteen entries added -- the method primaries (Pearson, Hotelling, Torgerson,
+Sammon, Schölkopf, Belkin & Niyogi, Coifman & Lafon, Hinton & Salakhutdinov) and
+the apparatus the book's own derivations rest on and were using uncited
+(Eckart-Young for the irreducible-loss bound, Schönemann and Gower for the
+Procrustes fit, Federer for the reach, Niyogi-Smale-Weinberger for what a zero
+reach costs a sampler). 26 entries to 39, against S1-3's own ~40 criterion, and
+`verify-citations.R` resolves all 39 against the Handle System.
+
+`write-package-bib.R` gains `uwot`, `diffusionMap`, `FNN`, `kernlab` and
+`coRanking`: `verify-citations.R` builds its known set from the committed
+`packages.bib`, so a chapter citing `@R-uwot` failed the citation check with the
+package sitting in `renv.lock` all along. 26 to 31 package entries.
+
+**The re-budget's total was the sum of nothing.** `CHAPTERS.md`'s table states
+~36,700 words; its rows sum to **41,670**, against **41,720** before. The
+2026-08-26 re-budget redistributed 50 words net -- two chapters grew by 1,550 and
+three shrank by 2,000 -- and did not reduce the book by 5,000. Both totals are
+now computed from the table, seven stale chapter headings match their rows, and
+Chapter 1's section rows sum to its budget for the first time (`intro-limits`
+takes the 200 words the re-budget gave the chapter, which is where the concession
+that the Swiss roll discriminates better belongs).
+
+The correction is a finding rather than a tidy-up: **the reduction the re-budget
+describes has not been made.** Whether one verified family can carry 41,670 words
+is ROADMAP.md R4, and it is open.
+
+**Three refuted stub bullets deleted**, and replaced rather than removed --
+Chapter 8 gains "why there is one family and not three", Chapter 10 loses the
+pattern axis it cannot have (a factor with one level is not a factor) and gains
+crease count, and Chapter 11 states the spread at matched difficulty instead of a
+ranking flip that E1 looked for and did not find. The first draft of Chapter 11's
+replacement quoted E1's numbers and the anti-fabrication gate rejected it, which
+is the gate working exactly as designed on the first prose written since it was
+sharpened.
+
+**`renv.lock` was missing four of torch's dependencies** -- `bit`, `bit64`,
+`coro`, `safetensors`. A clean `renv::restore()` installs torch and not what it
+needs, so it would fail to load; CI never noticed because nothing loads it.
+Snapshotted, 110 records to 114, no version changes.
+
+With the pinned library restored locally the suite runs with **nothing skipped**
+for the first time: 1,771 assertions, 0 failures, 0 skips.
+
