@@ -16,7 +16,45 @@
 # _common.R does. Run this script from the repository root.
 for (f in sort(list.files("R", pattern = "\\.R$", full.names = TRUE))) source(f)
 
-quick <- "--quick" %in% commandArgs(trailingOnly = TRUE)
+args  <- commandArgs(trailingOnly = TRUE)
+quick <- "--quick" %in% args
+
+# ── Parallelism and shards ──────────────────────────────────────────────────
+#
+# 1,200 cells at roughly 26 s of fitting each is hours on one core, and the
+# seeding design already makes it safe to spread: every sample and every
+# stochastic fit takes its seed explicitly, so no cell depends on where the RNG
+# stream happens to be. Nothing was exploiting that.
+#
+#   --cores N     fork N workers over the cell list (default 1)
+#   --shard i/n   compute only cells i mod n, write a shard file of its own
+#   --merge       read the shards back, check them, write the artefact
+#
+# Sharding stamps each shard with its own `R/` tree hash and REFUSES TO MERGE
+# shards that disagree. Resume-by-file-existence is the obvious way to build this
+# and it is a trap: a shard computed before an edit and a shard computed after it
+# merge into one table under one provenance block, and nothing downstream can
+# tell. The check is the reason the feature is safe to have.
+.arg <- function(flag, default = NULL) {
+  i <- match(flag, args)
+  if (is.na(i) || i == length(args)) default else args[i + 1L]
+}
+cores <- as.integer(.arg("--cores", "1"))
+shard <- .arg("--shard", NA_character_)
+merge_only <- "--merge" %in% args
+
+shard_i <- shard_n <- NA_integer_
+if (!is.na(shard)) {
+  parts <- as.integer(strsplit(shard, "/", fixed = TRUE)[[1]])
+  if (length(parts) != 2L || anyNA(parts) || parts[1] < 1L || parts[1] > parts[2]) {
+    stop("--shard takes i/n with 1 <= i <= n, e.g. --shard 2/4", call. = FALSE)
+  }
+  shard_i <- parts[1]; shard_n <- parts[2]
+}
+if (!is.na(shard) && merge_only) {
+  stop("--shard and --merge are the two halves of the same job; run them ",
+       "separately", call. = FALSE)
+}
 
 source("_common.R")   # BENCH_SEEDS, N_SEEDS
 
@@ -50,82 +88,121 @@ N     <- if (quick) 150L else 800L
 # to 7 all describe. Adding one there adds it here.
 METHODS <- names(METHOD_REGISTRY)
 
-rows <- list()
-for (pname in names(PATTERNS)) {
-  pat <- PATTERNS[[pname]]()
-  for (th in THETA) {
-    for (nname in names(NOISE)) {
-      for (seed in SEEDS) {
-        m <- sample_manifold(pat, theta = th, n = N,
-                             noise = NOISE[[nname]], seed = seed)
-        dA <- reference_dist(m, "ambient")
-        for (mname in METHODS) {
-          spec <- METHOD_REGISTRY[[mname]]
-          # Stochastic methods are seeded per fit and never left to inherit
-          # position in the RNG stream: umap::umap does not advance it, so a
-          # loop that seeds once collapses every replicate onto one answer.
-          sd  <- if (isTRUE(spec$stochastic)) seed else NULL
-          emb <- tryCatch(embed(mname, m, seed = sd),
-                          error = function(e) NULL)
-          na <- is.null(emb)
-          rows[[length(rows) + 1L]] <- data.frame(
-            pattern = pname, theta = th, noise = nname,
-            seed = seed, method = mname, consumes = spec$consumes,
-            ran = !na,
-            # The k Isomap actually used, which is not always the k it was
-            # asked for -- a disconnected graph is repaired by raising k, and
-            # the artefact records that rather than only warning about it.
-            k_effective = if (na) NA_integer_ else
-              (attr(emb, "k_effective") %||% NA_integer_),
-            # Anything else a method had to change about its own settings in
-            # order to run at all -- a widened diffusion bandwidth, say. NA
-            # means it ran as asked.
-            tuning = if (na) (spec$unavailable %||% NA_character_) else
-              (attr(emb, "tuning") %||% NA_character_),
-            rmse  = if (na) NA_real_ else reconstruction_error(emb, m$truth),
-            qnx   = if (na) NA_real_ else qnx(emb, m$truth, K = 20L),
-            trust = if (na) NA_real_ else trustworthiness(dA, emb, k = 10L),
-            cont  = if (na) NA_real_ else continuity(dA, emb, k = 10L),
-            knn   = if (na) NA_real_ else knn_preservation(dA, emb, k = 10L),
-            # Reported against the floor, not against zero. E1 made this the
-            # book's spine: an error of 0.31 says little, an error of 0.31
-            # against a floor of 0.30 says the method is at the limit of what
-            # the data permit.
-            floor = irreducible_loss(m, 2L),
-            stringsAsFactors = FALSE
-          )
-        }
-      }
-    }
-  }
-  message("done: ", pname)
+STARTED <- Sys.time()
+
+# One cell is R/grid.R's grid_cell(), which the Part II sweeps and the classic
+# grid also use. It lived here, so those two could not have it -- which is a
+# large part of why they did not exist. What stays here is this grid's own
+# design: which pattern, which theta, which noise.
+one_cell <- function(pat, pname, th, nname, seed) {
+  m <- sample_manifold(pat, theta = th, n = N, noise = NOISE[[nname]], seed = seed)
+  grid_cell(m, seed = seed, methods = METHODS, k = K_DEFAULT, d = EMBED_DIM,
+            pattern = pname, theta = th, noise = nname)
 }
 
-grid <- do.call(rbind, rows)
+# The cell list, built before anything runs, so a shard is a deterministic slice
+# of it rather than whatever the loops happen to reach.
+CELLS <- expand.grid(pattern = names(PATTERNS), theta = THETA,
+                     noise = names(NOISE), seed = SEEDS,
+                     stringsAsFactors = FALSE)
+CELLS <- CELLS[order(CELLS$pattern, CELLS$theta, CELLS$noise, CELLS$seed), ]
+rownames(CELLS) <- NULL
+
+SHARD_PATH <- function(i, n) {
+  sprintf("data/processed/benchmark-grid-shard-%02d-of-%02d.rds", i, n)
+}
+
+out <- if (quick) "data/processed/benchmark-grid-quick.rds" else
+  "data/processed/benchmark-grid.rds"
+
+if (merge_only) {
+  files <- sort(Sys.glob("data/processed/benchmark-grid-shard-*.rds"))
+  if (!length(files)) stop("no shards to merge", call. = FALSE)
+  parts <- lapply(files, readRDS)
+
+  # Every shard must come from the same R/. This is the check that makes
+  # sharding safe rather than a way to silently mix code states.
+  shas <- vapply(parts, function(x) attr(x, "provenance")$r_sha %||% NA_character_,
+                 character(1))
+  if (length(unique(shas)) != 1L || anyNA(shas)) {
+    stop("the shards were produced from different versions of R/:\n",
+         paste(sprintf("  %s  %s", basename(files), shas), collapse = "\n"),
+         "\nMerging them would put rows from different code under one ",
+         "provenance block. Recompute the odd ones out.", call. = FALSE)
+  }
+  if (any(vapply(parts, function(x) isTRUE(attr(x, "provenance")$dirty), logical(1)))) {
+    stop("at least one shard was produced from a dirty tree; its r_sha names ",
+         "code that was never committed", call. = FALSE)
+  }
+  ns <- vapply(parts, function(x) attr(x, "provenance")$shard_n, integer(1))
+  is <- vapply(parts, function(x) attr(x, "provenance")$shard_i, integer(1))
+  if (length(unique(ns)) != 1L || !setequal(is, seq_len(ns[1]))) {
+    stop("expected shards 1..", ns[1], " and found ", paste(sort(is), collapse = ", "),
+         call. = FALSE)
+  }
+
+  grid <- do.call(rbind, parts)
+  grid <- grid[order(grid$pattern, grid$theta, grid$noise, grid$seed, grid$method), ]
+  rownames(grid) <- NULL
+  message("merged ", length(files), " shards -> ", nrow(grid), " rows, all from R/ at ", shas[1])
+} else {
+  todo <- if (is.na(shard_i)) seq_len(nrow(CELLS)) else
+    which((seq_len(nrow(CELLS)) - 1L) %% shard_n == (shard_i - 1L))
+
+  message(if (is.na(shard_i)) "grid: " else sprintf("shard %d/%d: ", shard_i, shard_n),
+          length(todo), " of ", nrow(CELLS), " cells, ", length(METHODS),
+          " methods, ", cores, " core(s)")
+
+  built <- new.env(parent = emptyenv())
+  run_one <- function(r) {
+    cell <- CELLS[r, ]
+    key <- cell$pattern
+    if (is.null(built[[key]])) built[[key]] <- PATTERNS[[key]]()
+    one_cell(built[[key]], cell$pattern, cell$theta, cell$noise, cell$seed)
+  }
+
+  # Forked workers, not a cluster: the helpers are sourced scripts rather than a
+  # package, so there is nothing to load on a worker and a fork inherits them.
+  rows <- if (cores > 1L) {
+    parallel::mclapply(todo, run_one, mc.cores = cores, mc.preschedule = FALSE)
+  } else {
+    lapply(todo, run_one)
+  }
+  bad <- vapply(rows, function(x) inherits(x, "try-error") || is.null(x), logical(1))
+  if (any(bad)) {
+    stop(sum(bad), " cell(s) failed outright: ",
+         paste(utils::head(which(bad), 5), collapse = ", "), call. = FALSE)
+  }
+
+  grid <- do.call(rbind, rows)
+  grid <- grid[order(grid$pattern, grid$theta, grid$noise, grid$seed, grid$method), ]
+  rownames(grid) <- NULL
+}
 
 # A --quick run writes to its own file and is gitignored. It smoke-tests the
 # pipeline on a handful of cells; it is not the grid the chapters read, and
 # giving it the same name as the real artefact is how a book ends up reporting
 # two seeds as twenty. The provenance convention only works if the committed
-# file can only ever have come from a full run.
-# Written as one expression: at top level R closes the `if` at the newline and
-# then meets a bare `else`, which is a syntax error rather than a warning.
-out <- if (quick) "data/processed/benchmark-grid-quick.rds" else
-  "data/processed/benchmark-grid.rds"
+# file can only ever have come from a full run. A shard likewise writes its own
+# file and is not the artefact.
+if (!is.na(shard_i)) out <- SHARD_PATH(shard_i, shard_n)
 
-attr(grid, "provenance") <- list(
-  quick    = quick,
-  patterns = names(PATTERNS),
-  thetas   = THETA,
-  noise    = names(NOISE),
-  seeds    = SEEDS,
-  n        = N,
-  methods  = METHODS,
-  r_sha    = tryCatch(system2("git", c("rev-parse", "--short", "HEAD"),
-                              stdout = TRUE), error = function(e) NA_character_)
-)
+write_run(grid, out,
+          shard_i  = shard_i,
+          shard_n  = shard_n,
+          workers  = cores,   # provenance() already records the machine's core count
+          quick    = quick,
+          patterns = names(PATTERNS),
+          thetas   = THETA,
+          noise    = names(NOISE),
+          seeds    = SEEDS,
+          n        = N,
+          k_tck    = K_DEFAULT, ref_tck = "ambient",
+          k_qnx    = K_QNX,     ref_qnx = "chart",
+          embed_dim = EMBED_DIM,
+          methods  = METHODS,
+          started  = STARTED)
 
-dir.create("data/processed", recursive = TRUE, showWarnings = FALSE)
-saveRDS(grid, out)
-message("wrote ", out, " — ", nrow(grid), " rows",
-        if (quick) "  (QUICK smoke test, not the book's grid)" else "")
+# What could not be fitted, and why -- printed rather than buried in a column
+# nobody reads. Three causes used to collapse into one indistinguishable state.
+invisible(report_failures(grid))

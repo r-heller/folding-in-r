@@ -55,7 +55,7 @@ pattern — draft in a day, repair for weeks — does not transfer. Sequencing
 was never the chapter, it was that four decisions sat unresolved inside it. Each
 becomes an explicit S1 item with its own gate: the dataset (S1-8), the
 redistribution licence (S1-9), label provenance (S1-10), and the pre-registered
-selection rule (S1-11). **The selection rule must be written into Chapter 10 §10.8
+selection rule (S1-11). **The selection rule must be written into Chapter 10's `results-rule` anchor
 and committed before a single Chapter 12 fit is run** — that commitment is the
 only thing that makes its null-result promise meaningful, and it is worthless
 applied retroactively.
@@ -334,11 +334,24 @@ uses a different channel and states why.
 
 #### S1-11 — Pre-register the selection rule
 
-Written into Chapter 10 §10.8 and **committed before any Chapter 12 fit runs**.
+**Closed.** `R/selection.R` holds `select_method()`, committed in its own commit,
+before `benchmark-grid.rds` has ever been generated and before
+`scripts/prepare-single-cell.R`'s deliberate `stop()` is removed. Chapter 10
+carries it at the `results-rule` anchor.
+
+Written as code rather than as prose, because prose can be read generously
+afterwards. It is a total function of the grid's columns: given a grid and a
+regime it returns a decision every time, with no argument left to be chosen once
+the numbers are in, and it **declines** where the benchmark's resolving power is
+at or below 1 rather than ranking noise. Tested against a synthetic grid on
+purpose — a rule tested against the numbers it will later be applied to is not a
+pre-registration.
+
 *Accept:* the rule is in git history with a timestamp preceding
 `data/processed/` Chapter 12 artefacts. *Rollback:* none — a rule applied
 retroactively is not a pre-registration, and the chapter's null-result promise
-would have to be withdrawn rather than quietly weakened.
+would have to be withdrawn rather than quietly weakened. If a threshold has to
+move, the commit that moves it says so out loud and the chapter reports both.
 
 ---
 
@@ -416,11 +429,21 @@ with all nine methods actually wired up, one cell at $n = 800$ costs **~26 s for
 the eight runnable methods**, before metrics. Scaling from $n = 400$ is 3.3×,
 i.e. roughly $O(n^{1.7})$.
 
-The grid is also smaller than planned: two patterns rather than three (E2), and
-20 $\theta$ values rather than 15. So 2 × 20 × 3 × 20 = **2,400 cells**, at ~30 s
-including metrics — about **20 h single-core / 5 h on four cores**. That is
-roughly twice the estimate below, and the overall 60–100 h envelope still holds
-once the Chapter 9 audit artefacts and the second grid generation are added.
+The grid is also smaller than planned, and this paragraph was one pattern behind
+that. It said two patterns rather than three, on E2's withdrawal of the
+waterbomb; the Yoshimura was withdrawn six days later (R1-1) and the cell count
+was never revised. **One pattern folds.** So 1 × 20 $\theta$ × 3 noise × 20 seeds
+= **1,200 cells**, not 2,400 — the budget below was a factor of two high on the
+only quantity it multiplies.
+
+Wall clock is the part still to measure. At the ~26 s per cell measured above for
+the eight runnable methods, plus metrics, 1,200 cells is **8–10 h single-core**;
+an independent estimate against this tree put it at **4–6 h**. The two disagree
+by a factor of two and neither has been run to completion, so the honest figure
+is a range until the grid is generated once and its own `elapsed` recorded in
+provenance — which is what `R/artefacts.R` records it for. Either way it is hours
+on one core rather than a day, the 60–100 h envelope holds, and nothing about the
+sequencing depends on which end it lands at.
 
 Cost is spread, not concentrated, which matters for any decision to trim:
 

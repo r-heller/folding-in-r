@@ -469,15 +469,43 @@ someone else's section is not enough to carry it.
 
 State the bound precisely — for normalised Procrustes against a $p$-dimensional
 chart, no $d$-dimensional configuration beats the tail of the chart's spectrum,
-exact, depending on the data alone with no method in it. Then show both
-properties that make it a bound rather than a guess: it is **attained** (the
-optimal rank-$d$ projection sits exactly on it) and it is **unbeaten** (tested
-against all nine methods, not argued).
+exact, depending on the data alone with no method in it. Then show the property
+that makes it a bound rather than a guess: it is **attained**, because the optimal
+rank-$d$ projection sits exactly on it. That is a proof, and it is where the
+weight goes.
 
-And then the number that makes the case. On the product construction at intrinsic
-dimension 4 forced into 2, excess over the floor sorts almost exactly by what
-each method consumes: ambient 0.0060, geodesic 0.0351, neighbourhood 0.063–0.165.
-PCA sits six thousandths above the best any 2-D embedding could achieve.
+**"Unbeaten" is a regression check, not evidence.** The grid tests every method
+in the registry against the floor and none beats it — but the bound is *proved*,
+so a method beating it would mean the implementation is wrong, not that the claim
+is. Report it as what it is: the assertion the producer exits non-zero on. Do not
+write it as though eight independent methods had corroborated a conjecture, and
+do not write "nine methods": the registry holds nine entries and the autoencoder
+declares itself unavailable, so eight run.
+
+**Every number in this section reads from `product-grid.rds` through an inline
+`r` expression, and as a curve.** The provisional figures this section carried —
+excess sorting by what each method consumes, ambient below geodesic below
+neighbourhood — came from a `--quick` run that was never saved, at two values of
+$\theta$. Re-measured at production settings the ordering survives and the
+headline number moves: standing rule 2 applies to this section as much as to any
+other, and one number quoted from two $\theta$ values is exactly the
+cherry-picking the rule exists to prevent.
+
+**The bound is family-agnostic, and that is the finding rather than a concession.**
+`PROJECT_CONCEPT.md` listed crease-specificity among the book's three
+differentiators. `product_manifold()` imposes no family constraint: two isometric
+Swiss rolls give intrinsic dimension 4, an exact chart and a computable floor
+exactly as two Miura sheets do, so the differentiator as written is refuted. The
+grid now carries a Swiss-roll-product arm for precisely this reason, and §5
+reports the two families' floors side by side. Read it as a statement about the
+CONSTRUCTION and not about which family is harder — the two arms are swept over
+their own parameters and matched on nothing, which is the error E1's arm A had to
+be redesigned around. What crease-specificity rests on afterwards is zero reach
+and a non-smooth answer key, and §5 should say so in one sentence.
+
+*Risk.* §5 cannot be drafted until it can state in one sentence what the product
+bound owes to creases and what it does not (ROADMAP.md R5). If that sentence will
+not come, the differentiator is the thing to cut, not the section.
 Reported against zero its raw error reads as failure; reported against the floor
 it says the loss belongs to the data. *That contrast is the book's thesis in one
 table.*
@@ -515,6 +543,52 @@ is the part that is genuinely not entailed.
 | What to report when you have no answer key | 350 |
 | What this chapter does not settle | 150 |
 
+---
+
+**Pilot run 2026-08-31, before a word of this chapter was drafted.**
+`scripts/run-evaluator-audit.R --pilot`, 3 θ × k ∈ {5, 10, 20, 40} × n ∈ {400,
+800} × 20 seeds on `miura_ori(6, 6)`, handing each evaluator the exact chart as a
+candidate against a two-component PCA of the folded cloud. `ROADMAP.md` item 1.4
+and risk R1. **The chapter survives, and its claim has to change.**
+
+*The inversion exists.* Ambient-referenced continuity ranks the exact unfolding
+below PCA, and the rate is a clean monotone function of both k and θ — at k = 5
+it essentially never happens, at k = 40 it is certain at every θ tested, and at
+fixed k it rises with θ. That is the quantitative law the chapter was budgeted
+for, and it was never observable on the accordion pleat this claim originally
+came from.
+
+*The margin is negligible, and that is the stronger finding.* Continuity's
+preference for PCA never exceeds 0.003 — two orders of magnitude below the book's
+own reportable difference — while the two candidates' reconstruction errors are
+0.000 and 0.108. The claim the numbers support is not "the evaluator prefers a
+wrong embedding by X". It is that **continuity cannot distinguish a perfect
+embedding from a plainly wrong one at all**, and reports both as excellent. Write
+that, not the weaker version.
+
+*Optimism is not uniform across the four metrics, and the chapter's structure
+should follow that rather than a single law.* At n = 800, kNN preservation and
+$Q_{NX}$ rank the exact chart first, by margins that clear the reportable
+difference in a third to a half of cells; trustworthiness is inert either way,
+moving by 1e-4; continuity is the one that inverts. §7 "How optimistic, and in
+what units" therefore cannot be one number, and §8 "Four metrics, one number"
+is the wrong title for what is there — four metrics, four different answers.
+
+*The reference geometry dominates the metric.* Graph-referenced results are
+identical to ambient-referenced ones to three decimals on every metric, and
+chart-referenced results **never invert, at any k, θ or n**. §4 "Three reference
+geometries" is where the chapter's real content is, and §5's known-answer test is
+what makes it visible. The law to state is which question each evaluator is
+answering, not a correction factor to apply.
+
+*And a sample-size caveat that must not be buried.* The rank metrics' inversions
+are largely a small-sample effect — at n = 400 kNN inverts on 30% of cells, at
+n = 800 on 3%. Continuity's is not: it holds at 44% at n = 800. Any figure in
+this chapter that pools over n is reporting two different phenomena as one.
+
+**Budget: unchanged at 4,400.** The risk register allowed for re-budgeting this
+chapter down if the pilot came back empty. It did not.
+
 **The first paragraph must position against Machado et al. 2025 explicitly:**
 *they show a bad embedding scores high, which needs no ground truth; this book
 shows the right embedding scores low, which cannot be done without it.* That is a
@@ -541,9 +615,41 @@ memory.
 
 > *Which method survives — and can the benchmark tell?*
 
-§3 *Where the benchmark has resolving power* (600 w) is the honest core: report
-$R(\theta) < 1$ where it holds. §8 fixes **the pre-registered selection rule for
-Chapter 12** and must be committed before any Chapter 12 fit (S1-11).
+| Section | Anchor | Words |
+|:--|:--|--:|
+| What this chapter answers | `results-question` | 180 |
+| Setup | `results-setup` | 100 |
+| What the grid holds | `results-background` | 250 |
+| Where the benchmark has resolving power | `results-core` | 600 |
+| Results | `results-results` | 500 |
+| Diagnostics | `results-diagnostics` | 300 |
+| Where it fails | `results-limits` | 250 |
+| **The pre-registered selection rule** | `results-rule` | 300 |
+| Reproduce this | `results-reproduce` | 120 |
+| Further reading | `results-reading` | 100 |
+
+`results-core` is the honest core: report $R(\theta) < 1$ where it holds.
+
+`results-rule` fixes **the pre-registered selection rule for Chapter 12** and
+must be committed before any Chapter 12 fit (S1-11).
+
+**It is committed, and it is code.** `R/selection.R` holds `select_method()`, a
+total function of the grid's columns registered before the grid it reads has ever
+been generated. Prose can be read generously afterwards; a function cannot. Its
+three thresholds are fixed there and nowhere else — the 0.02 reportability
+threshold `PROJECT_CONCEPT.md` already pre-registers, a 0.90 run-rate floor
+because a method Chapter 12 cannot fit is not a candidate, and a resolving-power
+floor of 1 below which the rule **declines** and the chapter reports a null
+result. `tests/testthat/test-selection.R` demonstrates that each of the three
+changes the decision, and that raising the seed count does not buy one: $R$ is a
+ratio of two spreads and neither is a standard error, so more seeds estimate both
+more precisely and move the ratio nowhere. That is the specific abuse the risk
+note below names, closed rather than warned about.
+
+The rule is referred to by its **anchor**, never by a section number. Three
+places in this repository gave it three different numbers — the numbering is what
+moves when a section is added, and the anchor is what a cross-reference resolves
+against.
 
 *Risks.* The informative window may be narrow — every method near-exact at
 $\theta = 0.2$, every method at the floor at $\theta = 1.4$. **The temptation on
@@ -726,18 +832,32 @@ Both siblings ship one. Gives `boxempty` its only call site (S1-7). Generate
 One file per concern, sourced alphabetically, so **no file may depend on another
 at source time** — only at call time.
 
-## Artefacts — nine
+## Artefacts, and what produces each
 
-`benchmark-grid` · `part2-sweeps` · `evaluator-audit` · `metric-calibration` ·
-`classic-grid` · `autoencoder-grid` · `autoencoder-example` ·
-`autoencoder-decoder-lattice` · processed single-cell matrix.
+Every one is committed and read; none is generated in CI. The producer column is
+enforced rather than documented — `scripts/check-artefact-producers.R` fails on
+an artefact the specification names and no script declares, on one with no
+provenance block, on one written by a `--quick` run, and on one below standing
+rule 1's seed floor without a named exemption.
 
-S2-2 merges `evaluator-audit` and `metric-calibration` into one script — they
-share every cell and every distance matrix, so computing them separately doubles
-the Dijkstra cost for nothing.
+| Artefact | Producer | State |
+|:--|:--|:--|
+| `benchmark-grid` | `run-benchmark-grid.R` | producer ready, `--cores`/`--shard`/`--merge` |
+| `part2-sweeps` | `run-part2-sweeps.R` | k swept where the main grid fixes it |
+| `classic-grid` | `run-classic-grid.R` | same cell as the crease grid, three classical families |
+| `product-grid` | `run-product-grid.R` | Claim B's artefact, two arms |
+| `evaluator-audit` | `run-evaluator-audit.R` | pilot committed; full run pending |
+| `metric-calibration` | — | **merged into the evaluator audit** (S2-2) |
+| `seed-budget` | `measure-seed-budget.R` | what standing rule 1's floor is measured against |
+| `e1-difficulty` / `e1-controlled` / `e1-armB` | `experiment-e1.R` | E1's three arms |
+| `autoencoder-grid` and its two companions | — | **open**, gated on the Chapter 7 cut decision |
+| processed single-cell matrix | `prepare-single-cell.R` | gated on the selection rule being committed first |
 
-All are committed and read; none is generated in CI. **All nine are blocked on the
-`.gitignore` fix (S0-1).**
+S2-2 is closed by construction: `metric-calibration` is not a separate artefact.
+The two shared every cell and every distance matrix, so computing them separately
+doubled the Dijkstra cost for nothing, and `run-evaluator-audit.R` computes both
+in one pass. The name survives here only so a reader of the older plan can find
+where it went.
 
 
 ---

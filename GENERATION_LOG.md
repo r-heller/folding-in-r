@@ -826,3 +826,558 @@ Snapshotted, 110 records to 114, no version changes.
 With the pinned library restored locally the suite runs with **nothing skipped**
 for the first time: 1,771 assertions, 0 failures, 0 skips.
 
+### Every figure in the book gets a test
+
+`R/plotting.R` -- 23 KB, fifteen functions, every figure a reader will see -- had
+no test file at all. What is tested is not that the plots render: ggplot builds
+almost anything, and a figure that is wrong is a figure that renders. It is the
+four quantities that decide whether a figure says something true.
+
+- **The camera is a rotation.** `.project()`'s own comment promises "a projection
+  rather than a perspective, because the book measures distances in these figures
+  by eye", and that promise is exactly the statement that the map to
+  `(px, py, near)` is orthonormal. Asserted over five azimuths and four
+  elevations. Turning one `cos` into a `sin` in the elevation term fails it 40
+  times and changes nothing else visible.
+- **The painter's order is the hidden-line removal.** Group 1 must be the
+  farthest facet, and each group's polygon must be the facet whose depth it
+  claims -- a sort that reordered rows without reordering vertex indices would
+  still be sorted. `order(-d)` for `order(d)` fails it 17 times and renders
+  perfectly happily, as a wireframe in which the far half of a folded sheet reads
+  as the near half.
+- **Both crease endpoints, separately.** Swapping i and j draws the same picture,
+  so a test on the set of drawn segments would pass on a transposed table. This
+  is the mountain/valley failure mode in a different place.
+- **Colour and linetype both carry mountain against valley**, which is standing
+  rule 3 turned into an assertion: a palette edit making two linetypes equal
+  leaves a figure correct in colour and unreadable in greyscale, and nothing else
+  would notice.
+
+Plus the guards that exist because the wrong figure is still a plausible figure:
+`plot_folded()` refuses a `vertices3` that is not row-aligned with the pattern,
+and the empty-pattern branches return an annotated blank rather than an empty
+axis.
+
+### Chapter 8 §5, restated
+
+Three corrections, all of them to text that would have been drafted as it stood.
+
+**"Tested against all nine methods" is eight.** The registry holds nine entries
+and the autoencoder declares itself unavailable.
+
+**"Unbeaten" is a regression check, not evidence.** The bound is *proved* -- it is
+the tail of the chart's spectrum, and the optimal rank-d projection attains it --
+so a method beating it means the implementation is wrong, not that the claim is
+corroborated. Reporting eight methods failing to beat a theorem as though they
+had independently confirmed a conjecture is the kind of sentence that survives
+because nobody re-reads it.
+
+**The headline numbers were `--quick` output.** Excess sorting by what each method
+consumes -- ambient 0.0060, geodesic 0.0351, neighbourhood 0.063-0.165 -- came
+from a run that was never saved, at two values of theta, and was described in
+this file as "the book's thesis in one table". Standing rule 2 says every
+theta-dependent result is a curve; one number quoted from two theta values is
+exactly the cherry-picking that rule exists to prevent. The section now reads
+every number from `product-grid.rds` through an inline `r` expression.
+
+`PLAN.md`'s compute budget was one pattern behind the tree. It said two patterns
+rather than three, on E2's withdrawal of the waterbomb; the Yoshimura was
+withdrawn six days later and the cell count was never revised. The grid is
+1 x 20 x 3 x 20 = **1,200 cells**, not 2,400 -- a factor of two on the only
+quantity the budget multiplies. Wall clock is left as a range, because the two
+available estimates disagree by a factor of two and neither has been run to
+completion; `write_run()` records `elapsed`, so the first full generation settles
+it with a measurement instead of an argument.
+
+### The selection rule, registered before the grid it reads
+
+S1-11, and its own commit, because the only thing that can establish that a rule
+preceded a result is a git timestamp. `benchmark-grid.rds` has never been
+generated and `prepare-single-cell.R`'s deliberate `stop()` is still in place.
+
+Written as code. `R/selection.R`'s `select_method()` is a total function of the
+grid's columns: given a grid and a regime it returns a decision every time, with
+no argument left to be chosen once the numbers are in. Prose can be read
+generously afterwards; a function cannot.
+
+The decline branch is the point of it. `R` is the spread across methods over the
+spread across seeds within a method -- above 1 a ranking means something, at or
+below it the ranking is noise with an ordering imposed on it, and the rule
+returns no winner. `CHAPTERS.md` already warned that "the temptation on
+discovering R < 1 will be to raise the seed count until something separates".
+That is closed rather than warned about, and the test shows why it could never
+have worked: R is a ratio of two spreads, neither a standard error, so 20, 100
+and 400 seeds leave it where it was.
+
+Two methods with nothing between them come out as a decline rather than a coin
+flip, and for the right reason -- no spread across methods is no resolving power.
+
+Chapter 10 gains the section table it never had, which is why three places in
+this repository gave the rule three different section numbers. It is referred to
+by its anchor, `results-rule`.
+
+### Standing rule 1, made true
+
+"Every stochastic result is reported across at least 20 seeds", stated
+unconditionally to the reader, and **every experiment that has run broke it**:
+E1's arm A used 10 and the arm behind its headline used 5; the product grid used
+10; only the ungenerated main grid used 20.
+
+Twenty was never a design either -- it is a convention inherited from the sibling
+volumes. `PROJECT_CONCEPT.md` already says what the design should be, "the plan
+spends more where the pre-registered 0.02 reportability threshold requires it",
+and `PLAN.md` S2-3 says to invert that threshold for the count. Nobody had
+measured the spread it has to be inverted against.
+
+`scripts/measure-seed-budget.R` measures it: the within-cell standard deviation
+of excess over the floor, for every method, over cells spanning the grid's theta
+and noise, then inverted through the standard two-sample expression at 80% power.
+Every method, not only the stochastic ones -- a deterministic method's spread
+across seeds is the sampling variation alone, and that is the baseline the
+stochastic ones have to be read against.
+
+The smoke run at n = 200 already suggests the answer is uncomfortable, with UMAP
+and diffusion maps needing seed counts in the hundreds. The production
+measurement is running; if it holds, it is a finding about the benchmark's
+resolving power in exactly the regime the selection rule declines in, and Chapter
+10 reports it rather than raising the count until something separates.
+
+Meanwhile the rule is stated as what it is -- a floor, with named exemptions --
+and moved out of prose into a check over committed output, which is T5's systemic
+fix. `check-artefact-producers.R` reads the seed count from every committed
+artefact's provenance and fails on one below the floor that is not named in
+`SEED_EXEMPT` with the reason the chapter will print. It also fails on an
+exemption that has stopped being true, in the other direction.
+
+E1's three arms are exempted with their designs stated: arm A2 trades seeds for
+settings deliberately, because it exists to establish overlap in the
+(g/s, non-planarity) plane and coverage of the setting space is what buys that,
+not precision within a setting -- and it is reported with a cluster bootstrap
+over settings, which is the interval that accounts for exactly this.
+
+### The grid's producer, before the grid runs
+
+Phase 3's producer changes land now rather than after generation, because every
+one of them would otherwise mean regenerating the artefact.
+
+**`rank_metrics()` gets its first caller**, four days after being written for it.
+Trustworthiness, continuity, kNN preservation and Q_NX each built both rank
+matrices from scratch, and `.rank_matrix()` at n = 800 costs 0.20 s against
+0.017 s for a whole Procrustes fit, so four calls per method per cell was most
+of the metric budget. Measured at n = 800: **2.32 s per fit against 1.42 s**, and
+the numbers agree with the four separate calls to **1.1e-16** across four metrics
+x four methods x nine cells. That is the closure T1 asked for -- an assertion
+that fails on the pre-fix tree, not a re-reading of the change.
+
+**The two k's are named, and they were never the same number.** The grid has
+always scored Q_NX at 20 against the CHART while scoring the other three at 10
+against AMBIENT distance -- two k's and two reference geometries, in adjacent
+columns of one table, with nothing saying so. The first version of this refactor
+unified them, which would have silently changed what the headline column means.
+Both are now constants in `R/constants.R` with the reason each is what it is, and
+both travel in the row and in the provenance block, so a chapter reading one can
+say which question it answers.
+
+**A failed fit says why.** `ran = FALSE` collapsed three causes into one
+indistinguishable state: the method declared itself unavailable, the method
+returned NULL by design, or the method threw. `status` names which and `reason`
+carries `conditionMessage()` rather than discarding it. On the smoke grid that
+separates the autoencoder's twelve declared-unavailable cells from the
+Laplacian's four genuine declines, which the old artefact could not have told
+apart. The `is.null(emb)` contract is untouched -- every consumer still reads
+`ran`, which is what the roadmap's anti-list warns against breaking.
+
+`irreducible_loss()` also moves out of the method loop: it is a property of the
+sample and does not know a method exists, so it was being computed nine times per
+cell instead of once.
+
+### Claim A has a producer
+
+`scripts/run-evaluator-audit.R`. Chapter 9 is the book's largest chapter and its
+declared novel contribution, and it had no code at all -- its only supporting
+numbers came from an accordion pleat now documented as a negative result, in a
+parameterisation retired two phases ago.
+
+The question is made falsifiable by the thing only a benchmark with known truth
+can do: hand the evaluator the exact answer as a candidate. If an evaluator is a
+good judge, the exact unfolding must score at least as well as any wrong
+embedding, and the sharpest wrong embedding to hand it is a two-component PCA of
+the folded cloud -- a plainly bad chart and an excellent reproduction of ambient
+distance. An **inversion** is an evaluator ranking the exact chart below PCA.
+
+The smoke run already produces them: at theta = 0.5, ambient-referenced
+continuity, kNN preservation and Q_NX all rank PCA above the exact chart on half
+the seeds, while the same metrics against the chart never do. Margins are small
+-- of order 0.001 -- and the pilot is running the design the risk register asks
+for before any of Chapter 9 is drafted.
+
+## Phase 19 — the pilot that decides Chapter 9
+
+`ROADMAP.md` R1 was the largest single risk to the book's thesis: the inversion
+threshold is the declared novel contribution and Chapter 9's 4,400 words, and it
+had never been computed on the Miura in the [0, 1] parameterisation. Its only
+supporting numbers came from an accordion pleat now documented as a negative
+result. The mitigation was to run a narrow pilot **before** committing to the
+chapter, and to re-budget down if it came back empty.
+
+It did not come back empty. It came back with a better claim than the one it was
+sent to test.
+
+**Design.** 3 theta x k in {5, 10, 20, 40} x n in {400, 800} x 20 seeds on
+`miura_ori(6, 6)`, three reference geometries, two candidates: the exact
+unfolding and a two-component PCA of the folded cloud. The exact unfolding is
+handed to the evaluator as though it were a submission, which is the one thing a
+benchmark with known truth can do and a real dataset cannot. An **inversion** is
+an evaluator ranking the exact answer below PCA.
+
+**1. The inversion exists, and it obeys a law in k and theta.**
+
+| ambient-referenced continuity | k = 5 | k = 10 | k = 20 | k = 40 |
+|---|---:|---:|---:|---:|
+| theta = 0.2 | 0.000 | 0.050 | 0.375 | 0.850 |
+| theta = 0.5 | 0.000 | 0.225 | 0.825 | 1.000 |
+| theta = 0.8 | 0.275 | 0.875 | 1.000 | 1.000 |
+
+Monotone in both, and certain in the corner. That is the quantitative law the
+chapter was budgeted for, and it was never observable on the pleat this claim
+originally came from.
+
+**2. The margin is negligible, and that is the stronger finding.** Continuity's
+preference for PCA never exceeds **0.003** -- two orders of magnitude below the
+book's own reportable difference -- while the two candidates' reconstruction
+errors at theta = 0.8 are **0.000 and 0.108**. The claim the numbers support is
+not "the evaluator prefers a wrong embedding by X". It is that continuity cannot
+distinguish a perfect embedding from a plainly wrong one *at all*, and reports
+both as excellent. The chapter must write that, and the temptation will be to
+write the weaker version because it sounds bolder.
+
+**3. Optimism is not uniform, and "four metrics, one number" is the wrong
+frame.** At n = 800, kNN preservation and Q_NX rank the exact chart first, by
+margins clearing the reportable difference in 44% and 33% of cells;
+trustworthiness is inert either way at 1e-4; continuity is the one that inverts.
+Four metrics, four different answers.
+
+**4. The reference geometry dominates the metric.** Graph-referenced results
+match ambient-referenced ones to three decimals on every metric, and
+chart-referenced results **never invert at any k, theta or n**. The law to state
+is which question each evaluator is answering, not a correction factor to apply
+-- which is what the audit design hoped for and what the numbers deliver.
+
+**5. A caveat that must not be buried.** The rank metrics' inversions are largely
+a small-sample effect: kNN inverts on 30% of cells at n = 400 and 3% at n = 800.
+Continuity's is not -- it holds at 44% at n = 800. Any figure pooling over n
+reports two phenomena as one.
+
+Chapter 9's budget stands at 4,400 and its specification is rewritten in
+`CHAPTERS.md` against these numbers, before a word of it is drafted. The pilot
+artefact is `data/processed/evaluator-audit-pilot.rds`, with provenance.
+
+### Publishing: three surfaces that were silently broken
+
+Not a tidy-up. Each of these is a surface that looked fine to anyone who built
+the book and was broken for someone reading it, with no check that could see it.
+
+**`CITATION.cff` rendered an empty citation dialog.** It carried `type: book` at
+the top level. In CFF 1.2.0 the top level describes the REPOSITORY and its `type`
+enum admits only `software` and `dataset`; GitHub answers an invalid type by
+rendering nothing rather than by reporting an error, so the file had been broken
+for as long as it had existed and looked correct in the source. The repository is
+`software` now and the book is a `preferred-citation`, which is also the honest
+statement -- the repository is not the work.
+
+`scripts/check-citation-cff.R` is the check. Not a full schema validator --
+cffconvert is, and it is a Python dependency this repository does not otherwise
+have -- but it covers the rules whose violation produces exactly that silent
+failure, and it was demonstrated red on the file as shipped. It also notes that
+four files claim version 0.1.0 against a repository with no tags at all.
+
+**The dark mode was half-applied, and the half that was missing was unreadable.**
+Measured, reproducing the audit's numbers exactly:
+
+| surface | as shipped | now |
+|---|---:|---:|
+| search dropdown text | **1.40:1** | 10.27:1 |
+| code comments | **1.90:1** | 9.17:1 |
+| code variables | **1.01:1** | 9.02:1 |
+
+The failure is structural rather than careless. `style/style.css` recolours the
+page through custom properties, and the two surfaces it missed are ones bs4_book
+paints with literals -- `background-color: #fff` on the dropdown, and the a11y
+LIGHT syntax palette. **A token system hides exactly the places it does not
+cover**, which is worth stating as a lesson rather than as a bug. Both are
+replaced with the a11y dark palette, which is the same source's companion.
+
+`scripts/check-contrast.R` computes all eighteen pairs the book renders text on,
+in both themes, from WCAG relative luminance. Base R, no CSS parser and no
+library, so it runs in the same job as the chapter lint. It also fails if a
+colour it checks has disappeared from the stylesheet -- otherwise it drifts into
+a green report about colours nobody renders.
+
+**The EPUB had an invalid `dc:language`, a fresh random identifier on every
+build, and no licence.** Two builds of the same text were two different
+publications to a library system, and a CC-BY work shipped without the one field
+it cannot omit. `lang`, `identifier`, `rights`, `publisher` and `keywords` are in
+`index.Rmd`'s front matter, along with `papersize: a4` and a list of figures --
+53 figures is past the point where a reader finds one by leafing.
+
+### One cell, three producers -- and two methods that ignored their own k
+
+**`one_cell()` lived inside `run-benchmark-grid.R`**, so the other two grids the
+book specifies could not have it. That is a large part of why they did not
+exist: `part2-sweeps.rds` and `classic-grid.rds` were two of the nine specified
+artefacts with no producer, and the reason was not that the work was hard.
+
+`R/grid.R`'s `grid_cell()` is that cell. Verified numerically identical on the
+smoke grid -- every numeric column unchanged, plus a `d` column recording the
+target dimension. `scripts/run-part2-sweeps.R` sweeps k where the main grid
+holds it fixed; `scripts/run-classic-grid.R` scores the Swiss roll, the S-curve
+and the severed sphere through the same function, the same metrics and the same
+floor. A comparison in which the two sides are scored by two code paths is not a
+comparison.
+
+**Writing the k-sweep found that two methods never used k.** The audit had
+flagged `embed_tsne()`, which declared `k` and passed a fixed perplexity of 30.
+`embed_diffusion()` does the same thing: it took `k` and set its kernel bandwidth
+from the 1-NN distance regardless.
+
+Both would have drawn a flat curve, and a flat curve is a finding -- it reads as
+"insensitive to neighbourhood size", which for t-SNE is the opposite of what it
+is known for. Perplexity IS t-SNE's neighbourhood parameter, so k maps to it
+directly; the diffusion bandwidth now comes from the k-th neighbour, which is
+what `embed_laplacian()` already did, so the two kernel methods finally set their
+scale the same way. Measured at n = 400 over k in {5, 10, 20, 40}, Q_NX@10 goes
+0.759 to 0.871 for t-SNE and 0.762 to 0.847 for diffusion; both were constant
+before.
+
+This changes both methods at `K_DEFAULT`. That is deliberate and it is made
+**now, before the main grid has ever been generated**, so no committed artefact
+is invalidated by it. A grid that states a k which does not reach the method has
+a column that lies.
+
+The sweep carries the check that makes this catchable next time: it names PCA
+and classical MDS as the genuinely k-free methods and fails if anything else
+draws a flat curve. The first version of that check compared raw spreads and
+passed on a method that ignores k entirely, because seed variation swamps
+k-insensitivity -- it compares the mean at each k now, and reverting `embed_tsne`
+turns it red and names t-SNE.
+
+### A check that was not running
+
+`check-artefact-producers.R` and `check-contrast.R` were described in two commit
+messages as running in CI. They were not. The artefact step was added to
+`lint.yml`, then removed again so that a commit would not land knowingly red
+while the E1 artefacts were regenerating -- and the removal was never undone. The
+later edit that meant to add the contrast step anchored on the text of the step
+that had been removed, so it matched nothing and silently did nothing.
+
+Both are in `lint.yml` now, and the edit that put them there asserts its anchor
+rather than replacing on a best-effort basis. Recorded here rather than quietly
+fixed, because it is precisely the failure this phase is about: a change that
+looks applied and is not, described in prose as done.
+
+The check, once running, immediately earned its keep. It refused three `OPEN`
+entries that had stopped being true -- `evaluator-audit`, `part2-sweeps` and
+`classic-grid` all have producers now -- and it refused the committed
+`product-grid.rds`, which had been produced across ten seeds. That artefact is
+removed from the tree rather than exempted: unlike E1's arms, which trade seeds
+for coverage of a setting space and say so, ten seeds here was a default nobody
+had defended.
+
+## Phase 20 — the evidence layer, generated
+
+Five artefacts, all from commit `f1bcc5f`, all with `dirty = FALSE` and one `R/`
+tree hash between them. This is the first time the book has had an evidence layer
+that `scripts/check-artefact-producers.R` reports as intact.
+
+### E1, regenerated
+
+Three arms, one `r_sha`, full provenance blocks, `e1-difficulty` at 990 rows.
+The first regeneration of these had arm A produced under a different `R/` than
+arms A2 and B, because a commit landed mid-run -- the difference was an unused
+new file and could not have changed a number, which is exactly the reasoning the
+`dirty` flag exists to stop anyone relying on. Re-run from a clean tree instead.
+
+### The seed budget, and what it costs standing rule 1
+
+Within-cell standard deviation of excess over the floor, worst cell over
+3 theta x 2 noise at n = 800, 40 seeds, and the seeds needed to make a difference
+of `MIN_REPORTABLE` detectable at 80% power:
+
+| method | sd | seeds needed |
+|---|---:|---:|
+| t-SNE | 0.2873 | **3,241** |
+| LLE | 0.2034 | **1,624** |
+| Laplacian eigenmaps | 0.0446 | 79 |
+| UMAP | 0.0438 | 76 |
+| diffusion maps | 0.0339 | 46 |
+| Isomap | 0.0159 | 10 |
+| PCA / classical MDS | 0.0132 | 7 |
+
+**Standing rule 1's floor of 20 is two orders of magnitude short for two
+methods and short for five of the eight.** That is a finding about the benchmark,
+not a compute plan: nobody is going to run 3,241 seeds, and the honest response
+is to say that at 20 seeds this benchmark cannot resolve a 0.02 difference for
+t-SNE, LLE, the Laplacian, UMAP or diffusion maps, and to let the pre-registered
+selection rule decline where it must. The rule was written before this was
+measured, which is the only reason that sentence can be written now.
+
+Note that LLE and the Laplacian are registered as DETERMINISTIC. Their spread is
+not method stochasticity -- it is sensitivity to which 800 points were drawn. A
+seed budget derived from stochastic methods alone would have missed the two
+worst offenders.
+
+### The product grid, and a crossover the audit's own re-measurement missed
+
+12,960 rows, 20 seeds, `boundary = FALSE`, chart-exit fraction asserted 0 in
+every cell, 153 minutes. Mean excess over the floor at d = 2, crease arm:
+
+| theta | PCA / MDS | Isomap | diffusion | Laplacian |
+|---|---:|---:|---:|---:|
+| 0.1 | **0.0063** | 0.0160 | 0.0771 | 0.0737 |
+| 0.5 | **0.0034** | 0.0157 | 0.0535 | 0.0716 |
+| 0.7 | **0.0047** | 0.0162 | 0.0248 | 0.0693 |
+| 0.8 | 0.0201 | **0.0194** | 0.0291 | 0.0694 |
+| 0.9 | 0.1839 | **0.0405** | 0.1901 | 0.0770 |
+
+**The ordering crosses over at theta = 0.8.** ROADMAP.md section 9 states, as a
+verified re-measurement, that "PCA/MDS have the lowest excess at all nine theta"
+and that "ambient < geodesic < neighbourhood holds throughout". Neither survives
+20 seeds at production settings: Isomap takes the lead at 0.8 and holds it at
+0.9, where the ambient methods lose a factor of forty.
+
+This is the strongest vindication standing rule 2 has had. A single summary
+number reverses the ordering the curve shows at seven of nine theta, and the mean
+over theta would have reported Isomap as the winner outright -- which is also
+wrong. The benchmark's whole reason to exist is that method ranking is a function
+of difficulty, and here it is.
+
+### Part II's k-sweep
+
+3,780 rows. Every method that takes a k now has a curve, because two of them did
+not use theirs until this phase. Q_NX at theta = 0.5:
+
+| method | k=5 | k=12 | k=20 | k=45 | k=70 |
+|---|---:|---:|---:|---:|---:|
+| Isomap | 0.851 | 0.941 | **0.950** | 0.942 | 0.936 |
+| LLE | 0.428 | 0.906 | 0.929 | 0.931 | 0.930 |
+| Laplacian | 0.701 | 0.766 | **0.777** | 0.766 | 0.759 |
+| t-SNE | 0.726 | 0.786 | 0.820 | 0.867 | 0.881 |
+| PCA / MDS | 0.944 | 0.944 | 0.944 | 0.944 | 0.944 |
+
+Isomap and the Laplacian have interior optima at k = 20; LLE is catastrophic at
+k = 5 and recovers by 12; t-SNE and UMAP rise monotonically over the whole range.
+PCA and MDS are flat to the digit, which is the control the sweep needs and the
+check it enforces.
+
+### The classic grid
+
+4,680 rows over the Swiss roll, the S-curve and the severed sphere, scored by the
+same `grid_cell()`, the same metrics and the same floor. The floor is **0 in
+every cell**, because all three have two-dimensional charts and the target is
+two-dimensional -- the same statement the main crease grid makes, and the reason
+the product construction exists. On these three, every unit of error is loss the
+method is responsible for.
+
+## Phase 21 — the grid, the audit, and the first chapter
+
+### The main grid
+
+10,800 rows, 1,200 cells, 20 seeds at n = 800, 294 minutes on four cores,
+`dirty = FALSE`. The last artefact the book specifies that had never been
+produced.
+
+1,601 fits did not run and the artefact says why, which the old schema could
+not: 1,200 autoencoder cells declared unavailable, 400 Laplacian declines and
+one from diffusion maps. The 400 is the audit's S1 finding reproduced exactly --
+`embed_laplacian()` returns NULL on **every** outlier-noise cell, 400 of its
+1,200 -- and it is now a `status` and a `reason` in the table rather than an
+indistinguishable `ran = FALSE`.
+
+### The pre-registered rule, applied for the first time
+
+`select_method()` was committed before this grid existed. Run against it, over
+theta 0.4-0.6:
+
+| noise | R | decision | why |
+|---|---:|---|---|
+| none | 3.67 | select **MDS** | Isomap leads at 0.0272 but PCA and MDS are 0.0120 behind -- **below the reportable difference**, so it is a tie, broken toward the method that assumes least |
+| ambient | 4.78 | select **MDS** | the top three are within 0.0009 of each other |
+| outlier | 14.9 | select **UMAP** | ahead by 0.0485, which clears the threshold; the Laplacian is **excluded** for declining more than a tenth of its cells |
+
+Two things worth having written down before the numbers were seen. The rule
+**declines to name Isomap the winner** in the clean regime even though it is
+first, because the margin is not reportable -- that is the whole of what a
+pre-registered threshold buys. And under outlier noise the ordering inverts: a
+neighbourhood method beats the ambient methods outright, on a benchmark where
+the ambient methods win everywhere else.
+
+Read together with the seed budget, the two results are consistent and the pair
+is the story. The benchmark **can** separate method families -- R runs from 3.67
+to 14.9 -- and **cannot** separate methods within a family, because those
+differences are smaller than a spread that would need thousands of seeds to
+resolve. The rule says so instead of picking.
+
+### The evaluator audit, at full size
+
+19,200 rows, 20 theta x 4 k x 2 n x 20 seeds, 129 minutes. The pilot's finding
+survives and gains two controls that make the mechanism unambiguous.
+
+Ambient-referenced continuity's inversion rate, the share of cells where the
+evaluator ranks the exact unfolding below a two-component PCA:
+
+| | k = 5 | k = 10 | k = 20 | k = 40 |
+|---|---:|---:|---:|---:|
+| theta = 0 | 0.00 | 0.00 | 0.00 | 0.00 |
+| theta = 0.1 | 0.05 | 0.15 | 0.25 | 0.58 |
+| theta = 0.5 | 0.00 | 0.22 | 0.82 | 1.00 |
+| theta = 0.9 | 0.98 | 1.00 | 1.00 | 1.00 |
+
+**At theta = 0 the rate is exactly zero, at every k and every metric.** A flat
+sheet contracts nothing, so ambient distance *is* chart distance and there is
+nothing to invert. **Chart-referenced evaluators never invert either -- not once
+in 19,200 rows.** Two controls, both predicted by the contraction and both
+clean, which is what turns a rate into a mechanism.
+
+The effect size is unchanged from the pilot and is the part that must not be
+overstated: continuity's margin never exceeds 0.0223 and clears the reportable
+difference in 0.3% of cells. kNN preservation and Q_NX have margins an order of
+magnitude larger, and they mostly point the other way -- those two rank the truth
+first. The supportable claim is that **continuity cannot distinguish a perfect
+embedding from a plainly wrong one**, not that it prefers the wrong one by a
+margin worth reporting.
+
+### Chapter 2, drafted
+
+The first chapter of the book, and the first measurement of what drafting costs.
+
+3,404 words against a 3,900 budget -- **13% under**, inside the roadmap's own
+tolerance for R4 and without feeling thin. That is data for the re-budget
+question rather than a shortfall to pad: the section that came in shortest is
+`geom-core`, and it came in shortest because the derivation it carries is
+genuinely five steps long and not seven.
+
+Four figures, thirteen chunks, fourteen citations, eighteen inline `r`
+expressions and no typed number anywhere. It knits clean. Every claim in it is a
+test: the isometry over the theta sweep, the exact sin(rho/2) contraction, the
+floating-point floor under "strictly", Maekawa, and the clearance between
+non-adjacent facets.
+
+Its diagnostics section is about three of this project's own errors, which the
+specification asked for and which turned out to be the easiest section to write:
+an isometry test cannot tell a fold from a pleat; Maekawa cannot tell a labelling
+from its inverse; and a first-order flex at the flat state is a property of being
+flat rather than of being foldable. The moral the chapter draws is the one this
+whole phase has been earning -- **a test that a correct implementation passes is
+not the same as a test a wrong one fails.**
+
+### The anchor namespace, third time
+
+`check_anchors()` derives a chapter's mnemonic from the anchors themselves now,
+as their longest common prefix. Two earlier rules failed on the same chapters:
+stripping a trailing word off the first anchor cannot tell `intro-answer-key`
+from `folding-geometry-question`, and taking the H1's anchor instead is wrong the
+other way, because the specification deliberately pairs `{#folding-geometry}`
+with `geom-` and `{#comparison}` with `comp-`. What the rule is actually for is
+pandoc id collision, so it now checks the thing that matters and could not be
+seen from inside one file: that no two chapters have chosen the same namespace.
+
