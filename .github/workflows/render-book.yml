@@ -5,6 +5,10 @@ on:
     branches: [main]
   workflow_dispatch:
 
+concurrency:
+  group: render-book-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: write
 
@@ -159,6 +163,27 @@ jobs:
           python3 tests/test_split_chapter_pdfs.py
           python3 scripts/finalize-book.py docs
           python3 scripts/check-book.py docs
+
+      - name: Reject counting pixels in source and rendered pages
+        run: python3 scripts/check-no-counting-pixels.py .
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Verify reader interactions
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+          npm run test:browser
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build and verify every book and chapter download
+        run: bash scripts/build-downloads-ci.sh docs folding-in-r https://r-heller.github.io/folding-in-r/
 
       - name: Deploy to gh-pages
         uses: JamesIves/github-pages-deploy-action@v4
