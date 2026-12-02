@@ -2,7 +2,6 @@
 
 <html lang="en-GB">
 <head>
-<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
 <title>About the author | Folding in R</title>
@@ -126,7 +125,7 @@
 </div>
 <!-- page-provenance:end -->
 <p>R. Heller is a physician and biomedical researcher working on trauma
-immunology, laboratory diagnostics, and reproducible analysis workflows.
+immunology, laboratory diagnostics, and reproducible analysis workflows.</p>
 </div>
 <!-- Dark / light mode toggle (replaces Harrer's emoji with a Font Awesome glyph) -->
 <div class="sticky-item">
@@ -135,16 +134,16 @@ immunology, laboratory diagnostics, and reproducible analysis workflows.
 </button>
 </div>
 <script>
-  (function {
+  (function () {
     var stored = localStorage.getItem('themeMode');
     var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
     var initial = stored || (prefersDark ? 'dark' : 'light');
     document.documentElement.setAttribute('data-theme', initial);
 
-    document.addEventListener('DOMContentLoaded', function {
+    document.addEventListener('DOMContentLoaded', function () {
       var btn = document.getElementById('mode-switch');
       if (!btn) return;
-      btn.addEventListener('click', function {
+      btn.addEventListener('click', function () {
         var current = document.documentElement.getAttribute('data-theme');
         var next = current === 'dark' ? 'light' : 'dark';
         document.documentElement.setAttribute('data-theme', next);
@@ -153,7 +152,7 @@ immunology, laboratory diagnostics, and reproducible analysis workflows.
     });
   })();
 </script><!-- Left-sidebar Part dividers: add the roman numeral bs4_book leaves off --><script>
-  document.addEventListener("DOMContentLoaded", function {
+  document.addEventListener("DOMContentLoaded", function () {
     // bookdown 0.47 renders "# (PART)" into the bs4_book sidebar by itself, as
     // <li class="book-part">Folding</li> — earlier versions did not, and the
     // script inherited from methods-in-r injected its own <li> keyed on
@@ -193,7 +192,7 @@ immunology, laboratory diagnostics, and reproducible analysis workflows.
 <script>
 // A pasted query can arrive before bookdown's focus-triggered index fetch ends.
 // Keep that first query pending until the index is ready.
-(function {
+(function () {
   var search = window.searchFuse;
   if (typeof search !== 'function') return;
   var ready;
@@ -208,7 +207,7 @@ immunology, laboratory diagnostics, and reproducible analysis workflows.
           ignoreFieldNorm: true, threshold: 0.1, includeMatches: true,
           includeScore: true
         });
-      }).catch(function { ready = undefined; });
+      }).catch(function () { ready = undefined; });
       await ready;
     }
     return search(query, callback);
@@ -236,14 +235,14 @@ immunology, laboratory diagnostics, and reproducible analysis workflows.
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Folding in R</strong>: Origami, Manifolds, and Dimension Reduction" was written by R. Heller. It was last built on 2026-11-10.</p>
+<p>"<strong>Folding in R</strong>: Origami, Manifolds, and Dimension Reduction" was written by R. Heller. It was last built on 2026-12-02.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
 </div>
 </div></div>
 </footer><!-- dynamically load mathjax for compatibility with self-contained --><script>
-  (function {
+  (function () {
     var script = document.createElement("script");
     script.type = "text/javascript";
     var src = "true";

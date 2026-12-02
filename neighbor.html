@@ -2,7 +2,6 @@
 
 <html lang="en-GB">
 <head>
-<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
 <title>Chapter 6 Neighbour embeddings | Folding in R</title>
@@ -270,16 +269,16 @@ Figure 6.1: One folded sample, embedded four ways. Colour is the first chart coo
 <p>Figure <a href="neighbor.html#fig:nbr-fig-embeddings">6.1</a> is one cell of the grid — a Miura at
 <span class="math inline">\(\theta =\)</span> 0.5, 800 points, no noise — seen four ways. LLE
 returns the chart to within 0.092; UMAP to
-0.18; Laplacian eigenmaps to
+0.21; Laplacian eigenmaps to
 0.22; t-SNE, at this neighbourhood size, to
 0.63, which is most of the way to the score a
 random configuration earns.</p>
 <p>The <span class="math inline">\(Q_{NX}\)</span> column tells a different story about the same four pictures.
 Scored at <span class="math inline">\(K =\)</span> 20 <strong>against the chart</strong>, they run
 0.911, 0.757,
-0.767 and 0.755. t-SNE,
+0.771 and 0.754. t-SNE,
 last by Procrustes distance by a factor of
-3.5, is <em>ahead</em> of UMAP on
+3, is <em>ahead</em> of UMAP on
 rank preservation. That is not a contradiction and not a defect in either
 metric: one reads distances and the other reads rank order, and an embedding
 that shatters the sheet into islands can keep every local rank while destroying
@@ -304,13 +303,13 @@ Figure 6.2: t-SNE on one sample at four perplexities. Left to right the picture 
 </div>
 <p>The left-hand panel of Figure <a href="neighbor.html#fig:nbr-fig-perplexity">6.2</a> is the picture
 practitioners recognise and reward: crisp, well-separated islands, obvious
-structure, something to point at. It scores 0.88. The
+structure, something to point at. It scores 0.89. The
 right-hand panel is a featureless filled quadrilateral with no structure to
 point at whatsoever. It scores 0.089, a factor of
-9.9 better, and it is featureless because
+10 better, and it is featureless because
 <strong>the answer is a flat rectangular patch</strong>. The truth here has no clusters in it. Every
 island in the left-hand panel is an artefact of the setting.</p>
-<p><span class="math inline">\(Q_{NX}\)</span> against the chart moves the same way — 0.727 to
+<p><span class="math inline">\(Q_{NX}\)</span> against the chart moves the same way — 0.731 to
 0.875 — so this is not one metric’s idiosyncrasy. What
 disagrees with both is the eye. The tuning advice that circulates for these
 methods is largely advice about how the picture looks
@@ -509,8 +508,8 @@ neighbourhood it sits below LLE, at 0.858
 against 0.883, and only overtakes it a
 few neighbours later. A geodesic method has no special claim on the very local
 rank order, which is exactly the part LLE is built out of.</p>
-<p>t-SNE is the only curve that falls: 0.848 at <span class="math inline">\(K =\)</span>
-2, 0.685 at <span class="math inline">\(K =\)</span> 400. It
+<p>t-SNE is the only curve that falls: 0.841 at <span class="math inline">\(K =\)</span>
+2, 0.696 at <span class="math inline">\(K =\)</span> 400. It
 buys the local structure it is best at by spending the global structure, which
 is the trade its critics describe and its defenders accept
 <span class="citation">(<a href="references.html#ref-chari2023specious">1</a>,<a href="references.html#ref-lause2024elephant">2</a>)</span>. Here the trade is priced exactly,
@@ -873,7 +872,7 @@ necessary and not sufficient.</p>
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Folding in R</strong>: Origami, Manifolds, and Dimension Reduction" was written by R. Heller. It was last built on 2026-11-10.</p>
+<p>"<strong>Folding in R</strong>: Origami, Manifolds, and Dimension Reduction" was written by R. Heller. It was last built on 2026-12-02.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
