@@ -23,7 +23,7 @@ abstract: >-
 authors:
   - family-names: Heller
     given-names: R.
-    affiliation: "Ulm University; Technische Universität Berlin; Charité – Universitätsmedizin Berlin"
+    affiliation: "Ulm University"
 version: 0.1.0
 date-released: "2026-07-29"
 license: CC-BY-4.0
@@ -43,7 +43,7 @@ preferred-citation:
   authors:
     - family-names: Heller
       given-names: R.
-      affiliation: "Ulm University; Technische Universität Berlin; Charité – Universitätsmedizin Berlin"
+      affiliation: "Ulm University"
   year: 2026
   url: "https://r-heller.github.io/folding-in-r/"
   abstract: >-
