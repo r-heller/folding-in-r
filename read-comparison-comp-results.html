@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+<title>Crease patterns vs. the Swiss roll — Results | Folding in R</title>
+<meta content="R. Heller" name="author">
+<meta content="Match each Swiss roll to the \(\theta\) whose measured \(g/s\) is nearest, keep the ones landing inside the crease family’s range, and score both sides from the committed grids at the same e" name="description">
+<meta content="bookdown 0.47 with bs4_book()" name="generator">
+<meta content="Crease patterns vs. the Swiss roll — Results | Folding in R" property="og:title">
+<meta content="book" property="og:type">
+<meta content="https://r-heller.github.io/folding-in-r/read-comparison-comp-results.html" property="og:url">
+<meta content="https://r-heller.github.io/folding-in-r/images/cover.png" property="og:image">
+<meta content="Match each Swiss roll to the \(\theta\) whose measured \(g/s\) is nearest, keep the ones landing inside the crease family’s range, and score both sides from the committed grids at the same e" property="og:description">
+<meta content="summary" name="twitter:card">
+<meta content="Crease patterns vs. the Swiss roll — Results | Folding in R" name="twitter:title">
+<meta content="Match each Swiss roll to the \(\theta\) whose measured \(g/s\) is nearest, keep the ones landing inside the crease family’s range, and score both sides from the committed grids at the same e" name="twitter:description">
+<meta content="https://r-heller.github.io/folding-in-r/images/cover.png" name="twitter:image">
+<!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script crossorigin="anonymous" src="https://kit.fontawesome.com/6ecbd6c532.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><link href="libs/Inter-0.4.10/font.css" rel="stylesheet">
+<link href="libs/JetBrains_Mono-0.4.10/font.css" rel="stylesheet">
+<script src="libs/bs3compat-0.11.0/transition.js"></script><script src="libs/bs3compat-0.11.0/tabs.js"></script><script src="libs/bs3compat-0.11.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="style/font-awesome.min.css" rel="stylesheet">
+<script data-domain="r-heller.github.io/folding-in-r" defer src="https://analytics.hellebo.de/js/script.file-downloads.outbound-links.js"></script><script crossorigin="anonymous" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js"></script><script crossorigin="anonymous" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js"></script><!-- CSS --><style type="text/css">
+    
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  </style>
+<style type="text/css">
+    /* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+        }
+    .hanging div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }
+  </style>
+<link href="style/style.css" rel="stylesheet">
+<style id="unified-book-download-style">
+.book-downloads--unified {display:flex!important;flex-wrap:wrap;gap:12px 24px;margin:16px 0 24px!important;padding:14px 16px!important;border:1px solid #a8adb4;border-radius:8px;background:transparent;color:inherit;font-family:system-ui,sans-serif;font-size:14px;line-height:1.4;box-sizing:border-box;max-width:100%;}
+.book-downloads--unified .book-download-group {display:flex;align-items:center;flex-wrap:wrap;gap:8px;}
+.book-downloads--unified .book-download-label {font-weight:600;margin-right:4px;}
+.book-downloads--unified a {display:inline-flex;align-items:center;gap:5px;padding:6px 9px;border:1px solid currentColor;border-radius:5px;text-decoration:none!important;font-weight:600;color:inherit;}
+.book-downloads--unified a:hover {background:rgba(127,127,127,.14);}
+.book-downloads--unified a:focus-visible {outline:3px solid #2684d9;outline-offset:3px;}
+.book-downloads--unified svg {height:20px;width:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+.book-downloads:not(.book-downloads--unified),.book-download-footer,.sidebar-downloads {display:none!important;}
+@media(max-width:500px){.book-downloads--unified{gap:12px;padding:12px!important;}.book-downloads--unified .book-download-group{width:100%;}.book-downloads--unified .book-download-label{min-width:92px;}}
+@media print{.book-downloads--unified{display:none!important;}}
+</style><link rel="canonical" href="https://r-heller.github.io/folding-in-r/read-comparison-comp-results.html"></head>
+<body data-spy="scroll" data-target="#toc">
+<div class="container-fluid">
+<div class="row">
+<header class="col-sm-12 col-lg-3 sidebar sidebar-book"><a class="sr-only sr-only-focusable" href="#content">Skip to main content</a>
+<div class="d-flex align-items-start justify-content-between">
+<h1>
+<a href="index.html" title="Origami, Manifolds, and Dimension Reduction">Folding in R</a>:
+        <small class="text-muted">Origami, Manifolds, and Dimension Reduction</small>
+</h1>
+<button aria-controls="main-nav" aria-expanded="true" class="btn btn-outline-primary d-lg-none ml-2 mt-1" data-target="#main-nav" data-toggle="collapse" type="button"><i class="fas fa-bars"></i><span class="sr-only">Show table of contents</span></button>
+</div>
+<div class="collapse-lg" id="main-nav">
+<form role="search">
+<input aria-label="Search" class="form-control" id="search" placeholder="Search" type="search">
+</form>
+<nav aria-label="Table of contents"><h2>Table of contents</h2>
+<ul class="book-toc list-unstyled">
+<li><a class="" href="index.html">Preface</a></li>
+<li><a class="" href="impressum.html">Impressum</a></li>
+<li><a class="" href="acknowledgments.html">Acknowledgments</a></li>
+<li><a class="" href="how-to-use-this-book.html">How to use this book</a></li>
+<li class="book-part">Folding</li>
+<li><a class="" href="intro.html"><span class="header-section-number">1</span> Introduction</a></li>
+<li><a class="" href="folding-geometry.html"><span class="header-section-number">2</span> The geometry of folding</a></li>
+<li><a class="" href="generative.html"><span class="header-section-number">3</span> Folding as a generative model</a></li>
+<li class="book-part">Methods under test</li>
+<li><a class="" href="linear.html"><span class="header-section-number">4</span> Linear projections and where they break</a></li>
+<li><a class="" href="geodesic.html"><span class="header-section-number">5</span> Geodesic methods</a></li>
+<li><a class="" href="neighbor.html"><span class="header-section-number">6</span> Neighbour embeddings</a></li>
+<li><a class="" href="autoencoders.html"><span class="header-section-number">7</span> Learned folds</a></li>
+<li class="book-part">The benchmark</li>
+<li><a class="" href="benchmarks.html"><span class="header-section-number">8</span> Building crease-pattern manifolds</a></li>
+<li><a class="" href="evaluation.html"><span class="header-section-number">9</span> Ground truth and the evaluators</a></li>
+<li><a class="" href="results.html"><span class="header-section-number">10</span> Benchmark results</a></li>
+<li><a class="active" href="comparison.html"><span class="header-section-number">11</span> Crease patterns vs. the Swiss roll</a></li>
+<li class="book-part">Application</li>
+<li><a class="" href="application.html"><span class="header-section-number">12</span> From benchmark to decision</a></li>
+<li class="book-part">Reference material</li>
+<li><a class="" href="notation.html"><span class="header-section-number">A</span> Notation</a></li>
+<li><a class="" href="datasets.html"><span class="header-section-number">B</span> Datasets and codebook</a></li>
+<li><a class="" href="glossary.html">Glossary</a></li>
+<li><a class="" href="colophon.html">Colophon</a></li>
+<li><a class="" href="about-the-author.html">About the author</a></li>
+<li><a class="" href="citing.html">Citing this book</a></li>
+<li><a class="" href="references.html">References</a></li>
+</ul>
+<div class="book-extra">
+<p><a href="https://github.com/r-heller/folding-in-r" id="book-repo">View book source <i class="fab fa-github"></i></a></p>
+</div>
+</nav>
+</div>
+</header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><img src="https://vg09.met.vgwort.de/na/20edb317d306461dbd4ab33e10b2fcba" width="1" height="1" alt="" loading="eager" referrerpolicy="no-referrer-when-downgrade"><div class="section level1" id="comparison" number="11">
+<h1>Crease patterns vs. the Swiss roll — Results</h1><nav aria-label="Book and chapter downloads" class="book-downloads book-downloads--unified"><div class="book-download-group"><span class="book-download-label">Entire book</span><a aria-label="Download entire book as PDF" download="" href="folding-in-r.pdf" title="Download entire book as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download entire book as EPUB" download="" href="folding-in-r.epub" title="Download entire book as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div><div class="book-download-group"><span class="book-download-label">This chapter</span><a aria-label="Download this chapter as PDF" download="" href="downloads/chapters/comparison.pdf" title="Download this chapter as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download this chapter as EPUB" download="" href="downloads/chapters/comparison.epub" title="Download this chapter as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div></nav>
+<nav aria-label="Article navigation"><a href="comparison.html">11 Crease patterns vs. the Swiss roll</a> · <a href="read-comparison-comp-core.html">Previous article</a> · <a href="read-comparison-comp-diagnostics.html">Next article</a></nav><!-- page-provenance:start -->
+<div class="page-provenance">
+<p><em>R. Heller · Date: 2026-07-29 · Last changed: 2026-09-07</em></p>
+</div>
+<!-- page-provenance:end -->
+<div data-editorial-body="" class="article-reading"><div class="section level2" id="comp-results" number="11.5">
+<h2>
+<span class="header-section-number">11.5</span> Results<a aria-label="anchor" class="anchor" href="#comp-results"><i class="fas fa-link"></i></a>
+</h2>
+<div class="section level3" id="the-head-to-head-matched-on-separation-alone" number="11.5.1">
+<h3>
+<span class="header-section-number">11.5.1</span> The head-to-head, matched on separation alone<a aria-label="anchor" class="anchor" href="#the-head-to-head-matched-on-separation-alone"><i class="fas fa-link"></i></a>
+</h3>
+<p>Match each Swiss roll to the <span class="math inline">\(\theta\)</span> whose measured <span class="math inline">\(g/s\)</span> is nearest, keep the
+ones landing inside the crease family’s range, and score both sides from the
+committed grids at the same eight methods, the same twenty seeds and no noise.</p>
+<div class="sourceCode" id="cb83"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">mi</span> <span class="op">&lt;-</span> <span class="va">cell</span><span class="op">[</span><span class="va">cell</span><span class="op">$</span><span class="va">family</span> <span class="op">==</span> <span class="st">"Miura"</span>, <span class="op">]</span></span>
+<span><span class="va">ro</span> <span class="op">&lt;-</span> <span class="va">cell</span><span class="op">[</span><span class="va">cell</span><span class="op">$</span><span class="va">family</span> <span class="op">==</span> <span class="st">"Swiss roll"</span>, <span class="op">]</span></span>
+<span><span class="va">ro</span> <span class="op">&lt;-</span> <span class="va">ro</span><span class="op">[</span><span class="va">ro</span><span class="op">$</span><span class="va">gs</span> <span class="op">&gt;=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">min</a></span><span class="op">(</span><span class="va">mi</span><span class="op">$</span><span class="va">gs</span><span class="op">)</span> <span class="op">&amp;</span> <span class="va">ro</span><span class="op">$</span><span class="va">gs</span> <span class="op">&lt;=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">max</a></span><span class="op">(</span><span class="va">mi</span><span class="op">$</span><span class="va">gs</span><span class="op">)</span>, <span class="op">]</span></span>
+<span><span class="va">near</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html">vapply</a></span><span class="op">(</span><span class="va">ro</span><span class="op">$</span><span class="va">gs</span>, <span class="kw">function</span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/which.min.html">which.min</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">abs</a></span><span class="op">(</span><span class="va">mi</span><span class="op">$</span><span class="va">gs</span> <span class="op">-</span> <span class="va">x</span><span class="op">)</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/integer.html">integer</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">ro</span><span class="op">$</span><span class="va">theta</span>    <span class="op">&lt;-</span> <span class="va">mi</span><span class="op">$</span><span class="va">par</span><span class="op">[</span><span class="va">near</span><span class="op">]</span></span>
+<span><span class="va">ro</span><span class="op">$</span><span class="va">mismatch</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">abs</a></span><span class="op">(</span><span class="va">mi</span><span class="op">$</span><span class="va">gs</span><span class="op">[</span><span class="va">near</span><span class="op">]</span> <span class="op">-</span> <span class="va">ro</span><span class="op">$</span><span class="va">gs</span><span class="op">)</span> <span class="op">/</span> <span class="va">ro</span><span class="op">$</span><span class="va">gs</span></span>
+<span></span>
+<span><span class="va">A</span> <span class="op">&lt;-</span> <span class="va">classic</span><span class="op">[</span><span class="va">classic</span><span class="op">$</span><span class="va">family</span> <span class="op">==</span> <span class="st">"swiss_roll"</span> <span class="op">&amp;</span> <span class="va">classic</span><span class="op">$</span><span class="va">noise</span> <span class="op">==</span> <span class="st">"none"</span> <span class="op">&amp;</span></span>
+<span>             <span class="va">classic</span><span class="op">$</span><span class="va">ran</span> <span class="op">&amp;</span> <span class="va">classic</span><span class="op">$</span><span class="va">par</span> <span class="op"><a href="https://rdrr.io/r/base/match.html">%in%</a></span> <span class="va">ro</span><span class="op">$</span><span class="va">par</span>, <span class="op">]</span></span>
+<span><span class="va">B</span> <span class="op">&lt;-</span> <span class="va">crease</span><span class="op">[</span><span class="va">crease</span><span class="op">$</span><span class="va">noise</span> <span class="op">==</span> <span class="st">"none"</span> <span class="op">&amp;</span> <span class="va">crease</span><span class="op">$</span><span class="va">ran</span> <span class="op">&amp;</span> <span class="va">crease</span><span class="op">$</span><span class="va">theta</span> <span class="op"><a href="https://rdrr.io/r/base/match.html">%in%</a></span> <span class="va">ro</span><span class="op">$</span><span class="va">theta</span>, <span class="op">]</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/stopifnot.html">stopifnot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/all.html">all</a></span><span class="op">(</span><span class="va">A</span><span class="op">$</span><span class="va">seed</span> <span class="op"><a href="https://rdrr.io/r/base/match.html">%in%</a></span> <span class="va">BENCH_SEEDS</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/all.html">all</a></span><span class="op">(</span><span class="va">B</span><span class="op">$</span><span class="va">seed</span> <span class="op"><a href="https://rdrr.io/r/base/match.html">%in%</a></span> <span class="va">BENCH_SEEDS</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">h</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/merge.html">merge</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/setNames.html">setNames</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/aggregate.html">aggregate</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html">cbind</a></span><span class="op">(</span><span class="va">rmse</span>, <span class="va">qnx</span><span class="op">)</span> <span class="op">~</span> <span class="va">method</span>, <span class="va">A</span>, <span class="va">mean</span><span class="op">)</span>,</span>
+<span>                    <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"method"</span>, <span class="st">"roll_rmse"</span>, <span class="st">"roll_qnx"</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>           <span class="fu"><a href="https://rdrr.io/r/stats/setNames.html">setNames</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/aggregate.html">aggregate</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html">cbind</a></span><span class="op">(</span><span class="va">rmse</span>, <span class="va">qnx</span><span class="op">)</span> <span class="op">~</span> <span class="va">method</span>, <span class="va">B</span>, <span class="va">mean</span><span class="op">)</span>,</span>
+<span>                    <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"method"</span>, <span class="st">"cr_rmse"</span>, <span class="st">"cr_qnx"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">h</span> <span class="op">&lt;-</span> <span class="va">h</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/order.html">order</a></span><span class="op">(</span><span class="va">h</span><span class="op">$</span><span class="va">roll_rmse</span><span class="op">)</span>, <span class="op">]</span></span>
+<span><span class="va">rho</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>rmse <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/cor.html">cor</a></span><span class="op">(</span><span class="va">h</span><span class="op">$</span><span class="va">roll_rmse</span>, <span class="va">h</span><span class="op">$</span><span class="va">cr_rmse</span>, method <span class="op">=</span> <span class="st">"spearman"</span><span class="op">)</span>,</span>
+<span>         qnx  <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/cor.html">cor</a></span><span class="op">(</span><span class="va">h</span><span class="op">$</span><span class="va">roll_qnx</span>,  <span class="va">h</span><span class="op">$</span><span class="va">cr_qnx</span>,  method <span class="op">=</span> <span class="st">"spearman"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">gap</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">d</span>, <span class="va">key</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">w</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/reshape.html">reshape</a></span><span class="op">(</span><span class="va">d</span><span class="op">[</span><span class="va">d</span><span class="op">$</span><span class="va">method</span> <span class="op"><a href="https://rdrr.io/r/base/match.html">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"pca"</span>, <span class="st">"isomap"</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">key</span>, <span class="st">"seed"</span>, <span class="st">"method"</span>, <span class="st">"rmse"</span><span class="op">)</span><span class="op">]</span>,</span>
+<span>               idvar <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">key</span>, <span class="st">"seed"</span><span class="op">)</span>, timevar <span class="op">=</span> <span class="st">"method"</span>, direction <span class="op">=</span> <span class="st">"wide"</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">abs</a></span><span class="op">(</span><span class="va">w</span><span class="op">$</span><span class="va">rmse.pca</span> <span class="op">-</span> <span class="va">w</span><span class="op">$</span><span class="va">rmse.isomap</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span><span class="va">naive</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="fu">gap</span><span class="op">(</span><span class="va">A</span>, <span class="st">"par"</span><span class="op">)</span><span class="op">)</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="fu">gap</span><span class="op">(</span><span class="va">B</span>, <span class="st">"theta"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<p>That leaves 3 matched pairs, agreeing to within
+6.8% in <span class="math inline">\(g/s\)</span>.</p>
+<div class="figure" style="text-align: center">
+<span id="fig:comp-ranking" style="display:block;"></span>
+<img alt="A dumbbell chart. Eight methods run down the vertical axis, ordered by Swiss-roll error with Isomap at the top and PCA and classical MDS at the bottom. Each method carries two markers joined by a grey segment, one for the Swiss roll and one for the matched Miura. Every Miura marker lies to the left of its Swiss-roll marker, that is at lower error. For Isomap the two nearly coincide near zero; for PCA and MDS the Miura marker sits far to the left while the Swiss-roll marker is at the extreme right." src="11-versus-swiss-roll_files/figure-html/comp-ranking-1.png" width="90%"><p class="caption">
+Figure 11.3: Mean reconstruction error of eight methods on a Swiss roll and on a Miura matched to it in gap-to-spacing ratio. Methods are ordered by their Swiss-roll score, and the connecting segments make the reordering visible: the two linear methods move from joint last to near the front.
+</p>
+</div>
+<p>The two rankings barely correlate: Spearman 0.036 on
+reconstruction error and -0.060 on <span class="math inline">\(Q_{NX}\)</span>. So the
+classical benchmark <em>does</em> rank methods differently — and the order it produces
+is the one the field has internalised. Isomap first, the linear methods joint
+last: the picture the Swiss roll was introduced to make
+<span class="citation">(<a href="references.html#ref-tenenbaum2000isomap">6</a>)</span>, and the one against which the neighbour embeddings have
+been read ever since <span class="citation">(<a href="references.html#ref-vandermaaten2008tsne">7</a>,<a href="references.html#ref-mcinnes2018umap">8</a>)</span>.</p>
+<p>The reordering is not a shuffle at the margin. PCA and classical MDS score
+0.898 on the roll, joint last of
+eight, and 0.093 on the Miura matched
+to it, which is second. Isomap barely moves —
+0.049 against
+0.065 — and neither does its
+<span class="math inline">\(Q_{NX}\)</span>, 0.860 against
+0.864. Every method scores better
+on the crease side, which is the first thing to notice: at matched separation the
+folded sheet is the easier object for all eight. What changes the order is that
+the linear methods gain far more from the change than the geodesic one does.</p>
+</div>
+<div class="section level3" id="why-that-answer-is-the-wrong-one" number="11.5.2">
+<h3>
+<span class="header-section-number">11.5.2</span> Why that answer is the wrong one<a aria-label="anchor" class="anchor" href="#why-that-answer-is-the-wrong-one"><i class="fas fa-link"></i></a>
+</h3>
+<p>Because the match was on one axis and there are two. PCA does well on a folded
+Miura for a reason that has nothing to do with creases: even at the largest
+<span class="math inline">\(\theta\)</span> this grid uses the sheet is still nearly planar, and a nearly planar
+object is what PCA is optimal for. Read off this comparison, the Swiss roll
+separates PCA from Isomap 30 times better than the crease
+pattern does — a number produced almost entirely by the axis the match failed to
+control.</p>
+</div>
+<div class="section level3" id="the-controlled-comparison" number="11.5.3">
+<h3>
+<span class="header-section-number">11.5.3</span> The controlled comparison<a aria-label="anchor" class="anchor" href="#the-controlled-comparison"><i class="fas fa-link"></i></a>
+</h3>
+<p><code>e1-controlled.rds</code> sweeps <span class="math inline">\((n_x, \alpha, \theta)\)</span> against turns, and has an
+overlap region in which both axes lie inside the joint range of the two families.</p>
+<div class="sourceCode" id="cb84"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">ctl</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/eval.html">local</a></span><span class="op">(</span><span class="op">{</span></span>
+<span>  <span class="va">s</span> <span class="op">&lt;-</span> <span class="va">e1</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/is.finite.html">is.finite</a></span><span class="op">(</span><span class="va">e1</span><span class="op">$</span><span class="va">rmse</span><span class="op">)</span>, <span class="op">]</span>; <span class="va">s</span><span class="op">$</span><span class="va">lg</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html">log</a></span><span class="op">(</span><span class="va">s</span><span class="op">$</span><span class="va">gs</span><span class="op">)</span></span>
+<span>  <span class="va">s</span><span class="op">[</span><span class="va">s</span><span class="op">$</span><span class="va">lg</span> <span class="op">&gt;=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">max</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/tapply.html">tapply</a></span><span class="op">(</span><span class="va">s</span><span class="op">$</span><span class="va">lg</span>, <span class="va">s</span><span class="op">$</span><span class="va">kind</span>, <span class="va">min</span><span class="op">)</span><span class="op">)</span> <span class="op">&amp;</span> <span class="va">s</span><span class="op">$</span><span class="va">lg</span> <span class="op">&lt;=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">min</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/tapply.html">tapply</a></span><span class="op">(</span><span class="va">s</span><span class="op">$</span><span class="va">lg</span>, <span class="va">s</span><span class="op">$</span><span class="va">kind</span>, <span class="va">max</span><span class="op">)</span><span class="op">)</span> <span class="op">&amp;</span></span>
+<span>    <span class="va">s</span><span class="op">$</span><span class="va">np</span> <span class="op">&gt;=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">max</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/tapply.html">tapply</a></span><span class="op">(</span><span class="va">s</span><span class="op">$</span><span class="va">np</span>, <span class="va">s</span><span class="op">$</span><span class="va">kind</span>, <span class="va">min</span><span class="op">)</span><span class="op">)</span> <span class="op">&amp;</span> <span class="va">s</span><span class="op">$</span><span class="va">np</span> <span class="op">&lt;=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">min</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/tapply.html">tapply</a></span><span class="op">(</span><span class="va">s</span><span class="op">$</span><span class="va">np</span>, <span class="va">s</span><span class="op">$</span><span class="va">kind</span>, <span class="va">max</span><span class="op">)</span><span class="op">)</span>, <span class="op">]</span></span>
+<span><span class="op">}</span><span class="op">)</span></span>
+<span><span class="va">w</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/reshape.html">reshape</a></span><span class="op">(</span><span class="va">ctl</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"kind"</span>, <span class="st">"label"</span>, <span class="st">"seed"</span>, <span class="st">"method"</span>, <span class="st">"rmse"</span><span class="op">)</span><span class="op">]</span>,</span>
+<span>             idvar <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"kind"</span>, <span class="st">"label"</span>, <span class="st">"seed"</span><span class="op">)</span>, timevar <span class="op">=</span> <span class="st">"method"</span>,</span>
+<span>             direction <span class="op">=</span> <span class="st">"wide"</span><span class="op">)</span></span>
+<span><span class="va">w</span><span class="op">$</span><span class="va">spread</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">abs</a></span><span class="op">(</span><span class="va">w</span><span class="op">$</span><span class="va">rmse.pca</span> <span class="op">-</span> <span class="va">w</span><span class="op">$</span><span class="va">rmse.isomap</span><span class="op">)</span></span>
+<span><span class="va">sp</span>    <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/tapply.html">tapply</a></span><span class="op">(</span><span class="va">w</span><span class="op">$</span><span class="va">spread</span>, <span class="va">w</span><span class="op">$</span><span class="va">kind</span>, <span class="va">mean</span><span class="op">)</span></span>
+<span><span class="va">ratio</span> <span class="op">&lt;-</span> <span class="va">sp</span><span class="op">[[</span><span class="st">"classic"</span><span class="op">]</span><span class="op">]</span> <span class="op">/</span> <span class="va">sp</span><span class="op">[[</span><span class="st">"crease"</span><span class="op">]</span><span class="op">]</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">11</span><span class="op">)</span>                       <span class="co"># cluster bootstrap, resampling whole settings</span></span>
+<span><span class="va">boot</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html">replicate</a></span><span class="op">(</span><span class="fl">2000</span>, <span class="op">{</span></span>
+<span>  <span class="va">r</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html">vapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/split.html">split</a></span><span class="op">(</span><span class="va">w</span>, <span class="va">w</span><span class="op">$</span><span class="va">kind</span><span class="op">)</span>, <span class="kw">function</span><span class="op">(</span><span class="va">d</span><span class="op">)</span> <span class="op">{</span></span>
+<span>    <span class="va">l</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sample.html">sample</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/unique.html">unique</a></span><span class="op">(</span><span class="va">d</span><span class="op">$</span><span class="va">label</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/length.html">length</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/unique.html">unique</a></span><span class="op">(</span><span class="va">d</span><span class="op">$</span><span class="va">label</span><span class="op">)</span><span class="op">)</span>, replace <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span>    <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/unlist.html">unlist</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html">lapply</a></span><span class="op">(</span><span class="va">l</span>, <span class="kw">function</span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="va">d</span><span class="op">$</span><span class="va">spread</span><span class="op">[</span><span class="va">d</span><span class="op">$</span><span class="va">label</span> <span class="op">==</span> <span class="va">x</span><span class="op">]</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="op">}</span>, <span class="fu"><a href="https://rdrr.io/r/base/numeric.html">numeric</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="va">r</span><span class="op">[[</span><span class="st">"classic"</span><span class="op">]</span><span class="op">]</span> <span class="op">/</span> <span class="va">r</span><span class="op">[[</span><span class="st">"crease"</span><span class="op">]</span><span class="op">]</span></span>
+<span><span class="op">}</span><span class="op">)</span></span>
+<span><span class="va">ci</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/quantile.html">quantile</a></span><span class="op">(</span><span class="va">boot</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.025</span>, <span class="fl">0.975</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">fit</span>  <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">spread</span> <span class="op">~</span> <span class="fu"><a href="https://rdrr.io/r/base/AsIs.html">I</a></span><span class="op">(</span><span class="va">kind</span> <span class="op">==</span> <span class="st">"classic"</span><span class="op">)</span>, data <span class="op">=</span> <span class="va">w</span><span class="op">)</span>   <span class="co"># cluster-robust by setting</span></span>
+<span><span class="va">X</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/model.matrix.html">model.matrix</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span>; <span class="va">u</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/residuals.html">residuals</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span>; <span class="va">bread</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/solve.html">solve</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/crossprod.html">crossprod</a></span><span class="op">(</span><span class="va">X</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">meat</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/funprog.html">Reduce</a></span><span class="op">(</span><span class="va">`+`</span>, <span class="fu"><a href="https://rdrr.io/r/base/lapply.html">lapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/unique.html">unique</a></span><span class="op">(</span><span class="va">w</span><span class="op">$</span><span class="va">label</span><span class="op">)</span>, <span class="kw">function</span><span class="op">(</span><span class="va">l</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">i</span> <span class="op">&lt;-</span> <span class="va">w</span><span class="op">$</span><span class="va">label</span> <span class="op">==</span> <span class="va">l</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/crossprod.html">tcrossprod</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/crossprod.html">crossprod</a></span><span class="op">(</span><span class="va">X</span><span class="op">[</span><span class="va">i</span>, , drop <span class="op">=</span> <span class="cn">FALSE</span><span class="op">]</span>, <span class="va">u</span><span class="op">[</span><span class="va">i</span><span class="op">]</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">}</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">tval</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/coef.html">coef</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">sqrt</a></span><span class="op">(</span><span class="op">(</span><span class="va">bread</span> <span class="op"><a href="https://rdrr.io/r/base/matmult.html">%*%</a></span> <span class="va">meat</span> <span class="op"><a href="https://rdrr.io/r/base/matmult.html">%*%</a></span> <span class="va">bread</span><span class="op">)</span><span class="op">[</span><span class="fl">2</span>, <span class="fl">2</span><span class="op">]</span><span class="op">)</span></span>
+<span><span class="va">pval</span> <span class="op">&lt;-</span> <span class="fl">2</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/stats/TDist.html">pt</a></span><span class="op">(</span><span class="op">-</span><span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">abs</a></span><span class="op">(</span><span class="va">tval</span><span class="op">)</span>, df <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/length.html">length</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/unique.html">unique</a></span><span class="op">(</span><span class="va">w</span><span class="op">$</span><span class="va">label</span><span class="op">)</span><span class="op">)</span> <span class="op">-</span> <span class="fl">2</span><span class="op">)</span></span>
+<span><span class="va">mscore</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/aggregate.html">aggregate</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html">cbind</a></span><span class="op">(</span><span class="va">rmse</span>, <span class="va">qnx</span><span class="op">)</span> <span class="op">~</span> <span class="va">kind</span> <span class="op">+</span> <span class="va">method</span>, <span class="va">ctl</span>, <span class="va">mean</span><span class="op">)</span></span>
+<span><span class="va">score</span>  <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">k</span>, <span class="va">m</span>, <span class="va">col</span><span class="op">)</span> <span class="va">mscore</span><span class="op">[[</span><span class="va">col</span><span class="op">]</span><span class="op">]</span><span class="op">[</span><span class="va">mscore</span><span class="op">$</span><span class="va">kind</span> <span class="op">==</span> <span class="va">k</span> <span class="op">&amp;</span> <span class="va">mscore</span><span class="op">$</span><span class="va">method</span> <span class="op">==</span> <span class="va">m</span><span class="op">]</span></span></code></pre></div>
+<p>9 crease settings and
+5 Swiss rolls survive the
+double restriction. Inside it <strong>the ranking is identical</strong>: Isomap first on both
+families, PCA and classical MDS behind it on both. Nothing flips.</p>
+<p>What differs is the spread. The mean gap between PCA and Isomap is
+0.574 on the classical side against
+0.113 on the crease side — a ratio of
+5.06, with a cluster bootstrap interval over settings of
+1.7 to 9.8 and a
+cluster-robust <span class="math inline">\(p\)</span> of 0.02. The absolute scores go the same
+way: PCA at 0.922 on a roll
+against 0.286 on a crease pattern,
+Isomap at 0.348 against
+0.183.</p>
+<p>State it in the book’s own voice. <strong>Crease patterns are not a harder benchmark;
+they are an easier one that discriminates less.</strong> A benchmark earns its keep by
+telling methods apart, and on that criterion the Swiss roll wins by a factor of
+about five.</p>
+<p>What that costs a reader is worth being concrete about. A benchmark whose methods
+sit 0.113 apart needs more replicates to separate
+two of them than one whose methods sit 0.574
+apart. Chapter <a href="results.html#results">10</a> turns that into a statistic of its own and reports
+where along the <span class="math inline">\(\theta\)</span> axis this benchmark has any resolving power at all;
+read next to the ratio above, the two are the same observation from opposite
+ends. It does not make the crease pattern useless — a benchmark whose
+answer key is exact can be asked questions a benchmark whose answer key is a
+convention cannot, and Chapter <a href="evaluation.html#evaluation">9</a> asks them — but anyone choosing
+between the two for a straight method comparison should choose the roll, and this
+chapter is where the book says so.</p>
+<div class="figure" style="text-align: center">
+<span id="fig:comp-spread" style="display:block;"></span>
+<img alt="A line chart with the gap-to-spacing ratio on a reversed logarithmic horizontal axis, so difficulty increases to the right, and the mean absolute difference between PCA and Isomap reconstruction error on the vertical axis from zero to about one. The Swiss roll curve climbs from about 0.4 at the left to a peak near 0.9 in the middle, then drops almost vertically to zero and stays there across the whole right-hand half. The Miura curve is nearly flat just above zero across its entire range, never exceeding about 0.05." src="11-versus-swiss-roll_files/figure-html/comp-spread-1.png" width="90%"><p class="caption">
+Figure 11.4: How far apart each benchmark holds PCA and Isomap, across its whole sweep and at every seed the grids carry. Difficulty rises to the right. The Miura curve stays near the floor throughout. The Swiss roll separates the two methods widely over a middle window and then stops separating them at all, because past that window Isomap short-circuits and fails as completely as PCA.
+</p>
+</div>
+<p>Figure <a href="comparison.html#fig:comp-spread">11.4</a> attaches a caveat to that factor of five. The Swiss
+roll’s discriminating power is not monotone in its own difficulty. It reaches
+0.909 in a middle window
+and then collapses to
+0.0003 at the tightest
+rolls, where Isomap short-circuits and fails as completely as PCA does — so past
+that window the classical benchmark separates nothing either. The settings the
+head-to-head matched on sit inside the peak. That is the right place to measure a
+benchmark, on its best window rather than its worst, but the number is a
+statement about Swiss rolls there and not about Swiss rolls generally.</p>
+</div>
+</div>
+</div></div>
+<div class="chapter-nav">
+<div class="prev"><a href="results.html"><span class="header-section-number">10</span> Benchmark results</a></div>
+<div class="next"><a href="application.html"><span class="header-section-number">12</span> From benchmark to decision</a></div>
+</div>
+<!-- verified-downloads:start -->
+
+<!-- verified-downloads:end -->
+<nav aria-label="Publication information" class="publication-links"><p><a href="https://r-heller.github.io/folding-in-r/impressum.html">Book imprint</a> · <a href="https://r-heller.github.io/website/impressum/">Legal notice (German)</a> · <a href="https://r-heller.github.io/website/privacy/">Privacy policy</a> · <a href="https://r-heller.github.io/folding-in-r/impressum.html#vg-wort">VG WORT and privacy</a></p></nav></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+<nav aria-label="On this page" data-toggle="toc" id="toc"><h2>On this page</h2>
+
+<div class="book-extra">
+<ul class="list-unstyled">
+<li><a href="https://github.com/r-heller/folding-in-r/blob/main/11-versus-swiss-roll.Rmd" id="book-source">View source <i class="fab fa-github"></i></a></li>
+<li><a href="https://github.com/r-heller/folding-in-r/edit/main/11-versus-swiss-roll.Rmd" id="book-edit">Edit this page <i class="fab fa-github"></i></a></li>
+</ul>
+</div>
+<ul class="nav navbar-nav"><li><a href="#comp-results" class="nav-link" data-scroll-target="#comp-results">11.5 Results</a></li><li><a href="#the-head-to-head-matched-on-separation-alone" class="nav-link" data-scroll-target="#the-head-to-head-matched-on-separation-alone">11.5.1 The head-to-head, matched on separation alone</a></li><li><a href="#why-that-answer-is-the-wrong-one" class="nav-link" data-scroll-target="#why-that-answer-is-the-wrong-one">11.5.2 Why that answer is the wrong one</a></li><li><a href="#the-controlled-comparison" class="nav-link" data-scroll-target="#the-controlled-comparison">11.5.3 The controlled comparison</a></li></ul></nav>
+</div>
+</div>
+<!-- Dark / light mode toggle (replaces Harrer's emoji with a Font Awesome glyph) -->
+<div class="sticky-item">
+<button aria-label="Toggle dark mode" class="btn-circle-mode" id="mode-switch" type="button">
+<i aria-hidden="true" class="fa-solid fa-circle-half-stroke"></i>
+</button>
+</div>
+<script>
+  (function () {
+    var stored = localStorage.getItem('themeMode');
+    var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var initial = stored || (prefersDark ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', initial);
+
+    document.addEventListener('DOMContentLoaded', function () {
+      var btn = document.getElementById('mode-switch');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        var current = document.documentElement.getAttribute('data-theme');
+        var next = current === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('themeMode', next);
+      });
+    });
+  })();
+</script><!-- Left-sidebar Part dividers: add the roman numeral bs4_book leaves off --><script>
+  document.addEventListener("DOMContentLoaded", function () {
+    // bookdown 0.47 renders "# (PART)" into the bs4_book sidebar by itself, as
+    // <li class="book-part">Folding</li> — earlier versions did not, and the
+    // script inherited from methods-in-r injected its own <li> keyed on
+    // chapter filenames. Doing that now duplicates every divider. What is
+    // still missing is the numeral, so this decorates what bookdown emits
+    // rather than adding anything.
+    var parts = document.querySelectorAll(".book-toc li.book-part");
+    if (!parts.length) return;
+
+    // The appendix carries a word, not a numeral, and does not advance the
+    // count. Matched on the rendered text, which comes from the first line of
+    // part-appendix.Rmd.
+    var APPENDIX = "Reference material";
+    var ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
+    var n = 0;
+
+    parts.forEach(function (li) {
+      var title = li.textContent.trim();
+      var kicker = title === APPENDIX ? "Appendix" : "Part " + (ROMAN[n++] || "");
+
+      li.classList.add("part-header");
+      li.textContent = "";
+
+      var k = document.createElement("span");
+      k.className = "part-kicker";
+      k.textContent = kicker;
+      var t = document.createElement("span");
+      t.className = "part-title";
+      t.textContent = title;
+      li.appendChild(k);
+      li.appendChild(t);
+    });
+  });
+</script><!-- Right-panel "Downloads" section, injected above View source / Edit this page --><!-- Footer attribution --><div class="bookdown-attribution">
+  This book was built by the <a href="https://bookdown.org/"><strong>bookdown</strong></a> R package.
+</div>
+<script>
+// A pasted query can arrive before bookdown's focus-triggered index fetch ends.
+// Keep that first query pending until the index is ready.
+(function () {
+  var search = window.searchFuse;
+  if (typeof search !== 'function') return;
+  var ready;
+  window.searchFuse = async function (query, callback) {
+    if (!window.fuse) {
+      if (!ready) ready = fetch('search.json').then(function (response) {
+        if (!response.ok) throw new Error('Search index unavailable');
+        return response.json();
+      }).then(function (data) {
+        window.fuse = new Fuse(data, {
+          keys: ['heading', 'text', 'code'], ignoreLocation: true,
+          ignoreFieldNorm: true, threshold: 0.1, includeMatches: true,
+          includeScore: true
+        });
+      }).catch(function () { ready = undefined; });
+      await ready;
+    }
+    return search(query, callback);
+  };
+})();
+</script>
+</div>
+<!-- .container -->
+<footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
+<div class="col-12 col-md-6 mt-3">
+<p>"<strong>Folding in R</strong>: Origami, Manifolds, and Dimension Reduction" was written by R. Heller. It was last built on 2026-12-18.</p>
+</div>
+<div class="col-12 col-md-6 mt-3">
+<p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
+</div>
+</div></div>
+</footer><!-- dynamically load mathjax for compatibility with self-contained --><script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script><script type="text/x-mathjax-config">const popovers = document.querySelectorAll('a.footnote-ref[data-toggle="popover"]');
+for (let popover of popovers) {
+  const div = document.createElement('div');
+  div.setAttribute('style', 'position: absolute; top: 0, left:0; width:0, height:0, overflow: hidden; visibility: hidden;');
+  div.innerHTML = popover.getAttribute('data-content');
+
+  var has_math = div.querySelector("span.math");
+  if (has_math) {
+    document.body.appendChild(div);
+    MathJax.Hub.Queue(["Typeset", MathJax.Hub, div]);
+    MathJax.Hub.Queue(function() {
+      popover.setAttribute('data-content', div.innerHTML);
+      document.body.removeChild(div);
+    })
+  }
+}
+</script>
+</body>
+</html>

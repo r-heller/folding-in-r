@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+<title>Ground truth and the evaluators — The four metrics under audit | Folding in R</title>
+<meta content="R. Heller" name="author">
+<meta content="Four scores are computed for every cell of the book’s grid, and each is defined here against a reference geometry \(D\) and a neighbourhood size \(k\). Write \(r_{ij}\) for the rank of point" name="description">
+<meta content="bookdown 0.47 with bs4_book()" name="generator">
+<meta content="Ground truth and the evaluators — The four metrics under audit | Folding in R" property="og:title">
+<meta content="book" property="og:type">
+<meta content="https://r-heller.github.io/folding-in-r/read-evaluation-the-four-metrics-under-audit.html" property="og:url">
+<meta content="https://r-heller.github.io/folding-in-r/images/cover.png" property="og:image">
+<meta content="Four scores are computed for every cell of the book’s grid, and each is defined here against a reference geometry \(D\) and a neighbourhood size \(k\). Write \(r_{ij}\) for the rank of point" property="og:description">
+<meta content="summary" name="twitter:card">
+<meta content="Ground truth and the evaluators — The four metrics under audit | Folding in R" name="twitter:title">
+<meta content="Four scores are computed for every cell of the book’s grid, and each is defined here against a reference geometry \(D\) and a neighbourhood size \(k\). Write \(r_{ij}\) for the rank of point" name="twitter:description">
+<meta content="https://r-heller.github.io/folding-in-r/images/cover.png" name="twitter:image">
+<!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script crossorigin="anonymous" src="https://kit.fontawesome.com/6ecbd6c532.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><link href="libs/Inter-0.4.10/font.css" rel="stylesheet">
+<link href="libs/JetBrains_Mono-0.4.10/font.css" rel="stylesheet">
+<script src="libs/bs3compat-0.11.0/transition.js"></script><script src="libs/bs3compat-0.11.0/tabs.js"></script><script src="libs/bs3compat-0.11.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="style/font-awesome.min.css" rel="stylesheet">
+<script data-domain="r-heller.github.io/folding-in-r" defer src="https://analytics.hellebo.de/js/script.file-downloads.outbound-links.js"></script><script crossorigin="anonymous" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js"></script><script crossorigin="anonymous" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js"></script><!-- CSS --><style type="text/css">
+    
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  </style>
+<style type="text/css">
+    /* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+        }
+    .hanging div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }
+  </style>
+<link href="style/style.css" rel="stylesheet">
+<style id="unified-book-download-style">
+.book-downloads--unified {display:flex!important;flex-wrap:wrap;gap:12px 24px;margin:16px 0 24px!important;padding:14px 16px!important;border:1px solid #a8adb4;border-radius:8px;background:transparent;color:inherit;font-family:system-ui,sans-serif;font-size:14px;line-height:1.4;box-sizing:border-box;max-width:100%;}
+.book-downloads--unified .book-download-group {display:flex;align-items:center;flex-wrap:wrap;gap:8px;}
+.book-downloads--unified .book-download-label {font-weight:600;margin-right:4px;}
+.book-downloads--unified a {display:inline-flex;align-items:center;gap:5px;padding:6px 9px;border:1px solid currentColor;border-radius:5px;text-decoration:none!important;font-weight:600;color:inherit;}
+.book-downloads--unified a:hover {background:rgba(127,127,127,.14);}
+.book-downloads--unified a:focus-visible {outline:3px solid #2684d9;outline-offset:3px;}
+.book-downloads--unified svg {height:20px;width:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+.book-downloads:not(.book-downloads--unified),.book-download-footer,.sidebar-downloads {display:none!important;}
+@media(max-width:500px){.book-downloads--unified{gap:12px;padding:12px!important;}.book-downloads--unified .book-download-group{width:100%;}.book-downloads--unified .book-download-label{min-width:92px;}}
+@media print{.book-downloads--unified{display:none!important;}}
+</style><link rel="canonical" href="https://r-heller.github.io/folding-in-r/read-evaluation-the-four-metrics-under-audit.html"></head>
+<body data-spy="scroll" data-target="#toc">
+<div class="container-fluid">
+<div class="row">
+<header class="col-sm-12 col-lg-3 sidebar sidebar-book"><a class="sr-only sr-only-focusable" href="#content">Skip to main content</a>
+<div class="d-flex align-items-start justify-content-between">
+<h1>
+<a href="index.html" title="Origami, Manifolds, and Dimension Reduction">Folding in R</a>:
+        <small class="text-muted">Origami, Manifolds, and Dimension Reduction</small>
+</h1>
+<button aria-controls="main-nav" aria-expanded="true" class="btn btn-outline-primary d-lg-none ml-2 mt-1" data-target="#main-nav" data-toggle="collapse" type="button"><i class="fas fa-bars"></i><span class="sr-only">Show table of contents</span></button>
+</div>
+<div class="collapse-lg" id="main-nav">
+<form role="search">
+<input aria-label="Search" class="form-control" id="search" placeholder="Search" type="search">
+</form>
+<nav aria-label="Table of contents"><h2>Table of contents</h2>
+<ul class="book-toc list-unstyled">
+<li><a class="" href="index.html">Preface</a></li>
+<li><a class="" href="impressum.html">Impressum</a></li>
+<li><a class="" href="acknowledgments.html">Acknowledgments</a></li>
+<li><a class="" href="how-to-use-this-book.html">How to use this book</a></li>
+<li class="book-part">Folding</li>
+<li><a class="" href="intro.html"><span class="header-section-number">1</span> Introduction</a></li>
+<li><a class="" href="folding-geometry.html"><span class="header-section-number">2</span> The geometry of folding</a></li>
+<li><a class="" href="generative.html"><span class="header-section-number">3</span> Folding as a generative model</a></li>
+<li class="book-part">Methods under test</li>
+<li><a class="" href="linear.html"><span class="header-section-number">4</span> Linear projections and where they break</a></li>
+<li><a class="" href="geodesic.html"><span class="header-section-number">5</span> Geodesic methods</a></li>
+<li><a class="" href="neighbor.html"><span class="header-section-number">6</span> Neighbour embeddings</a></li>
+<li><a class="" href="autoencoders.html"><span class="header-section-number">7</span> Learned folds</a></li>
+<li class="book-part">The benchmark</li>
+<li><a class="" href="benchmarks.html"><span class="header-section-number">8</span> Building crease-pattern manifolds</a></li>
+<li><a class="active" href="evaluation.html"><span class="header-section-number">9</span> Ground truth and the evaluators</a></li>
+<li><a class="" href="results.html"><span class="header-section-number">10</span> Benchmark results</a></li>
+<li><a class="" href="comparison.html"><span class="header-section-number">11</span> Crease patterns vs. the Swiss roll</a></li>
+<li class="book-part">Application</li>
+<li><a class="" href="application.html"><span class="header-section-number">12</span> From benchmark to decision</a></li>
+<li class="book-part">Reference material</li>
+<li><a class="" href="notation.html"><span class="header-section-number">A</span> Notation</a></li>
+<li><a class="" href="datasets.html"><span class="header-section-number">B</span> Datasets and codebook</a></li>
+<li><a class="" href="glossary.html">Glossary</a></li>
+<li><a class="" href="colophon.html">Colophon</a></li>
+<li><a class="" href="about-the-author.html">About the author</a></li>
+<li><a class="" href="citing.html">Citing this book</a></li>
+<li><a class="" href="references.html">References</a></li>
+</ul>
+<div class="book-extra">
+<p><a href="https://github.com/r-heller/folding-in-r" id="book-repo">View book source <i class="fab fa-github"></i></a></p>
+</div>
+</nav>
+</div>
+</header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><img src="https://vg09.met.vgwort.de/na/21104bf920854a0f8c125b92a8d1ecce" width="1" height="1" alt="" loading="eager" referrerpolicy="no-referrer-when-downgrade"><div class="section level1" id="evaluation" number="9">
+<h1>Ground truth and the evaluators — The four metrics under audit</h1><nav aria-label="Book and chapter downloads" class="book-downloads book-downloads--unified"><div class="book-download-group"><span class="book-download-label">Entire book</span><a aria-label="Download entire book as PDF" download="" href="folding-in-r.pdf" title="Download entire book as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download entire book as EPUB" download="" href="folding-in-r.epub" title="Download entire book as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div><div class="book-download-group"><span class="book-download-label">This chapter</span><a aria-label="Download this chapter as PDF" download="" href="downloads/chapters/evaluation.pdf" title="Download this chapter as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download this chapter as EPUB" download="" href="downloads/chapters/evaluation.epub" title="Download this chapter as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div></nav>
+<nav aria-label="Article navigation"><a href="evaluation.html">9 Ground truth and the evaluators</a> · <a href="read-evaluation-eval-background.html">Previous article</a> · <a href="read-evaluation-eval-core.html">Next article</a></nav><!-- page-provenance:start -->
+<div class="page-provenance">
+<p><em>R. Heller · Date: 2026-07-29 · Last changed: 2026-09-07</em></p>
+</div>
+<!-- page-provenance:end -->
+<div data-editorial-body="" class="article-reading"><div class="section level2" id="the-four-metrics-under-audit" number="9.3.2">
+<h2>
+<span class="header-section-number">9.3.2</span> The four metrics under audit<a aria-label="anchor" class="anchor" href="#the-four-metrics-under-audit"><i class="fas fa-link"></i></a>
+</h2>
+<p>Four scores are computed for every cell of the book’s grid, and each is defined
+here against a <strong>reference geometry</strong> <span class="math inline">\(D\)</span> and a neighbourhood size <span class="math inline">\(k\)</span>. Write
+<span class="math inline">\(r_{ij}\)</span> for the rank of point <span class="math inline">\(j\)</span> in point <span class="math inline">\(i\)</span>’s ordering under <span class="math inline">\(D\)</span>, and
+<span class="math inline">\(\hat r_{ij}\)</span> for the same rank in the embedding.</p>
+<p><strong>Trustworthiness</strong> and <strong>continuity</strong> <span class="citation">(<a href="references.html#ref-venna2001neighborhood">35</a>,<a href="references.html#ref-kaski2003trustworthiness">36</a>)</span> charge the embedding for the neighbours it invents
+and the neighbours it loses:</p>
+<p><span class="math display">\[M_1(k) = 1 - A(k)\sum_{i}\sum_{j \in U_k(i)}\big(r_{ij} - k\big), \qquad
+  M_2(k) = 1 - A(k)\sum_{i}\sum_{j \in V_k(i)}\big(\hat r_{ij} - k\big),\]</span></p>
+<p>with <span class="math inline">\(U_k(i)\)</span> the points in the display’s <span class="math inline">\(k\)</span>-neighbourhood but not the
+reference’s, <span class="math inline">\(V_k(i)\)</span> the reverse, and
+<span class="math inline">\(A(k) = 2 / \big(Nk(2N - 3k - 1)\big)\)</span> the scaling transcribed from Kaski et al.
+Two things about <span class="math inline">\(A(k)\)</span> travel with it and most re-implementations drop them.
+It is the reciprocal of the largest penalty sum any embedding can produce, which
+is why <span class="math inline">\(M_1 = 0\)</span> is a floor rather than merely a small number — and the authors
+are explicit that it is a <em>scaling</em>, not a proven bound on what a real
+projection can attain, so a value slightly below zero is not necessarily a bug
+and nothing here clamps one. Read as an information-retrieval pair they are
+precision and recall of the neighbourhood <span class="citation">(<a href="references.html#ref-venna2010information">37</a>)</span>.</p>
+<p><strong><span class="math inline">\(Q_{NX}(K)\)</span></strong> is read off the co-ranking matrix of Lee and Verleysen
+<span class="citation">(<a href="references.html#ref-lee2009quality">32</a>)</span>, <span class="math inline">\(Q[k, l]\)</span> counting the ordered pairs at rank <span class="math inline">\(k\)</span> in the
+reference and <span class="math inline">\(l\)</span> in the embedding. Its top-left block is the fraction of
+<span class="math inline">\(K\)</span>-neighbourhoods preserved,
+<span class="math inline">\(Q_{NX}(K) = \frac{1}{Kn}\sum_{k \le K}\sum_{l \le K} Q[k, l]\)</span>, which is
+<span class="math inline">\(K/(n-1)\)</span> for a random embedding rather than zero; <code>rnx()</code> applies that
+correction and <code>auc_qnx()</code> integrates it over <span class="math inline">\(K\)</span> on a log scale.</p>
+<p><strong>kNN preservation</strong> is the mean agreement of the two <span class="math inline">\(k\)</span>-nearest-neighbour
+sets. One identity is worth stating rather than leaving to be rediscovered:
+its overlap form is <em>exactly</em> <span class="math inline">\(Q_{NX}(k)\)</span>. <code>knn_preservation()</code> therefore
+defaults to the Jaccard form, so that the book’s four metrics are four and not
+three.</p>
+<p>Kruskal stress <span class="citation">(<a href="references.html#ref-kruskal1964fit">23</a>)</span> is the fifth member of the usual set and is
+absent here on purpose. Chapter <a href="folding-geometry.html#folding-geometry">2</a> proves as a one-line
+proposition that ambient-referenced stress must rank the exact unfolding below a
+two-component PCA of the folded cloud, for every <span class="math inline">\(\theta &gt; 0\)</span>; a simulation of a
+theorem is not evidence. What is not entailed, and what this chapter measures,
+is what the <em>rank</em> metrics do, because they are invariant to a monotone
+contraction of distances until neighbour identity changes.</p>
+</div>
+<div class="section level2" id="three-reference-geometries" number="9.3.3">
+<h2>
+<span class="header-section-number">9.3.3</span> Three reference geometries<a aria-label="anchor" class="anchor" href="#three-reference-geometries"><i class="fas fa-link"></i></a>
+</h2>
+<p>Every one of the four takes a distance matrix and does not care where it came
+from. That is the lever.</p>
+<ul>
+<li>
+<strong>ambient</strong> — Euclidean distance in <span class="math inline">\(\mathbb{R}^3\)</span> between the points as
+observed. This is what PCA, MDS, t-SNE and UMAP actually consume, and what
+essentially every published evaluation uses <span class="citation">(<a href="references.html#ref-espadoto2021survey">4</a>)</span>.</li>
+<li>
+<strong>chart</strong> — Euclidean distance in the exact two-dimensional truth. On this
+construction that <em>is</em> the geodesic distance on the folded surface, exactly
+and not as an estimate.</li>
+<li>
+<strong>graph</strong> — the estimate a method has to work with: a symmetric <span class="math inline">\(k\)</span>-nearest-
+neighbour graph on the ambient points with all-pairs shortest paths, which is
+Isomap’s internal geometry <span class="citation">(<a href="references.html#ref-tenenbaum2000isomap">6</a>)</span>.</li>
+</ul>
+<p>Nothing in <code>R/metrics.R</code> prefers one, and the argument is named <code>reference</code>
+rather than <code>data</code> to keep that visible at the call site.</p>
+<p>The book’s own grid uses two of them at once, and the fact is worth stating
+plainly because it is invisible in the output.</p>
+<div class="sourceCode" id="cb64"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">D_amb</span> <span class="op">&lt;-</span> <span class="fu">reference_dist</span><span class="op">(</span><span class="va">m</span>, <span class="st">"ambient"</span><span class="op">)</span></span>
+<span><span class="va">D_cha</span> <span class="op">&lt;-</span> <span class="fu">reference_dist</span><span class="op">(</span><span class="va">m</span>, <span class="st">"chart"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">conventions</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span></span>
+<span>  candidate  <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"the exact chart"</span>, <span class="st">"two-component PCA"</span><span class="op">)</span>,</span>
+<span>  rmse       <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fu">reconstruction_error</span><span class="op">(</span><span class="va">U</span>, <span class="va">U</span><span class="op">)</span>, <span class="fu">reconstruction_error</span><span class="op">(</span><span class="va">pca2</span>, <span class="va">U</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>  qnx_chart  <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fu">qnx</span><span class="op">(</span><span class="va">U</span>, <span class="va">D_cha</span>, <span class="va">K_QNX</span><span class="op">)</span>, <span class="fu">qnx</span><span class="op">(</span><span class="va">pca2</span>, <span class="va">D_cha</span>, <span class="va">K_QNX</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>  knn_ambient <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fu">knn_preservation</span><span class="op">(</span><span class="va">D_amb</span>, <span class="va">U</span>,    <span class="va">K_DEFAULT</span><span class="op">)</span>,</span>
+<span>                  <span class="fu">knn_preservation</span><span class="op">(</span><span class="va">D_amb</span>, <span class="va">pca2</span>, <span class="va">K_DEFAULT</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<p><code>grid</code> scores <span class="math inline">\(Q_{NX}\)</span> at <span class="math inline">\(K\)</span> = 20 against the
+chart, and trustworthiness, continuity and kNN preservation
+at <span class="math inline">\(k\)</span> = 10 against ambient distance. Two
+neighbourhood sizes and two reference geometries, in adjacent columns of one
+table. Both choices are defensible and <code>R/constants.R</code> records why: the first
+three ask whether the embedding preserved the neighbourhoods a method could
+<em>see</em>, so ambient is the honest reference; <span class="math inline">\(Q_{NX}\)</span> is asked against the answer
+key, because that is the question a benchmark with an answer key exists to be
+able to ask.</p>
+<p>The cost of leaving that unsaid is in the table. On the exact chart at
+<span class="math inline">\(\theta\)</span> = 0.8, the <span class="math inline">\(Q_{NX}\)</span> column reads
+1 and the kNN column reads
+0.789. One says the answer key is perfect.
+The other says it lost a fifth of its neighbourhoods. Both are correct, and
+they are not answering the same question.</p>
+</div>
+</div></div>
+<!-- Dark / light mode toggle (replaces Harrer's emoji with a Font Awesome glyph) -->
+<div class="sticky-item">
+<button aria-label="Toggle dark mode" class="btn-circle-mode" id="mode-switch" type="button">
+<i aria-hidden="true" class="fa-solid fa-circle-half-stroke"></i>
+</button>
+</div>
+<script>
+  (function () {
+    var stored = localStorage.getItem('themeMode');
+    var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var initial = stored || (prefersDark ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', initial);
+
+    document.addEventListener('DOMContentLoaded', function () {
+      var btn = document.getElementById('mode-switch');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        var current = document.documentElement.getAttribute('data-theme');
+        var next = current === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('themeMode', next);
+      });
+    });
+  })();
+</script><!-- Left-sidebar Part dividers: add the roman numeral bs4_book leaves off --><script>
+  document.addEventListener("DOMContentLoaded", function () {
+    // bookdown 0.47 renders "# (PART)" into the bs4_book sidebar by itself, as
+    // <li class="book-part">Folding</li> — earlier versions did not, and the
+    // script inherited from methods-in-r injected its own <li> keyed on
+    // chapter filenames. Doing that now duplicates every divider. What is
+    // still missing is the numeral, so this decorates what bookdown emits
+    // rather than adding anything.
+    var parts = document.querySelectorAll(".book-toc li.book-part");
+    if (!parts.length) return;
+
+    // The appendix carries a word, not a numeral, and does not advance the
+    // count. Matched on the rendered text, which comes from the first line of
+    // part-appendix.Rmd.
+    var APPENDIX = "Reference material";
+    var ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
+    var n = 0;
+
+    parts.forEach(function (li) {
+      var title = li.textContent.trim();
+      var kicker = title === APPENDIX ? "Appendix" : "Part " + (ROMAN[n++] || "");
+
+      li.classList.add("part-header");
+      li.textContent = "";
+
+      var k = document.createElement("span");
+      k.className = "part-kicker";
+      k.textContent = kicker;
+      var t = document.createElement("span");
+      t.className = "part-title";
+      t.textContent = title;
+      li.appendChild(k);
+      li.appendChild(t);
+    });
+  });
+</script><!-- Right-panel "Downloads" section, injected above View source / Edit this page --><!-- Footer attribution --><div class="bookdown-attribution">
+  This book was built by the <a href="https://bookdown.org/"><strong>bookdown</strong></a> R package.
+</div>
+<script>
+// A pasted query can arrive before bookdown's focus-triggered index fetch ends.
+// Keep that first query pending until the index is ready.
+(function () {
+  var search = window.searchFuse;
+  if (typeof search !== 'function') return;
+  var ready;
+  window.searchFuse = async function (query, callback) {
+    if (!window.fuse) {
+      if (!ready) ready = fetch('search.json').then(function (response) {
+        if (!response.ok) throw new Error('Search index unavailable');
+        return response.json();
+      }).then(function (data) {
+        window.fuse = new Fuse(data, {
+          keys: ['heading', 'text', 'code'], ignoreLocation: true,
+          ignoreFieldNorm: true, threshold: 0.1, includeMatches: true,
+          includeScore: true
+        });
+      }).catch(function () { ready = undefined; });
+      await ready;
+    }
+    return search(query, callback);
+  };
+})();
+</script><div class="chapter-nav">
+<div class="prev"><a href="benchmarks.html"><span class="header-section-number">8</span> Building crease-pattern manifolds</a></div>
+<div class="next"><a href="results.html"><span class="header-section-number">10</span> Benchmark results</a></div>
+</div>
+<!-- verified-downloads:start -->
+
+<!-- verified-downloads:end -->
+<nav aria-label="Publication information" class="publication-links"><p><a href="https://r-heller.github.io/folding-in-r/impressum.html">Book imprint</a> · <a href="https://r-heller.github.io/website/impressum/">Legal notice (German)</a> · <a href="https://r-heller.github.io/website/privacy/">Privacy policy</a> · <a href="https://r-heller.github.io/folding-in-r/impressum.html#vg-wort">VG WORT and privacy</a></p></nav></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+<nav aria-label="On this page" data-toggle="toc" id="toc"><h2>On this page</h2>
+
+<div class="book-extra">
+<ul class="list-unstyled">
+<li><a href="https://github.com/r-heller/folding-in-r/blob/main/09-ground-truth-evaluation.Rmd" id="book-source">View source <i class="fab fa-github"></i></a></li>
+<li><a href="https://github.com/r-heller/folding-in-r/edit/main/09-ground-truth-evaluation.Rmd" id="book-edit">Edit this page <i class="fab fa-github"></i></a></li>
+</ul>
+</div>
+<ul class="nav navbar-nav"><li><a href="#the-four-metrics-under-audit" class="nav-link" data-scroll-target="#the-four-metrics-under-audit">9.3.2 The four metrics under audit</a></li><li><a href="#three-reference-geometries" class="nav-link" data-scroll-target="#three-reference-geometries">9.3.3 Three reference geometries</a></li></ul></nav>
+</div>
+</div>
+</div> <!-- .container -->
+<footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
+<div class="col-12 col-md-6 mt-3">
+<p>"<strong>Folding in R</strong>: Origami, Manifolds, and Dimension Reduction" was written by R. Heller. It was last built on 2026-12-18.</p>
+</div>
+<div class="col-12 col-md-6 mt-3">
+<p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
+</div>
+</div></div>
+</footer><!-- dynamically load mathjax for compatibility with self-contained --><script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script><script type="text/x-mathjax-config">const popovers = document.querySelectorAll('a.footnote-ref[data-toggle="popover"]');
+for (let popover of popovers) {
+  const div = document.createElement('div');
+  div.setAttribute('style', 'position: absolute; top: 0, left:0; width:0, height:0, overflow: hidden; visibility: hidden;');
+  div.innerHTML = popover.getAttribute('data-content');
+
+  var has_math = div.querySelector("span.math");
+  if (has_math) {
+    document.body.appendChild(div);
+    MathJax.Hub.Queue(["Typeset", MathJax.Hub, div]);
+    MathJax.Hub.Queue(function() {
+      popover.setAttribute('data-content', div.innerHTML);
+      document.body.removeChild(div);
+    })
+  }
+}
+</script>
+</body>
+</html>

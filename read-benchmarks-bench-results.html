@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+<title>Building crease-pattern manifolds — Results | Folding in R</title>
+<meta content="R. Heller" name="author">
+<meta content="The product suite is 12960 rows: two arms, each swept over nine values of its own difficulty parameter, 20 seeds, four target dimensions and 9 registry entries at \(n = 400\)." name="description">
+<meta content="bookdown 0.47 with bs4_book()" name="generator">
+<meta content="Building crease-pattern manifolds — Results | Folding in R" property="og:title">
+<meta content="book" property="og:type">
+<meta content="https://r-heller.github.io/folding-in-r/read-benchmarks-bench-results.html" property="og:url">
+<meta content="https://r-heller.github.io/folding-in-r/images/cover.png" property="og:image">
+<meta content="The product suite is 12960 rows: two arms, each swept over nine values of its own difficulty parameter, 20 seeds, four target dimensions and 9 registry entries at \(n = 400\)." property="og:description">
+<meta content="summary" name="twitter:card">
+<meta content="Building crease-pattern manifolds — Results | Folding in R" name="twitter:title">
+<meta content="The product suite is 12960 rows: two arms, each swept over nine values of its own difficulty parameter, 20 seeds, four target dimensions and 9 registry entries at \(n = 400\)." name="twitter:description">
+<meta content="https://r-heller.github.io/folding-in-r/images/cover.png" name="twitter:image">
+<!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script crossorigin="anonymous" src="https://kit.fontawesome.com/6ecbd6c532.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><link href="libs/Inter-0.4.10/font.css" rel="stylesheet">
+<link href="libs/JetBrains_Mono-0.4.10/font.css" rel="stylesheet">
+<script src="libs/bs3compat-0.11.0/transition.js"></script><script src="libs/bs3compat-0.11.0/tabs.js"></script><script src="libs/bs3compat-0.11.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="style/font-awesome.min.css" rel="stylesheet">
+<script data-domain="r-heller.github.io/folding-in-r" defer src="https://analytics.hellebo.de/js/script.file-downloads.outbound-links.js"></script><script crossorigin="anonymous" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js"></script><script crossorigin="anonymous" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js"></script><!-- CSS --><style type="text/css">
+    
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  </style>
+<style type="text/css">
+    /* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+        }
+    .hanging div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }
+  </style>
+<link href="style/style.css" rel="stylesheet">
+<style id="unified-book-download-style">
+.book-downloads--unified {display:flex!important;flex-wrap:wrap;gap:12px 24px;margin:16px 0 24px!important;padding:14px 16px!important;border:1px solid #a8adb4;border-radius:8px;background:transparent;color:inherit;font-family:system-ui,sans-serif;font-size:14px;line-height:1.4;box-sizing:border-box;max-width:100%;}
+.book-downloads--unified .book-download-group {display:flex;align-items:center;flex-wrap:wrap;gap:8px;}
+.book-downloads--unified .book-download-label {font-weight:600;margin-right:4px;}
+.book-downloads--unified a {display:inline-flex;align-items:center;gap:5px;padding:6px 9px;border:1px solid currentColor;border-radius:5px;text-decoration:none!important;font-weight:600;color:inherit;}
+.book-downloads--unified a:hover {background:rgba(127,127,127,.14);}
+.book-downloads--unified a:focus-visible {outline:3px solid #2684d9;outline-offset:3px;}
+.book-downloads--unified svg {height:20px;width:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+.book-downloads:not(.book-downloads--unified),.book-download-footer,.sidebar-downloads {display:none!important;}
+@media(max-width:500px){.book-downloads--unified{gap:12px;padding:12px!important;}.book-downloads--unified .book-download-group{width:100%;}.book-downloads--unified .book-download-label{min-width:92px;}}
+@media print{.book-downloads--unified{display:none!important;}}
+</style><link rel="canonical" href="https://r-heller.github.io/folding-in-r/read-benchmarks-bench-results.html"></head>
+<body data-spy="scroll" data-target="#toc">
+<div class="container-fluid">
+<div class="row">
+<header class="col-sm-12 col-lg-3 sidebar sidebar-book"><a class="sr-only sr-only-focusable" href="#content">Skip to main content</a>
+<div class="d-flex align-items-start justify-content-between">
+<h1>
+<a href="index.html" title="Origami, Manifolds, and Dimension Reduction">Folding in R</a>:
+        <small class="text-muted">Origami, Manifolds, and Dimension Reduction</small>
+</h1>
+<button aria-controls="main-nav" aria-expanded="true" class="btn btn-outline-primary d-lg-none ml-2 mt-1" data-target="#main-nav" data-toggle="collapse" type="button"><i class="fas fa-bars"></i><span class="sr-only">Show table of contents</span></button>
+</div>
+<div class="collapse-lg" id="main-nav">
+<form role="search">
+<input aria-label="Search" class="form-control" id="search" placeholder="Search" type="search">
+</form>
+<nav aria-label="Table of contents"><h2>Table of contents</h2>
+<ul class="book-toc list-unstyled">
+<li><a class="" href="index.html">Preface</a></li>
+<li><a class="" href="impressum.html">Impressum</a></li>
+<li><a class="" href="acknowledgments.html">Acknowledgments</a></li>
+<li><a class="" href="how-to-use-this-book.html">How to use this book</a></li>
+<li class="book-part">Folding</li>
+<li><a class="" href="intro.html"><span class="header-section-number">1</span> Introduction</a></li>
+<li><a class="" href="folding-geometry.html"><span class="header-section-number">2</span> The geometry of folding</a></li>
+<li><a class="" href="generative.html"><span class="header-section-number">3</span> Folding as a generative model</a></li>
+<li class="book-part">Methods under test</li>
+<li><a class="" href="linear.html"><span class="header-section-number">4</span> Linear projections and where they break</a></li>
+<li><a class="" href="geodesic.html"><span class="header-section-number">5</span> Geodesic methods</a></li>
+<li><a class="" href="neighbor.html"><span class="header-section-number">6</span> Neighbour embeddings</a></li>
+<li><a class="" href="autoencoders.html"><span class="header-section-number">7</span> Learned folds</a></li>
+<li class="book-part">The benchmark</li>
+<li><a class="active" href="benchmarks.html"><span class="header-section-number">8</span> Building crease-pattern manifolds</a></li>
+<li><a class="" href="evaluation.html"><span class="header-section-number">9</span> Ground truth and the evaluators</a></li>
+<li><a class="" href="results.html"><span class="header-section-number">10</span> Benchmark results</a></li>
+<li><a class="" href="comparison.html"><span class="header-section-number">11</span> Crease patterns vs. the Swiss roll</a></li>
+<li class="book-part">Application</li>
+<li><a class="" href="application.html"><span class="header-section-number">12</span> From benchmark to decision</a></li>
+<li class="book-part">Reference material</li>
+<li><a class="" href="notation.html"><span class="header-section-number">A</span> Notation</a></li>
+<li><a class="" href="datasets.html"><span class="header-section-number">B</span> Datasets and codebook</a></li>
+<li><a class="" href="glossary.html">Glossary</a></li>
+<li><a class="" href="colophon.html">Colophon</a></li>
+<li><a class="" href="about-the-author.html">About the author</a></li>
+<li><a class="" href="citing.html">Citing this book</a></li>
+<li><a class="" href="references.html">References</a></li>
+</ul>
+<div class="book-extra">
+<p><a href="https://github.com/r-heller/folding-in-r" id="book-repo">View book source <i class="fab fa-github"></i></a></p>
+</div>
+</nav>
+</div>
+</header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><img src="https://vg09.met.vgwort.de/na/20ae3295705148b7aa04bbcc4eecdde3" width="1" height="1" alt="" loading="eager" referrerpolicy="no-referrer-when-downgrade"><div class="section level1" id="benchmarks" number="8">
+<h1>Building crease-pattern manifolds — Results</h1><nav aria-label="Book and chapter downloads" class="book-downloads book-downloads--unified"><div class="book-download-group"><span class="book-download-label">Entire book</span><a aria-label="Download entire book as PDF" download="" href="folding-in-r.pdf" title="Download entire book as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download entire book as EPUB" download="" href="folding-in-r.epub" title="Download entire book as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div><div class="book-download-group"><span class="book-download-label">This chapter</span><a aria-label="Download this chapter as PDF" download="" href="downloads/chapters/benchmarks.pdf" title="Download this chapter as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download this chapter as EPUB" download="" href="downloads/chapters/benchmarks.epub" title="Download this chapter as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div></nav>
+<nav aria-label="Article navigation"><a href="benchmarks.html">8 Building crease-pattern manifolds</a> · <a href="read-benchmarks-products-raising-intrinsic-dimension-without-losing-truth.html">Previous article</a> · <a href="read-benchmarks-bench-diagnostics.html">Next article</a></nav><!-- page-provenance:start -->
+<div class="page-provenance">
+<p><em>R. Heller · Date: 2026-07-29 · Last changed: 2026-09-07</em></p>
+</div>
+<!-- page-provenance:end -->
+<div data-editorial-body="" class="article-reading"><div class="section level2" id="bench-results" number="8.5">
+<h2>
+<span class="header-section-number">8.5</span> Results<a aria-label="anchor" class="anchor" href="#bench-results"><i class="fas fa-link"></i></a>
+</h2>
+<p>The product suite is 12960 rows: two arms, each swept over nine values
+of its own difficulty parameter, 20 seeds, four target
+dimensions and 9 registry entries at
+<span class="math inline">\(n = 400\)</span>.</p>
+<p>The second arm is a concession turned into a finding. <code>PROJECT_CONCEPT.md</code>
+listed crease-specificity among the book’s differentiators, and
+<code>product_manifold()</code> imposes no family constraint: two isometric Swiss rolls
+give intrinsic dimension four, an exact chart and a computable floor exactly as
+two Miura sheets do. The differentiator as written is refuted, and reporting
+both arms side by side is the stronger statement. What crease-specificity rests
+on afterwards is zero reach <span class="citation">(<a href="references.html#ref-federer1959curvature">15</a>,<a href="references.html#ref-niyogi2008homology">16</a>)</span> and an
+answer key that is not smooth, not the bound.</p>
+<div class="section level3" id="the-floor-bites-and-nothing-goes-under-it" number="8.5.1">
+<h3>
+<span class="header-section-number">8.5.1</span> The floor bites, and nothing goes under it<a aria-label="anchor" class="anchor" href="#the-floor-bites-and-nothing-goes-under-it"><i class="fas fa-link"></i></a>
+</h3>
+<div class="figure" style="text-align: center">
+<span id="fig:bench-fig-dimension" style="display:block;"></span>
+<img alt="Two panels sharing a vertical axis of normalised Procrustes error from zero to one. In each, a heavy grey line falls with target dimension one to four and the area beneath it is shaded. In the left panel, labelled crease product, three curves for ambient, geodesic and neighbourhood methods run just above the shaded region at dimensions one and two and separate from it at three and four. In the right panel, labelled roll product, the same three curves run flat near 0.95 across all four dimensions, far above a bound that falls quickly to near zero." src="08-building-benchmarks_files/figure-html/bench-fig-dimension-1.png" width="90%"><p class="caption">
+Figure 8.4: Achieved error against target dimension, by what each method consumes, with the irreducible-loss bound as the heavy line and the region below it shaded. Both arms have a four-dimensional chart, so the bound reaches zero at target dimension four. The shaded region is unreachable by any configuration whatsoever.
+</p>
+</div>
+<div class="sourceCode" id="cb60"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">fits</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">ok</span><span class="op">)</span></span>
+<span><span class="va">under</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">ok</span><span class="op">$</span><span class="va">excess</span> <span class="op">&lt;</span> <span class="op">-</span><span class="fl">1e-9</span><span class="op">)</span></span>
+<span><span class="va">crease2</span> <span class="op">&lt;-</span> <span class="va">ok</span><span class="op">[</span><span class="va">ok</span><span class="op">$</span><span class="va">d</span> <span class="op">==</span> <span class="fl">2L</span> <span class="op">&amp;</span> <span class="va">ok</span><span class="op">$</span><span class="va">family</span> <span class="op">==</span> <span class="st">"crease"</span>, <span class="op">]</span></span>
+<span><span class="va">roll2</span>   <span class="op">&lt;-</span> <span class="va">ok</span><span class="op">[</span><span class="va">ok</span><span class="op">$</span><span class="va">d</span> <span class="op">==</span> <span class="fl">2L</span> <span class="op">&amp;</span> <span class="va">ok</span><span class="op">$</span><span class="va">family</span> <span class="op">==</span> <span class="st">"roll"</span>, <span class="op">]</span></span>
+<span><span class="va">by_con</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/aggregate.html">aggregate</a></span><span class="op">(</span><span class="va">excess</span> <span class="op">~</span> <span class="va">consumes</span>, <span class="va">crease2</span>, <span class="va">mean</span><span class="op">)</span></span></code></pre></div>
+<p>Across all 11160 fits in the suite, the number that went under the floor is
+0. That is a regression check and not evidence, and the distinction
+matters: the bound is
+<em>proved</em>, so a method that beat it would mean the implementation is wrong, not
+that the claim is. It is the assertion the producer exits non-zero on, and it
+should be read the way a failing test is read, not the way a corroborated
+conjecture is.</p>
+<p>Figure <a href="benchmarks.html#fig:bench-fig-dimension">8.4</a> is what the bound buys. At target
+dimension two the crease arm’s floor is
+0.517: the best configuration that exists still
+leaves a residual half the size of the chart’s own spread, before any method is
+chosen. Isomap’s raw error there averages
+0.536, which against
+zero reads as failure and against the floor is an excess of
+0.019 — it gives away
+3.9 per
+cent of the range actually available to it. <strong>That contrast is this book’s
+thesis in one sentence.</strong> Read the first way the table says everything failed;
+read the second it says the loss belongs to the data.</p>
+<p>Excess sorts by what a method consumes. On the crease arm at target dimension
+two the mean is 0.019 for
+the one geodesic method,
+0.041 for the ambient ones
+and 0.113 for the
+neighbourhood ones. Isomap consumes exactly what a crease pattern supplies
+exactly <span class="citation">(<a href="references.html#ref-tenenbaum2000isomap">6</a>)</span>, and it is the method closest to the bound. That
+ordering is measured over the whole sweep and all 20
+seeds. The provisional version of it came from two values of <span class="math inline">\(\theta\)</span> in a
+quick run that was never saved and put the ambient methods first — which is
+exactly the reading standing rule 2 exists to prevent.</p>
+</div>
+<div class="section level3" id="excess-as-a-curve" number="8.5.2">
+<h3>
+<span class="header-section-number">8.5.2</span> Excess as a curve<a aria-label="anchor" class="anchor" href="#excess-as-a-curve"><i class="fas fa-link"></i></a>
+</h3>
+<div class="figure" style="text-align: center">
+<span id="fig:bench-fig-excess" style="display:block;"></span>
+<img alt="Two panels with independent axes. The left panel, crease product, plots excess over the floor against the folding parameter: three nearly flat curves for ambient, geodesic and neighbourhood methods sit between 0.01 and 0.10 until the folding parameter passes 0.8, where the ambient curve turns sharply upward and the geodesic one bends up more gently. The right panel, roll product, plots excess against the number of turns: three curves rise steadily together from about 0.72 to about 0.92 and stay within a hair of each other throughout." src="08-building-benchmarks_files/figure-html/bench-fig-excess-1.png" width="90%"><p class="caption">
+Figure 8.5: Mean excess over the floor at target dimension two, against each family’s own difficulty parameter — the folding parameter on the left, the number of turns on the right. The vertical scales differ between panels and the two arms are matched on nothing, so this is a statement about the construction and not about which family is harder.
+</p>
+</div>
+<p>Figure <a href="benchmarks.html#fig:bench-fig-excess">8.5</a> is the whole sweep.</p>
+<div class="sourceCode" id="cb61"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">crease_curve</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/aggregate.html">aggregate</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html">cbind</a></span><span class="op">(</span><span class="va">excess</span>, <span class="va">floor</span><span class="op">)</span> <span class="op">~</span> <span class="va">par</span>, <span class="va">crease2</span>, <span class="va">mean</span><span class="op">)</span></span>
+<span><span class="va">roll_curve</span>   <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/aggregate.html">aggregate</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html">cbind</a></span><span class="op">(</span><span class="va">excess</span>, <span class="va">floor</span><span class="op">)</span> <span class="op">~</span> <span class="va">par</span>, <span class="va">roll2</span>, <span class="va">mean</span><span class="op">)</span></span></code></pre></div>
+<p>Two things read off it. On the crease arm the floor is
+0.517 at every one of the nine folding
+parameters — spread across the sweep exactly
+0 — while the excess climbs from
+0.062 to
+0.146, almost all of it in the last two cells.
+The bound is a property of the answer key and folding does not touch it; the
+difficulty is entirely in the recovery. On the roll arm the floor <em>does</em> move,
+from 0.168 down to
+0.068, because winding more turns lengthens the
+roll’s arc-length coordinate and elongates its chart. Two arms, two different
+relationships between difficulty and the bound, and neither is a defect.</p>
+</div>
+<div class="section level3" id="why-a-benchmark-stuck-at-intrinsic-dimension-2-is-not-a-serious-benchmark" number="8.5.3">
+<h3>
+<span class="header-section-number">8.5.3</span> Why a benchmark stuck at intrinsic dimension 2 is not a serious benchmark<a aria-label="anchor" class="anchor" href="#why-a-benchmark-stuck-at-intrinsic-dimension-2-is-not-a-serious-benchmark"><i class="fas fa-link"></i></a>
+</h3>
+<p>Everything above is unavailable on the book’s main grid, and the reason is one
+line of arithmetic. That grid’s chart is two-dimensional and its target is
+two-dimensional, so the <code>floor</code> column in it is identically zero — as
+<code>irreducible_loss(sa, 2L)</code> returned above, for the same reason, in closed form.</p>
+<p>That is not a defect in the grid and it is worth one sentence rather than a
+footnote: <strong>on the main grid every error is loss the method is responsible
+for.</strong> It is the cleanest possible reading, and it is available precisely
+because the construction has no headroom in it.</p>
+<p>But a benchmark that <em>only</em> ever has no headroom cannot ask the question this
+chapter opened with. It cannot distinguish a method that discarded structure
+from one that ran out of room, because there is never any room to run out of. It
+cannot show what Figure <a href="benchmarks.html#fig:bench-fig-dimension">8.4</a> shows — the crease arm’s
+methods hugging the bound at target dimensions one and two and pulling away from
+it at three and four, which says where each method’s loss comes from rather than
+how large it is. And it cannot report a result as a ratio, because a ratio needs
+both ends fixed and one end is nailed to zero.</p>
+<p>The classical benchmarks are all in this position. A Swiss roll, an S-curve, a
+severed sphere: two-dimensional charts, two-dimensional targets, floor zero
+everywhere <span class="citation">(<a href="references.html#ref-lee2007nonlinear">12</a>)</span>. Raising intrinsic dimension is the one move that
+makes the bound bite, and doing it while keeping the answer key exact is what
+<code>product_manifold()</code> is for. The product suite, not the main grid, carries the
+argument.</p>
+</div>
+</div>
+</div></div>
+<!-- Dark / light mode toggle (replaces Harrer's emoji with a Font Awesome glyph) -->
+<div class="sticky-item">
+<button aria-label="Toggle dark mode" class="btn-circle-mode" id="mode-switch" type="button">
+<i aria-hidden="true" class="fa-solid fa-circle-half-stroke"></i>
+</button>
+</div>
+<script>
+  (function () {
+    var stored = localStorage.getItem('themeMode');
+    var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var initial = stored || (prefersDark ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', initial);
+
+    document.addEventListener('DOMContentLoaded', function () {
+      var btn = document.getElementById('mode-switch');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        var current = document.documentElement.getAttribute('data-theme');
+        var next = current === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('themeMode', next);
+      });
+    });
+  })();
+</script><!-- Left-sidebar Part dividers: add the roman numeral bs4_book leaves off --><script>
+  document.addEventListener("DOMContentLoaded", function () {
+    // bookdown 0.47 renders "# (PART)" into the bs4_book sidebar by itself, as
+    // <li class="book-part">Folding</li> — earlier versions did not, and the
+    // script inherited from methods-in-r injected its own <li> keyed on
+    // chapter filenames. Doing that now duplicates every divider. What is
+    // still missing is the numeral, so this decorates what bookdown emits
+    // rather than adding anything.
+    var parts = document.querySelectorAll(".book-toc li.book-part");
+    if (!parts.length) return;
+
+    // The appendix carries a word, not a numeral, and does not advance the
+    // count. Matched on the rendered text, which comes from the first line of
+    // part-appendix.Rmd.
+    var APPENDIX = "Reference material";
+    var ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
+    var n = 0;
+
+    parts.forEach(function (li) {
+      var title = li.textContent.trim();
+      var kicker = title === APPENDIX ? "Appendix" : "Part " + (ROMAN[n++] || "");
+
+      li.classList.add("part-header");
+      li.textContent = "";
+
+      var k = document.createElement("span");
+      k.className = "part-kicker";
+      k.textContent = kicker;
+      var t = document.createElement("span");
+      t.className = "part-title";
+      t.textContent = title;
+      li.appendChild(k);
+      li.appendChild(t);
+    });
+  });
+</script><!-- Right-panel "Downloads" section, injected above View source / Edit this page --><!-- Footer attribution --><div class="bookdown-attribution">
+  This book was built by the <a href="https://bookdown.org/"><strong>bookdown</strong></a> R package.
+</div>
+<script>
+// A pasted query can arrive before bookdown's focus-triggered index fetch ends.
+// Keep that first query pending until the index is ready.
+(function () {
+  var search = window.searchFuse;
+  if (typeof search !== 'function') return;
+  var ready;
+  window.searchFuse = async function (query, callback) {
+    if (!window.fuse) {
+      if (!ready) ready = fetch('search.json').then(function (response) {
+        if (!response.ok) throw new Error('Search index unavailable');
+        return response.json();
+      }).then(function (data) {
+        window.fuse = new Fuse(data, {
+          keys: ['heading', 'text', 'code'], ignoreLocation: true,
+          ignoreFieldNorm: true, threshold: 0.1, includeMatches: true,
+          includeScore: true
+        });
+      }).catch(function () { ready = undefined; });
+      await ready;
+    }
+    return search(query, callback);
+  };
+})();
+</script><div class="chapter-nav">
+<div class="prev"><a href="autoencoders.html"><span class="header-section-number">7</span> Learned folds</a></div>
+<div class="next"><a href="evaluation.html"><span class="header-section-number">9</span> Ground truth and the evaluators</a></div>
+</div>
+<!-- verified-downloads:start -->
+
+<!-- verified-downloads:end -->
+<nav aria-label="Publication information" class="publication-links"><p><a href="https://r-heller.github.io/folding-in-r/impressum.html">Book imprint</a> · <a href="https://r-heller.github.io/website/impressum/">Legal notice (German)</a> · <a href="https://r-heller.github.io/website/privacy/">Privacy policy</a> · <a href="https://r-heller.github.io/folding-in-r/impressum.html#vg-wort">VG WORT and privacy</a></p></nav></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+<nav aria-label="On this page" data-toggle="toc" id="toc"><h2>On this page</h2>
+
+<div class="book-extra">
+<ul class="list-unstyled">
+<li><a href="https://github.com/r-heller/folding-in-r/blob/main/08-building-benchmarks.Rmd" id="book-source">View source <i class="fab fa-github"></i></a></li>
+<li><a href="https://github.com/r-heller/folding-in-r/edit/main/08-building-benchmarks.Rmd" id="book-edit">Edit this page <i class="fab fa-github"></i></a></li>
+</ul>
+</div>
+<ul class="nav navbar-nav"><li><a href="#bench-results" class="nav-link" data-scroll-target="#bench-results">8.5 Results</a></li><li><a href="#the-floor-bites-and-nothing-goes-under-it" class="nav-link" data-scroll-target="#the-floor-bites-and-nothing-goes-under-it">8.5.1 The floor bites, and nothing goes under it</a></li><li><a href="#excess-as-a-curve" class="nav-link" data-scroll-target="#excess-as-a-curve">8.5.2 Excess as a curve</a></li><li><a href="#why-a-benchmark-stuck-at-intrinsic-dimension-2-is-not-a-serious-benchmark" class="nav-link" data-scroll-target="#why-a-benchmark-stuck-at-intrinsic-dimension-2-is-not-a-serious-benchmark">8.5.3 Why a benchmark stuck at intrinsic dimension 2 is not a serious benchmark</a></li></ul></nav>
+</div>
+</div>
+</div> <!-- .container -->
+<footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
+<div class="col-12 col-md-6 mt-3">
+<p>"<strong>Folding in R</strong>: Origami, Manifolds, and Dimension Reduction" was written by R. Heller. It was last built on 2026-12-18.</p>
+</div>
+<div class="col-12 col-md-6 mt-3">
+<p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
+</div>
+</div></div>
+</footer><!-- dynamically load mathjax for compatibility with self-contained --><script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script><script type="text/x-mathjax-config">const popovers = document.querySelectorAll('a.footnote-ref[data-toggle="popover"]');
+for (let popover of popovers) {
+  const div = document.createElement('div');
+  div.setAttribute('style', 'position: absolute; top: 0, left:0; width:0, height:0, overflow: hidden; visibility: hidden;');
+  div.innerHTML = popover.getAttribute('data-content');
+
+  var has_math = div.querySelector("span.math");
+  if (has_math) {
+    document.body.appendChild(div);
+    MathJax.Hub.Queue(["Typeset", MathJax.Hub, div]);
+    MathJax.Hub.Queue(function() {
+      popover.setAttribute('data-content', div.innerHTML);
+      document.body.removeChild(div);
+    })
+  }
+}
+</script>
+</body>
+</html>

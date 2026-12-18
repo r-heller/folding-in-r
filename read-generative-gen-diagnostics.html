@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+<title>Folding as a generative model — Diagnostics | Folding in R</title>
+<meta content="R. Heller" name="author">
+<meta content="\(\theta\) is not a dihedral angle. It is the fraction of the way to flat-folded, on \([0, 1]\), and fold() refuses anything outside that. The dihedral angles are derived and returned in rho" name="description">
+<meta content="bookdown 0.47 with bs4_book()" name="generator">
+<meta content="Folding as a generative model — Diagnostics | Folding in R" property="og:title">
+<meta content="book" property="og:type">
+<meta content="https://r-heller.github.io/folding-in-r/read-generative-gen-diagnostics.html" property="og:url">
+<meta content="https://r-heller.github.io/folding-in-r/images/cover.png" property="og:image">
+<meta content="\(\theta\) is not a dihedral angle. It is the fraction of the way to flat-folded, on \([0, 1]\), and fold() refuses anything outside that. The dihedral angles are derived and returned in rho" property="og:description">
+<meta content="summary" name="twitter:card">
+<meta content="Folding as a generative model — Diagnostics | Folding in R" name="twitter:title">
+<meta content="\(\theta\) is not a dihedral angle. It is the fraction of the way to flat-folded, on \([0, 1]\), and fold() refuses anything outside that. The dihedral angles are derived and returned in rho" name="twitter:description">
+<meta content="https://r-heller.github.io/folding-in-r/images/cover.png" name="twitter:image">
+<!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script crossorigin="anonymous" src="https://kit.fontawesome.com/6ecbd6c532.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><link href="libs/Inter-0.4.10/font.css" rel="stylesheet">
+<link href="libs/JetBrains_Mono-0.4.10/font.css" rel="stylesheet">
+<script src="libs/bs3compat-0.11.0/transition.js"></script><script src="libs/bs3compat-0.11.0/tabs.js"></script><script src="libs/bs3compat-0.11.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="style/font-awesome.min.css" rel="stylesheet">
+<script data-domain="r-heller.github.io/folding-in-r" defer src="https://analytics.hellebo.de/js/script.file-downloads.outbound-links.js"></script><script crossorigin="anonymous" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js"></script><script crossorigin="anonymous" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js"></script><!-- CSS --><style type="text/css">
+    
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  </style>
+<style type="text/css">
+    /* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+        }
+    .hanging div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }
+  </style>
+<link href="style/style.css" rel="stylesheet">
+<style id="unified-book-download-style">
+.book-downloads--unified {display:flex!important;flex-wrap:wrap;gap:12px 24px;margin:16px 0 24px!important;padding:14px 16px!important;border:1px solid #a8adb4;border-radius:8px;background:transparent;color:inherit;font-family:system-ui,sans-serif;font-size:14px;line-height:1.4;box-sizing:border-box;max-width:100%;}
+.book-downloads--unified .book-download-group {display:flex;align-items:center;flex-wrap:wrap;gap:8px;}
+.book-downloads--unified .book-download-label {font-weight:600;margin-right:4px;}
+.book-downloads--unified a {display:inline-flex;align-items:center;gap:5px;padding:6px 9px;border:1px solid currentColor;border-radius:5px;text-decoration:none!important;font-weight:600;color:inherit;}
+.book-downloads--unified a:hover {background:rgba(127,127,127,.14);}
+.book-downloads--unified a:focus-visible {outline:3px solid #2684d9;outline-offset:3px;}
+.book-downloads--unified svg {height:20px;width:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+.book-downloads:not(.book-downloads--unified),.book-download-footer,.sidebar-downloads {display:none!important;}
+@media(max-width:500px){.book-downloads--unified{gap:12px;padding:12px!important;}.book-downloads--unified .book-download-group{width:100%;}.book-downloads--unified .book-download-label{min-width:92px;}}
+@media print{.book-downloads--unified{display:none!important;}}
+</style><link rel="canonical" href="https://r-heller.github.io/folding-in-r/read-generative-gen-diagnostics.html"></head>
+<body data-spy="scroll" data-target="#toc">
+<div class="container-fluid">
+<div class="row">
+<header class="col-sm-12 col-lg-3 sidebar sidebar-book"><a class="sr-only sr-only-focusable" href="#content">Skip to main content</a>
+<div class="d-flex align-items-start justify-content-between">
+<h1>
+<a href="index.html" title="Origami, Manifolds, and Dimension Reduction">Folding in R</a>:
+        <small class="text-muted">Origami, Manifolds, and Dimension Reduction</small>
+</h1>
+<button aria-controls="main-nav" aria-expanded="true" class="btn btn-outline-primary d-lg-none ml-2 mt-1" data-target="#main-nav" data-toggle="collapse" type="button"><i class="fas fa-bars"></i><span class="sr-only">Show table of contents</span></button>
+</div>
+<div class="collapse-lg" id="main-nav">
+<form role="search">
+<input aria-label="Search" class="form-control" id="search" placeholder="Search" type="search">
+</form>
+<nav aria-label="Table of contents"><h2>Table of contents</h2>
+<ul class="book-toc list-unstyled">
+<li><a class="" href="index.html">Preface</a></li>
+<li><a class="" href="impressum.html">Impressum</a></li>
+<li><a class="" href="acknowledgments.html">Acknowledgments</a></li>
+<li><a class="" href="how-to-use-this-book.html">How to use this book</a></li>
+<li class="book-part">Folding</li>
+<li><a class="" href="intro.html"><span class="header-section-number">1</span> Introduction</a></li>
+<li><a class="" href="folding-geometry.html"><span class="header-section-number">2</span> The geometry of folding</a></li>
+<li><a class="active" href="generative.html"><span class="header-section-number">3</span> Folding as a generative model</a></li>
+<li class="book-part">Methods under test</li>
+<li><a class="" href="linear.html"><span class="header-section-number">4</span> Linear projections and where they break</a></li>
+<li><a class="" href="geodesic.html"><span class="header-section-number">5</span> Geodesic methods</a></li>
+<li><a class="" href="neighbor.html"><span class="header-section-number">6</span> Neighbour embeddings</a></li>
+<li><a class="" href="autoencoders.html"><span class="header-section-number">7</span> Learned folds</a></li>
+<li class="book-part">The benchmark</li>
+<li><a class="" href="benchmarks.html"><span class="header-section-number">8</span> Building crease-pattern manifolds</a></li>
+<li><a class="" href="evaluation.html"><span class="header-section-number">9</span> Ground truth and the evaluators</a></li>
+<li><a class="" href="results.html"><span class="header-section-number">10</span> Benchmark results</a></li>
+<li><a class="" href="comparison.html"><span class="header-section-number">11</span> Crease patterns vs. the Swiss roll</a></li>
+<li class="book-part">Application</li>
+<li><a class="" href="application.html"><span class="header-section-number">12</span> From benchmark to decision</a></li>
+<li class="book-part">Reference material</li>
+<li><a class="" href="notation.html"><span class="header-section-number">A</span> Notation</a></li>
+<li><a class="" href="datasets.html"><span class="header-section-number">B</span> Datasets and codebook</a></li>
+<li><a class="" href="glossary.html">Glossary</a></li>
+<li><a class="" href="colophon.html">Colophon</a></li>
+<li><a class="" href="about-the-author.html">About the author</a></li>
+<li><a class="" href="citing.html">Citing this book</a></li>
+<li><a class="" href="references.html">References</a></li>
+</ul>
+<div class="book-extra">
+<p><a href="https://github.com/r-heller/folding-in-r" id="book-repo">View book source <i class="fab fa-github"></i></a></p>
+</div>
+</nav>
+</div>
+</header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><img src="https://vg09.met.vgwort.de/na/213bfe0435e842f1bfc15663a49b0398" width="1" height="1" alt="" loading="eager" referrerpolicy="no-referrer-when-downgrade"><div class="section level1" id="generative" number="3">
+<h1>Folding as a generative model — Diagnostics</h1><nav aria-label="Book and chapter downloads" class="book-downloads book-downloads--unified"><div class="book-download-group"><span class="book-download-label">Entire book</span><a aria-label="Download entire book as PDF" download="" href="folding-in-r.pdf" title="Download entire book as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download entire book as EPUB" download="" href="folding-in-r.epub" title="Download entire book as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div><div class="book-download-group"><span class="book-download-label">This chapter</span><a aria-label="Download this chapter as PDF" download="" href="downloads/chapters/generative.pdf" title="Download this chapter as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download this chapter as EPUB" download="" href="downloads/chapters/generative.epub" title="Download this chapter as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div></nav>
+<nav aria-label="Article navigation"><a href="generative.html">3 Folding as a generative model</a> · <a href="read-generative-gen-results.html">Previous article</a></nav><!-- page-provenance:start -->
+<div class="page-provenance">
+<p><em>R. Heller · Date: 2026-07-29 · Last changed: 2026-09-07</em></p>
+</div>
+<!-- page-provenance:end -->
+<div data-editorial-body="" class="article-reading"><div class="section level2" id="gen-diagnostics" number="3.7">
+<h2>
+<span class="header-section-number">3.7</span> Diagnostics<a aria-label="anchor" class="anchor" href="#gen-diagnostics"><i class="fas fa-link"></i></a>
+</h2>
+<p><strong><span class="math inline">\(\theta\)</span> is not a dihedral angle.</strong> It is the fraction of the way to
+flat-folded, on <span class="math inline">\([0, 1]\)</span>, and <code>fold()</code> refuses anything outside that. The
+dihedral angles are derived and returned in <code>rho</code>; at <span class="math inline">\(\theta = 0.95\)</span> the
+creases of <code>p</code> span 0.504 to
+3.14 radians, the upper end being the boundary
+edges, which do not fold at all. A flat sheet has <span class="math inline">\(\rho = \pi\)</span>, not zero.
+Conflating the two is an error this project made once and corrected in three
+places.</p>
+<p><strong><code>noise$sd</code> is a fraction of the chart diameter.</strong> Not of the folded object.
+The <code>ambient</code> row displaces points by an RMS of
+0.272 at <span class="math inline">\(\theta = 0.1\)</span> and
+0.272 at <span class="math inline">\(\theta = 0.9\)</span> — the
+same number — while the folded cloud’s own extent falls from
+6.19 to
+3.93. Had the scale been keyed to
+the folded object, the noise axis and the fold axis would move together and no
+result could be attributed to either.</p>
+<p><strong>In the <code>outlier</code> row, <code>sd</code> is a contamination fraction.</strong> The grid passes
+<code>sd = 0.05</code> there and means five per cent of the points, not a standard
+deviation; the displacement magnitude is fixed, not random. This is a genuine
+trap in the interface and it is documented in <code>R/sampling.R</code> rather than fixed,
+because the artefacts were computed under it.</p>
+<p><strong>A seed reproduces a draw without costing the caller their stream.</strong>
+<code>sample_manifold()</code> saves <code>.Random.seed</code>, replaces it, and restores it on exit,
+so drawing a sample inside a loop does not silently re-align the loop’s own
+randomness. Two draws from one stream, with a sample taken between them, agree:
+TRUE. Called without a seed it touches <code><a href="https://rdrr.io/r/base/Random.html">set.seed()</a></code>
+not at all and records <code>NA</code>, so a returned object never claims a seed that would
+not reproduce it.</p>
+</div>
+<div class="section level2" id="gen-limits" number="3.8">
+<h2>
+<span class="header-section-number">3.8</span> Where it fails<a aria-label="anchor" class="anchor" href="#gen-limits"><i class="fas fa-link"></i></a>
+</h2>
+<p><strong>The classical short circuit lives past the end of the grid.</strong> <code>gen-results</code>
+found no edge joining facets more than one cell apart anywhere on <code>THETA_GRID</code>.
+That is not because folding cannot produce one.</p>
+<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">cells_apart</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">g</span>, <span class="va">pattern</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">cl</span> <span class="op">&lt;-</span> <span class="op">(</span><span class="va">g</span><span class="op">$</span><span class="va">sample</span><span class="op">$</span><span class="va">facet</span> <span class="op">-</span> <span class="fl">1L</span><span class="op">)</span> <span class="op"><a href="https://rdrr.io/r/base/Arithmetic.html">%%</a></span>  <span class="va">pattern</span><span class="op">$</span><span class="va">params</span><span class="op">$</span><span class="va">nx</span></span>
+<span>  <span class="va">rw</span> <span class="op">&lt;-</span> <span class="op">(</span><span class="va">g</span><span class="op">$</span><span class="va">sample</span><span class="op">$</span><span class="va">facet</span> <span class="op">-</span> <span class="fl">1L</span><span class="op">)</span> <span class="op"><a href="https://rdrr.io/r/base/Arithmetic.html">%/%</a></span> <span class="va">pattern</span><span class="op">$</span><span class="va">params</span><span class="op">$</span><span class="va">nx</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">pmax</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">abs</a></span><span class="op">(</span><span class="va">cl</span><span class="op">[</span><span class="va">g</span><span class="op">$</span><span class="va">i</span><span class="op">]</span> <span class="op">-</span> <span class="va">cl</span><span class="op">[</span><span class="va">g</span><span class="op">$</span><span class="va">j</span><span class="op">]</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">abs</a></span><span class="op">(</span><span class="va">rw</span><span class="op">[</span><span class="va">g</span><span class="op">$</span><span class="va">i</span><span class="op">]</span> <span class="op">-</span> <span class="va">rw</span><span class="op">[</span><span class="va">g</span><span class="op">$</span><span class="va">j</span><span class="op">]</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span><span class="va">beyond</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/do.call.html">do.call</a></span><span class="op">(</span><span class="va">rbind</span>, <span class="fu"><a href="https://rdrr.io/r/base/lapply.html">lapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">max</a></span><span class="op">(</span><span class="va">THETA_GRID</span><span class="op">)</span>, <span class="fl">0.99</span>, <span class="fl">0.999</span><span class="op">)</span>, <span class="kw">function</span><span class="op">(</span><span class="va">t</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">g</span> <span class="op">&lt;-</span> <span class="fu">graph_at</span><span class="op">(</span><span class="va">t</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span>theta <span class="op">=</span> <span class="va">t</span>,</span>
+<span>             gs    <span class="op">=</span> <span class="fu">branch_gap</span><span class="op">(</span><span class="va">g</span><span class="op">$</span><span class="va">sample</span><span class="op">)</span><span class="op">$</span><span class="va">ratio</span>,</span>
+<span>             sci   <span class="op">=</span> <span class="fu">short_circuit_index</span><span class="op">(</span><span class="va">g</span><span class="op">$</span><span class="va">sample</span><span class="op">)</span>,</span>
+<span>             jumps <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="fu">cells_apart</span><span class="op">(</span><span class="va">g</span>, <span class="va">p</span><span class="op">)</span> <span class="op">&gt;=</span> <span class="fl">2L</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">}</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<p>Past the grid the ratio <span class="math inline">\(g/s\)</span> collapses — 5.84 at
+<span class="math inline">\(\theta = 0.95\)</span>, 1.37 at
+<span class="math inline">\(\theta = 0.999\)</span> — and edges joining facets two or more cells
+apart appear: 0 of the graph at the grid’s edge,
+0.174 at the last value. The grid stops at
+0.95 because past it the sheet is collapsing onto itself and the cell measures a degenerate object rather than
+a harder instance of the same one. The consequence is worth stating plainly:
+<strong>this benchmark’s difficulty axis does not reach the regime that classically
+breaks Isomap.</strong> What it measures instead is the graded corruption of the
+neighbourhood graph that precedes it.</p>
+<p><strong>Area weighting is correct and untested by this family.</strong> Every Miura facet is
+congruent, so area-proportional and facet-uniform sampling agree to
+1.2e-15 and no result in this
+book distinguishes them. The weighting is there because a family with unequal facets would need it, and this
+book ships no such family — see Chapter <a href="folding-geometry.html#folding-geometry">2</a> on the two that
+were withdrawn.</p>
+<p><strong>Trimming the boundary changes the region, not just the count.</strong> With
+<code>boundary = FALSE</code> the facets nearest the sheet edge keep a small share of their
+points: across the 36 facets of <code>p</code> the occupancy of <code>s</code> runs
+from 3 to
+40. The survivors are uniform
+over the region that survives, which is the guarantee that was wanted, but that
+region is not the whole sheet.</p>
+<p><strong>Three scalars are a cell, not a family of patterns.</strong> Varying <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span> and
+<span class="math inline">\(\alpha\)</span> changes the cell shape and never the combinatorics: the same
+49 vertices and 36 facets, connected the
+same way. This model produces a one-parameter deformation of one tessellation,
+so nothing here supports a claim about pattern variety.</p>
+<p><strong>The chart is the geodesic only inside a convex region.</strong> The caveat is
+Chapter <a href="folding-geometry.html#folding-geometry">2</a>’s and it applies to every sample drawn here;
+<code>boundary = FALSE</code> is what keeps it negligible, and <code>chart_exit_fraction()</code> is
+what measures it rather than assuming it.</p>
+</div>
+<div class="section level2" id="gen-reproduce" number="3.9">
+<h2>
+<span class="header-section-number">3.9</span> Reproduce this<a aria-label="anchor" class="anchor" href="#gen-reproduce"><i class="fas fa-link"></i></a>
+</h2>
+<p>Every claim above is an assertion in the suite, which runs on every push:</p>
+<ul>
+<li>
+<code>tests/testthat/test-sampling.R</code> — area-uniformity against an independent
+shoelace computation, points lying in the facet they claim and on the folded
+surface, seed reproducibility, and the RNG-stream restore.</li>
+<li>
+<code>tests/testthat/test-folding.R</code> — facet isometry over the <span class="math inline">\(\theta\)</span> sweep and
+the <span class="math inline">\(\alpha\)</span> range, the derived dihedral contract, and the absence of
+self-intersection.</li>
+<li>
+<code>tests/testthat/test-patterns.R</code> — congruence, Kawasaki and Maekawa.</li>
+</ul>
+<p>Run them with <code>Rscript tests/testthat.R</code> from the repository root. Every figure
+and every number in this chapter is recomputed at render time from <code>R/</code> alone,
+so a change to the sampler or the folding map shows up here as a changed page
+rather than as a stale one.</p>
+<p>The model’s settings are not scattered: <code>THETA_GRID</code>, <code>N_DEFAULT</code>,
+<code>PATTERN_GRID</code>, <code>MIURA_ALPHA_RANGE</code>, <code>K_DEFAULT</code> and <code>K_QNX</code> are all in
+<code>R/constants.R</code>, and <code>scripts/run-benchmark-grid.R</code> is the producer that turns
+them into <code>data/processed/benchmark-grid.rds</code>. Chapter <a href="linear.html#linear">4</a> opens by
+reading that artefact with its digest, and Appendix <a href="datasets.html#datasets">B</a> is its
+codebook.</p>
+</div>
+<div class="section level2" id="gen-reading" number="3.10">
+<h2>
+<span class="header-section-number">3.10</span> Further reading<a aria-label="anchor" class="anchor" href="#gen-reading"><i class="fas fa-link"></i></a>
+</h2>
+<p>Miura’s original report <span class="citation">(<a href="references.html#ref-miura1985method">5</a>)</span> introduces the tessellation; Schenk
+and Guest <span class="citation">(<a href="references.html#ref-schenk2013geometry">20</a>)</span> treat the folded sheet as a mechanical
+metamaterial and are the natural next step for a reader who wants the unit-cell
+geometry from the engineering side. Hull’s <em>Origametry</em> <span class="citation">(<a href="references.html#ref-hull2020origametry">11</a>)</span> is
+the reference for flat-foldability and for why a pattern folds at all.</p>
+<p>On the benchmarking side, Espadoto and colleagues <span class="citation">(<a href="references.html#ref-espadoto2021survey">4</a>)</span> survey
+how dimension reduction is usually evaluated and make the case for scale that
+this book answers with a difficulty axis instead; Machado and colleagues
+<span class="citation">(<a href="references.html#ref-machado2025necessary">3</a>)</span> argue that projection quality metrics are necessary and
+not sufficient, which is the question Chapter <a href="evaluation.html#evaluation">9</a> takes up with an
+exact answer key in hand. Lee and Verleysen <span class="citation">(<a href="references.html#ref-lee2007nonlinear">12</a>)</span> remains the
+textbook treatment of the methods Part II tests against this model.</p>
+</div>
+</div></div>
+<div class="chapter-nav">
+<div class="prev"><a href="folding-geometry.html"><span class="header-section-number">2</span> The geometry of folding</a></div>
+<div class="next"><a href="linear.html"><span class="header-section-number">4</span> Linear projections and where they break</a></div>
+</div>
+<!-- verified-downloads:start -->
+
+<!-- verified-downloads:end -->
+<nav aria-label="Publication information" class="publication-links"><p><a href="https://r-heller.github.io/folding-in-r/impressum.html">Book imprint</a> · <a href="https://r-heller.github.io/website/impressum/">Legal notice (German)</a> · <a href="https://r-heller.github.io/website/privacy/">Privacy policy</a> · <a href="https://r-heller.github.io/folding-in-r/impressum.html#vg-wort">VG WORT and privacy</a></p></nav></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+<nav aria-label="On this page" data-toggle="toc" id="toc"><h2>On this page</h2>
+
+<div class="book-extra">
+<ul class="list-unstyled">
+<li><a href="https://github.com/r-heller/folding-in-r/blob/main/03-generative-model.Rmd" id="book-source">View source <i class="fab fa-github"></i></a></li>
+<li><a href="https://github.com/r-heller/folding-in-r/edit/main/03-generative-model.Rmd" id="book-edit">Edit this page <i class="fab fa-github"></i></a></li>
+</ul>
+</div>
+<ul class="nav navbar-nav"><li><a href="#gen-diagnostics" class="nav-link" data-scroll-target="#gen-diagnostics">3.7 Diagnostics</a></li><li><a href="#gen-limits" class="nav-link" data-scroll-target="#gen-limits">3.8 Where it fails</a></li><li><a href="#gen-reproduce" class="nav-link" data-scroll-target="#gen-reproduce">3.9 Reproduce this</a></li><li><a href="#gen-reading" class="nav-link" data-scroll-target="#gen-reading">3.10 Further reading</a></li></ul></nav>
+</div>
+</div>
+<!-- Dark / light mode toggle (replaces Harrer's emoji with a Font Awesome glyph) -->
+<div class="sticky-item">
+<button aria-label="Toggle dark mode" class="btn-circle-mode" id="mode-switch" type="button">
+<i aria-hidden="true" class="fa-solid fa-circle-half-stroke"></i>
+</button>
+</div>
+<script>
+  (function () {
+    var stored = localStorage.getItem('themeMode');
+    var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var initial = stored || (prefersDark ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', initial);
+
+    document.addEventListener('DOMContentLoaded', function () {
+      var btn = document.getElementById('mode-switch');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        var current = document.documentElement.getAttribute('data-theme');
+        var next = current === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('themeMode', next);
+      });
+    });
+  })();
+</script><!-- Left-sidebar Part dividers: add the roman numeral bs4_book leaves off --><script>
+  document.addEventListener("DOMContentLoaded", function () {
+    // bookdown 0.47 renders "# (PART)" into the bs4_book sidebar by itself, as
+    // <li class="book-part">Folding</li> — earlier versions did not, and the
+    // script inherited from methods-in-r injected its own <li> keyed on
+    // chapter filenames. Doing that now duplicates every divider. What is
+    // still missing is the numeral, so this decorates what bookdown emits
+    // rather than adding anything.
+    var parts = document.querySelectorAll(".book-toc li.book-part");
+    if (!parts.length) return;
+
+    // The appendix carries a word, not a numeral, and does not advance the
+    // count. Matched on the rendered text, which comes from the first line of
+    // part-appendix.Rmd.
+    var APPENDIX = "Reference material";
+    var ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
+    var n = 0;
+
+    parts.forEach(function (li) {
+      var title = li.textContent.trim();
+      var kicker = title === APPENDIX ? "Appendix" : "Part " + (ROMAN[n++] || "");
+
+      li.classList.add("part-header");
+      li.textContent = "";
+
+      var k = document.createElement("span");
+      k.className = "part-kicker";
+      k.textContent = kicker;
+      var t = document.createElement("span");
+      t.className = "part-title";
+      t.textContent = title;
+      li.appendChild(k);
+      li.appendChild(t);
+    });
+  });
+</script><!-- Right-panel "Downloads" section, injected above View source / Edit this page --><!-- Footer attribution --><div class="bookdown-attribution">
+  This book was built by the <a href="https://bookdown.org/"><strong>bookdown</strong></a> R package.
+</div>
+<script>
+// A pasted query can arrive before bookdown's focus-triggered index fetch ends.
+// Keep that first query pending until the index is ready.
+(function () {
+  var search = window.searchFuse;
+  if (typeof search !== 'function') return;
+  var ready;
+  window.searchFuse = async function (query, callback) {
+    if (!window.fuse) {
+      if (!ready) ready = fetch('search.json').then(function (response) {
+        if (!response.ok) throw new Error('Search index unavailable');
+        return response.json();
+      }).then(function (data) {
+        window.fuse = new Fuse(data, {
+          keys: ['heading', 'text', 'code'], ignoreLocation: true,
+          ignoreFieldNorm: true, threshold: 0.1, includeMatches: true,
+          includeScore: true
+        });
+      }).catch(function () { ready = undefined; });
+      await ready;
+    }
+    return search(query, callback);
+  };
+})();
+</script>
+</div>
+<!-- .container -->
+<footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
+<div class="col-12 col-md-6 mt-3">
+<p>"<strong>Folding in R</strong>: Origami, Manifolds, and Dimension Reduction" was written by R. Heller. It was last built on 2026-12-18.</p>
+</div>
+<div class="col-12 col-md-6 mt-3">
+<p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
+</div>
+</div></div>
+</footer><!-- dynamically load mathjax for compatibility with self-contained --><script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script><script type="text/x-mathjax-config">const popovers = document.querySelectorAll('a.footnote-ref[data-toggle="popover"]');
+for (let popover of popovers) {
+  const div = document.createElement('div');
+  div.setAttribute('style', 'position: absolute; top: 0, left:0; width:0, height:0, overflow: hidden; visibility: hidden;');
+  div.innerHTML = popover.getAttribute('data-content');
+
+  var has_math = div.querySelector("span.math");
+  if (has_math) {
+    document.body.appendChild(div);
+    MathJax.Hub.Queue(["Typeset", MathJax.Hub, div]);
+    MathJax.Hub.Queue(function() {
+      popover.setAttribute('data-content', div.innerHTML);
+      document.body.removeChild(div);
+    })
+  }
+}
+</script>
+</body>
+</html>

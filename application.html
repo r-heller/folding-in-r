@@ -6,16 +6,16 @@
 <meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
 <title>Chapter 12 From benchmark to decision | Folding in R</title>
 <meta content="R. Heller" name="author"/>
-<meta content="R. Heller · Date: 2026-07-29 · Last changed: 2026-11-09  What happens when the data are real? Chapter status: planned. The application below has not yet been carried out. No single-cell comparison..." name="description"/>
+<meta content="R. Heller · Date: 2026-07-29 · Last changed: 2026-12-18  What happens when the data are real?  12.1 The decision before the plot A method performs well on folded sheets. A colleague hands you a..." name="description"/>
 <meta content="bookdown 0.47 with bs4_book()" name="generator"/>
 <meta content="Chapter 12 From benchmark to decision | Folding in R" property="og:title"/>
 <meta content="book" property="og:type"/>
 <meta content="https://r-heller.github.io/folding-in-r/application.html" property="og:url"/>
 <meta content="https://r-heller.github.io/folding-in-r/images/cover.png" property="og:image"/>
-<meta content="R. Heller · Date: 2026-07-29 · Last changed: 2026-11-09  What happens when the data are real? Chapter status: planned. The application below has not yet been carried out. No single-cell comparison..." property="og:description"/>
+<meta content="R. Heller · Date: 2026-07-29 · Last changed: 2026-12-18  What happens when the data are real?  12.1 The decision before the plot A method performs well on folded sheets. A colleague hands you a..." property="og:description"/>
 <meta content="summary" name="twitter:card"/>
 <meta content="Chapter 12 From benchmark to decision | Folding in R" name="twitter:title"/>
-<meta content="R. Heller · Date: 2026-07-29 · Last changed: 2026-11-09  What happens when the data are real? Chapter status: planned. The application below has not yet been carried out. No single-cell comparison..." name="twitter:description"/>
+<meta content="R. Heller · Date: 2026-07-29 · Last changed: 2026-12-18  What happens when the data are real?  12.1 The decision before the plot A method performs well on folded sheets. A colleague hands you a..." name="twitter:description"/>
 <meta content="https://r-heller.github.io/folding-in-r/images/cover.png" name="twitter:image"/>
 <!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script crossorigin="anonymous" src="https://kit.fontawesome.com/6ecbd6c532.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
 <link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet"/>
@@ -122,19 +122,65 @@
 </h1><nav aria-label="Book and chapter downloads" class="book-downloads book-downloads--unified"><div class="book-download-group"><span class="book-download-label">Entire book</span><a aria-label="Download entire book as PDF" download="" href="folding-in-r.pdf" title="Download entire book as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download entire book as EPUB" download="" href="folding-in-r.epub" title="Download entire book as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div><div class="book-download-group"><span class="book-download-label">This chapter</span><a aria-label="Download this chapter as PDF" download="" href="downloads/chapters/application.pdf" title="Download this chapter as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download this chapter as EPUB" download="" href="downloads/chapters/application.epub" title="Download this chapter as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div></nav>
 <!-- page-provenance:start -->
 <div class="page-provenance">
-<p><em>R. Heller · Date: 2026-07-29 · Last changed: 2026-11-09</em></p>
+<p><em>R. Heller · Date: 2026-07-29 · Last changed: 2026-12-18</em></p>
 </div>
 <!-- page-provenance:end -->
 <p><em>What happens when the data are real?</em></p>
-<!-- TODO: chapter content. Outline below is the plan of record. -->
-<p><strong>Chapter status: planned.</strong> The application below has not yet been carried out. No single-cell comparison or improvement over a default method is claimed.</p>
-<ul>
-<li>Use the Chapter <a href="results.html#results">10</a> grid to select a method and its hyperparameters.</li>
-<li>Apply that choice to a single-cell dataset.</li>
-<li>Compare against the field-default choice.</li>
-<li>Report a null result honestly if the benchmark-guided choice does not win.</li>
-<li>Closes with visualisation and honest-reporting standards: alt text, no colour-only encoding, seed disclosure, aspect-ratio discipline.</li>
-</ul>
+<div class="section level2" id="transfer-question" number="12.1">
+<h2>
+<span class="header-section-number">12.1</span> The decision before the plot<a aria-label="anchor" class="anchor" href="#transfer-question"><i class="fas fa-link"></i></a>
+</h2>
+<p>A method performs well on folded sheets. A colleague hands you a table of expression measurements from blood cells and asks for a map. Which part of the result on paper gives you a reason to use that method here? Start by writing down what a person will do with the map. Selecting nearby cells for inspection and estimating a path through a population require different evidence.</p>
+</div>
+<div class="section level2" id="transfer-setup" number="12.2">
+<h2>
+<span class="header-section-number">12.2</span> Keep the comparison separate<a aria-label="anchor" class="anchor" href="#transfer-setup"><i class="fas fa-link"></i></a>
+</h2>
+<p>Write a short protocol before opening the cell labels. Name the benchmark criterion, the methods that can actually be fitted, the rule for resolving a tie and the reference method routinely used by the group. Record the preprocessing and the neighbourhood size. Save this decision alongside the input identifiers so that someone else can repeat the selection.</p>
+</div>
+<div class="section level2" id="transfer-background" number="12.3">
+<h2>
+<span class="header-section-number">12.3</span> Two kinds of reference<a aria-label="anchor" class="anchor" href="#transfer-background"><i class="fas fa-link"></i></a>
+</h2>
+<p>The folded sheet has positions on the original paper that can be compared with the estimated map. For the blood cells, the accompanying annotations come from a comparison with reference populations. They provide a useful external description of cell identity, but the distance between two labels has no unit comparable to a distance along paper.</p>
+</div>
+<div class="section level2" id="transfer-core" number="12.4">
+<h2>
+<span class="header-section-number">12.4</span> A neighbourhood audit<a aria-label="anchor" class="anchor" href="#transfer-core"><i class="fas fa-link"></i></a>
+</h2>
+<p>Choose a cell and list its neighbours on each map. Keep the identifiers in the table so that the same cell can be followed across methods. Count how often the focal annotation appears in each list. Repeat the calculation for every cell and then summarise within each annotation. A large population supplies many possible matches even when the map is uninformative.</p>
+<p>For a simple baseline, imagine drawing neighbours uniformly from all remaining cells. Remove the focal cell from its own group and from the total before dividing the two counts. That fraction is the expected share of matches under random selection. Subtract it from the observed share. A positive difference measures enrichment relative to that particular reference.</p>
+</div>
+<div class="section level2" id="transfer-results" number="12.5">
+<h2>
+<span class="header-section-number">12.5</span> How to read a disagreement<a aria-label="anchor" class="anchor" href="#transfer-results"><i class="fas fa-link"></i></a>
+</h2>
+<p>Suppose the benchmark choice improves the average across cells while the reference method does better for a small population. Averaging the group summaries with equal weight can reverse the ranking. Both summaries answer legitimate questions. Publish them together and identify which one was selected for the intended use before examining the maps.</p>
+</div>
+<div class="section level2" id="transfer-diagnostics" number="12.6">
+<h2>
+<span class="header-section-number">12.6</span> Check the unstable cases<a aria-label="anchor" class="anchor" href="#transfer-diagnostics"><i class="fas fa-link"></i></a>
+</h2>
+<p>Inspect cells whose neighbourhood changes substantially across seeds. Check whether a few borderline annotations account for most of the contrast. Repeat the comparison with the same cells and preprocessing for both methods. If a method fails on a run, keep the failure in the record.</p>
+</div>
+<div class="section level2" id="transfer-limits" number="12.7">
+<h2>
+<span class="header-section-number">12.7</span> What remains unknown<a aria-label="anchor" class="anchor" href="#transfer-limits"><i class="fas fa-link"></i></a>
+</h2>
+<p>A high rate of matching labels can coexist with a distorted arrangement of the populations. It says little about a continuous transition within a group. The protocol here illustrates a decision and its limits. A comparison on the blood-cell data remains to be run.</p>
+</div>
+<div class="section level2" id="transfer-reproduce" number="12.8">
+<h2>
+<span class="header-section-number">12.8</span> Reproduce the decision<a aria-label="anchor" class="anchor" href="#transfer-reproduce"><i class="fas fa-link"></i></a>
+</h2>
+<p>Archive the selected settings, seeds, input order, neighbours and annotations with the figure. Include a table of group sizes and both summaries. In the caption, describe the largest disagreement in words so that the comparison remains intelligible without colour.</p>
+</div>
+<div class="section level2" id="transfer-reading" number="12.9">
+<h2>
+<span class="header-section-number">12.9</span> Further reading<a aria-label="anchor" class="anchor" href="#transfer-reading"><i class="fas fa-link"></i></a>
+</h2>
+<p>The datasets and codebook appendix explains how the reference annotations were obtained. Read that provenance alongside the benchmark results before choosing an interpretation for a new dataset.</p>
+</div>
 </div>
 <div class="chapter-nav">
 <div class="prev"><a href="comparison.html"><span class="header-section-number">11</span> Crease patterns vs. the Swiss roll</a></div>
@@ -143,9 +189,20 @@
 <!-- verified-downloads:start -->
 
 <!-- verified-downloads:end -->
-</main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+<nav aria-label="Publication information" class="publication-links"><p><a href="https://r-heller.github.io/folding-in-r/impressum.html">Book imprint</a> · <a href="https://r-heller.github.io/website/impressum/">Legal notice (German)</a> · <a href="https://r-heller.github.io/website/privacy/">Privacy policy</a> · <a href="https://r-heller.github.io/folding-in-r/impressum.html#vg-wort">VG WORT and privacy</a></p></nav></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
 <nav aria-label="On this page" data-toggle="toc" id="toc"><h2>On this page</h2>
-<ul class="nav navbar-nav"><li><a class="nav-link" href="#application"><span class="header-section-number">12</span> From benchmark to decision</a></li></ul>
+<ul class="nav navbar-nav">
+<li><a class="nav-link" href="#application"><span class="header-section-number">12</span> From benchmark to decision</a></li>
+<li><a class="nav-link" href="#transfer-question"><span class="header-section-number">12.1</span> The decision before the plot</a></li>
+<li><a class="nav-link" href="#transfer-setup"><span class="header-section-number">12.2</span> Keep the comparison separate</a></li>
+<li><a class="nav-link" href="#transfer-background"><span class="header-section-number">12.3</span> Two kinds of reference</a></li>
+<li><a class="nav-link" href="#transfer-core"><span class="header-section-number">12.4</span> A neighbourhood audit</a></li>
+<li><a class="nav-link" href="#transfer-results"><span class="header-section-number">12.5</span> How to read a disagreement</a></li>
+<li><a class="nav-link" href="#transfer-diagnostics"><span class="header-section-number">12.6</span> Check the unstable cases</a></li>
+<li><a class="nav-link" href="#transfer-limits"><span class="header-section-number">12.7</span> What remains unknown</a></li>
+<li><a class="nav-link" href="#transfer-reproduce"><span class="header-section-number">12.8</span> Reproduce the decision</a></li>
+<li><a class="nav-link" href="#transfer-reading"><span class="header-section-number">12.9</span> Further reading</a></li>
+</ul>
 <div class="book-extra">
 <ul class="list-unstyled">
 <li><a href="https://github.com/r-heller/folding-in-r/blob/main/12-benchmark-to-decision.Rmd" id="book-source">View source <i class="fab fa-github"></i></a></li>
@@ -246,7 +303,7 @@
 <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Folding in R</strong>: Origami, Manifolds, and Dimension Reduction" was written by R. Heller. It was last built on 2026-12-09.</p>
+<p>"<strong>Folding in R</strong>: Origami, Manifolds, and Dimension Reduction" was written by R. Heller. It was last built on 2026-12-18.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

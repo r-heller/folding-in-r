@@ -6,16 +6,16 @@
 <meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
 <title>Chapter 7 Learned folds | Folding in R</title>
 <meta content="R. Heller" name="author"/>
-<meta content="R. Heller · Date: 2026-07-29 · Last changed: 2026-11-09  Can a network learn the fold and the unfold at once? Chapter status: planned. The items below describe work still to be implemented; this..." name="description"/>
+<meta content="R. Heller · Date: 2026-07-29 · Last changed: 2026-12-18  Can a network learn the fold and the unfold at once?  7.1 What would count as an unfolding? A sheet folded into a narrow fan brings distant..." name="description"/>
 <meta content="bookdown 0.47 with bs4_book()" name="generator"/>
 <meta content="Chapter 7 Learned folds | Folding in R" property="og:title"/>
 <meta content="book" property="og:type"/>
 <meta content="https://r-heller.github.io/folding-in-r/autoencoders.html" property="og:url"/>
 <meta content="https://r-heller.github.io/folding-in-r/images/cover.png" property="og:image"/>
-<meta content="R. Heller · Date: 2026-07-29 · Last changed: 2026-11-09  Can a network learn the fold and the unfold at once? Chapter status: planned. The items below describe work still to be implemented; this..." property="og:description"/>
+<meta content="R. Heller · Date: 2026-07-29 · Last changed: 2026-12-18  Can a network learn the fold and the unfold at once?  7.1 What would count as an unfolding? A sheet folded into a narrow fan brings distant..." property="og:description"/>
 <meta content="summary" name="twitter:card"/>
 <meta content="Chapter 7 Learned folds | Folding in R" name="twitter:title"/>
-<meta content="R. Heller · Date: 2026-07-29 · Last changed: 2026-11-09  Can a network learn the fold and the unfold at once? Chapter status: planned. The items below describe work still to be implemented; this..." name="twitter:description"/>
+<meta content="R. Heller · Date: 2026-07-29 · Last changed: 2026-12-18  Can a network learn the fold and the unfold at once?  7.1 What would count as an unfolding? A sheet folded into a narrow fan brings distant..." name="twitter:description"/>
 <meta content="https://r-heller.github.io/folding-in-r/images/cover.png" name="twitter:image"/>
 <!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script crossorigin="anonymous" src="https://kit.fontawesome.com/6ecbd6c532.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
 <link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet"/>
@@ -122,18 +122,65 @@
 </h1><nav aria-label="Book and chapter downloads" class="book-downloads book-downloads--unified"><div class="book-download-group"><span class="book-download-label">Entire book</span><a aria-label="Download entire book as PDF" download="" href="folding-in-r.pdf" title="Download entire book as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download entire book as EPUB" download="" href="folding-in-r.epub" title="Download entire book as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div><div class="book-download-group"><span class="book-download-label">This chapter</span><a aria-label="Download this chapter as PDF" download="" href="downloads/chapters/autoencoders.pdf" title="Download this chapter as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download this chapter as EPUB" download="" href="downloads/chapters/autoencoders.epub" title="Download this chapter as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div></nav>
 <!-- page-provenance:start -->
 <div class="page-provenance">
-<p><em>R. Heller · Date: 2026-07-29 · Last changed: 2026-11-09</em></p>
+<p><em>R. Heller · Date: 2026-07-29 · Last changed: 2026-12-18</em></p>
 </div>
 <!-- page-provenance:end -->
 <p><em>Can a network learn the fold and the unfold at once?</em></p>
-<!-- TODO: chapter content. Outline below is the plan of record. -->
-<p><strong>Chapter status: planned.</strong> The items below describe work still to be implemented; this chapter does not provide a trained autoencoder or benchmark results.</p>
-<ul>
-<li>A <code>torch</code> autoencoder with a two-unit bottleneck. (<code>keras</code> would pull TensorFlow and break clean-clone reproducibility.)</li>
-<li>The only method here that learns an explicit inverse: encoder = low-dimensional representation, decoder = reconstruction in the input space.</li>
-<li>Reconstruction loss is the fold–unfold identity made computable.</li>
-<li>Compare the learned decoder against the true unfolding, not just against the input.</li>
-</ul>
+<div class="section level2" id="learn-question" number="7.1">
+<h2>
+<span class="header-section-number">7.1</span> What would count as an unfolding?<a aria-label="anchor" class="anchor" href="#learn-question"><i class="fas fa-link"></i></a>
+</h2>
+<p>A sheet folded into a narrow fan brings distant marks on the paper close together. A camera sees a compact object. Someone tracing a path along the paper still has a long way to go. An autoencoder can learn to reproduce the camera view even if its internal map gives the two marks adjoining seats. Which part of the network would reveal that mistake?</p>
+</div>
+<div class="section level2" id="learn-setup" number="7.2">
+<h2>
+<span class="header-section-number">7.2</span> A strip with a known answer<a aria-label="anchor" class="anchor" href="#learn-setup"><i class="fas fa-link"></i></a>
+</h2>
+<p>Start with a strip marked at equal intervals along its length. Fold it back once and leave a small gap between the two layers. Keep the original distance from the left edge in a separate table keyed by mark. Give the encoder only the folded coordinates. Reserve a contiguous run of marks on each layer for evaluation.</p>
+</div>
+<div class="section level2" id="learn-background" number="7.3">
+<h2>
+<span class="header-section-number">7.3</span> What reconstruction measures<a aria-label="anchor" class="anchor" href="#learn-background"><i class="fas fa-link"></i></a>
+</h2>
+<p>The encoder assigns a code to each observed point. The decoder takes a code back to the space of observations. Squared reconstruction error measures the gap between the observed point and its decoded position. A pair of maps can agree closely on that round trip while giving very different meanings to a step in the code.</p>
+</div>
+<div class="section level2" id="learn-core" number="7.4">
+<h2>
+<span class="header-section-number">7.4</span> A change of coordinates<a aria-label="anchor" class="anchor" href="#learn-core"><i class="fas fa-link"></i></a>
+</h2>
+<p>Imagine a successful encoder whose first coordinate follows the length of the paper. Stretch the positive half of that coordinate by a factor of two. At the entrance to the decoder, halve every positive value again. Each point returns to exactly its old position after decoding. The length of a step in the positive half of the new map has doubled. A step of the same size in the negative half has stayed fixed.</p>
+<p>This thought experiment needs no training run. The two operations cancel in the composition of the maps. A single scale factor fitted to the entire strip cannot undo the stretch on just one side. A flexible correction could conceal the very distortion that the benchmark is supposed to detect.</p>
+</div>
+<div class="section level2" id="learn-results" number="7.5">
+<h2>
+<span class="header-section-number">7.5</span> Reading the result<a aria-label="anchor" class="anchor" href="#learn-results"><i class="fas fa-link"></i></a>
+</h2>
+<p>The construction establishes that a reconstruction score alone cannot identify the original geometry. It makes no prediction about how often a fitted network will choose this particular distortion. That is an empirical question for a declared training procedure and a held-out set of folds.</p>
+</div>
+<div class="section level2" id="learn-diagnostics" number="7.6">
+<h2>
+<span class="header-section-number">7.6</span> A diagnostic at the crease<a aria-label="anchor" class="anchor" href="#learn-diagnostics"><i class="fas fa-link"></i></a>
+</h2>
+<p>Colour each mark by its original position along the strip. Compare its nearest neighbours in the code with its neighbours on the paper. Inspect pairs from different layers separately. A short jump across the gap can be cheap in the observed space and expensive along the strip.</p>
+</div>
+<div class="section level2" id="learn-limits" number="7.7">
+<h2>
+<span class="header-section-number">7.7</span> Limits of the comparison<a aria-label="anchor" class="anchor" href="#learn-limits"><i class="fas fa-link"></i></a>
+</h2>
+<p>A random split of densely spaced marks leaves most test points next to a training point. Interpolation across a missing stretch asks a harder question. Holding out an entire fold asks another one. Record which of these tasks the reported error describes.</p>
+</div>
+<div class="section level2" id="learn-reproduce" number="7.8">
+<h2>
+<span class="header-section-number">7.8</span> Reproduce the argument<a aria-label="anchor" class="anchor" href="#learn-reproduce"><i class="fas fa-link"></i></a>
+</h2>
+<p>Draw the two coordinate axes on squared paper and mark equally spaced points on either side of the origin. Apply the stretch, record consecutive gaps, then undo it before plotting the decoded points. Keep both sets of gaps beside the drawing. The decoded positions coincide even where the gaps disagree.</p>
+</div>
+<div class="section level2" id="learn-reading" number="7.9">
+<h2>
+<span class="header-section-number">7.9</span> Further reading<a aria-label="anchor" class="anchor" href="#learn-reading"><i class="fas fa-link"></i></a>
+</h2>
+<p>The chapter on ground truth and evaluators develops the distinction between recovering neighbourhoods and recovering distances. Use the same distinction when choosing a score for a learned representation.</p>
+</div>
 </div>
 <div class="chapter-nav">
 <div class="prev"><a href="neighbor.html"><span class="header-section-number">6</span> Neighbour embeddings</a></div>
@@ -142,9 +189,20 @@
 <!-- verified-downloads:start -->
 
 <!-- verified-downloads:end -->
-</main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+<nav aria-label="Publication information" class="publication-links"><p><a href="https://r-heller.github.io/folding-in-r/impressum.html">Book imprint</a> · <a href="https://r-heller.github.io/website/impressum/">Legal notice (German)</a> · <a href="https://r-heller.github.io/website/privacy/">Privacy policy</a> · <a href="https://r-heller.github.io/folding-in-r/impressum.html#vg-wort">VG WORT and privacy</a></p></nav></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
 <nav aria-label="On this page" data-toggle="toc" id="toc"><h2>On this page</h2>
-<ul class="nav navbar-nav"><li><a class="nav-link" href="#autoencoders"><span class="header-section-number">7</span> Learned folds</a></li></ul>
+<ul class="nav navbar-nav">
+<li><a class="nav-link" href="#autoencoders"><span class="header-section-number">7</span> Learned folds</a></li>
+<li><a class="nav-link" href="#learn-question"><span class="header-section-number">7.1</span> What would count as an unfolding?</a></li>
+<li><a class="nav-link" href="#learn-setup"><span class="header-section-number">7.2</span> A strip with a known answer</a></li>
+<li><a class="nav-link" href="#learn-background"><span class="header-section-number">7.3</span> What reconstruction measures</a></li>
+<li><a class="nav-link" href="#learn-core"><span class="header-section-number">7.4</span> A change of coordinates</a></li>
+<li><a class="nav-link" href="#learn-results"><span class="header-section-number">7.5</span> Reading the result</a></li>
+<li><a class="nav-link" href="#learn-diagnostics"><span class="header-section-number">7.6</span> A diagnostic at the crease</a></li>
+<li><a class="nav-link" href="#learn-limits"><span class="header-section-number">7.7</span> Limits of the comparison</a></li>
+<li><a class="nav-link" href="#learn-reproduce"><span class="header-section-number">7.8</span> Reproduce the argument</a></li>
+<li><a class="nav-link" href="#learn-reading"><span class="header-section-number">7.9</span> Further reading</a></li>
+</ul>
 <div class="book-extra">
 <ul class="list-unstyled">
 <li><a href="https://github.com/r-heller/folding-in-r/blob/main/07-autoencoders.Rmd" id="book-source">View source <i class="fab fa-github"></i></a></li>
@@ -245,7 +303,7 @@
 <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Folding in R</strong>: Origami, Manifolds, and Dimension Reduction" was written by R. Heller. It was last built on 2026-12-09.</p>
+<p>"<strong>Folding in R</strong>: Origami, Manifolds, and Dimension Reduction" was written by R. Heller. It was last built on 2026-12-18.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

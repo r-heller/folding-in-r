@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+<title>Neighbour embeddings — Where it fails | Folding in R</title>
+<meta content="R. Heller" name="author">
+<meta content="The natural idiom for standing rule 1 is to seed once and loop. With umap::umap() that idiom silently collapses the whole loop into one run. The pinned version takes a preserve.seed argument" name="description">
+<meta content="bookdown 0.47 with bs4_book()" name="generator">
+<meta content="Neighbour embeddings — Where it fails | Folding in R" property="og:title">
+<meta content="book" property="og:type">
+<meta content="https://r-heller.github.io/folding-in-r/read-neighbor-nbr-limits.html" property="og:url">
+<meta content="https://r-heller.github.io/folding-in-r/images/cover.png" property="og:image">
+<meta content="The natural idiom for standing rule 1 is to seed once and loop. With umap::umap() that idiom silently collapses the whole loop into one run. The pinned version takes a preserve.seed argument" property="og:description">
+<meta content="summary" name="twitter:card">
+<meta content="Neighbour embeddings — Where it fails | Folding in R" name="twitter:title">
+<meta content="The natural idiom for standing rule 1 is to seed once and loop. With umap::umap() that idiom silently collapses the whole loop into one run. The pinned version takes a preserve.seed argument" name="twitter:description">
+<meta content="https://r-heller.github.io/folding-in-r/images/cover.png" name="twitter:image">
+<!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script crossorigin="anonymous" src="https://kit.fontawesome.com/6ecbd6c532.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><link href="libs/Inter-0.4.10/font.css" rel="stylesheet">
+<link href="libs/JetBrains_Mono-0.4.10/font.css" rel="stylesheet">
+<script src="libs/bs3compat-0.11.0/transition.js"></script><script src="libs/bs3compat-0.11.0/tabs.js"></script><script src="libs/bs3compat-0.11.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="style/font-awesome.min.css" rel="stylesheet">
+<script data-domain="r-heller.github.io/folding-in-r" defer src="https://analytics.hellebo.de/js/script.file-downloads.outbound-links.js"></script><script crossorigin="anonymous" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js"></script><script crossorigin="anonymous" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js"></script><!-- CSS --><style type="text/css">
+    
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  </style>
+<style type="text/css">
+    /* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+        }
+    .hanging div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }
+  </style>
+<link href="style/style.css" rel="stylesheet">
+<style id="unified-book-download-style">
+.book-downloads--unified {display:flex!important;flex-wrap:wrap;gap:12px 24px;margin:16px 0 24px!important;padding:14px 16px!important;border:1px solid #a8adb4;border-radius:8px;background:transparent;color:inherit;font-family:system-ui,sans-serif;font-size:14px;line-height:1.4;box-sizing:border-box;max-width:100%;}
+.book-downloads--unified .book-download-group {display:flex;align-items:center;flex-wrap:wrap;gap:8px;}
+.book-downloads--unified .book-download-label {font-weight:600;margin-right:4px;}
+.book-downloads--unified a {display:inline-flex;align-items:center;gap:5px;padding:6px 9px;border:1px solid currentColor;border-radius:5px;text-decoration:none!important;font-weight:600;color:inherit;}
+.book-downloads--unified a:hover {background:rgba(127,127,127,.14);}
+.book-downloads--unified a:focus-visible {outline:3px solid #2684d9;outline-offset:3px;}
+.book-downloads--unified svg {height:20px;width:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+.book-downloads:not(.book-downloads--unified),.book-download-footer,.sidebar-downloads {display:none!important;}
+@media(max-width:500px){.book-downloads--unified{gap:12px;padding:12px!important;}.book-downloads--unified .book-download-group{width:100%;}.book-downloads--unified .book-download-label{min-width:92px;}}
+@media print{.book-downloads--unified{display:none!important;}}
+</style><link rel="canonical" href="https://r-heller.github.io/folding-in-r/read-neighbor-nbr-limits.html"></head>
+<body data-spy="scroll" data-target="#toc">
+<div class="container-fluid">
+<div class="row">
+<header class="col-sm-12 col-lg-3 sidebar sidebar-book"><a class="sr-only sr-only-focusable" href="#content">Skip to main content</a>
+<div class="d-flex align-items-start justify-content-between">
+<h1>
+<a href="index.html" title="Origami, Manifolds, and Dimension Reduction">Folding in R</a>:
+        <small class="text-muted">Origami, Manifolds, and Dimension Reduction</small>
+</h1>
+<button aria-controls="main-nav" aria-expanded="true" class="btn btn-outline-primary d-lg-none ml-2 mt-1" data-target="#main-nav" data-toggle="collapse" type="button"><i class="fas fa-bars"></i><span class="sr-only">Show table of contents</span></button>
+</div>
+<div class="collapse-lg" id="main-nav">
+<form role="search">
+<input aria-label="Search" class="form-control" id="search" placeholder="Search" type="search">
+</form>
+<nav aria-label="Table of contents"><h2>Table of contents</h2>
+<ul class="book-toc list-unstyled">
+<li><a class="" href="index.html">Preface</a></li>
+<li><a class="" href="impressum.html">Impressum</a></li>
+<li><a class="" href="acknowledgments.html">Acknowledgments</a></li>
+<li><a class="" href="how-to-use-this-book.html">How to use this book</a></li>
+<li class="book-part">Folding</li>
+<li><a class="" href="intro.html"><span class="header-section-number">1</span> Introduction</a></li>
+<li><a class="" href="folding-geometry.html"><span class="header-section-number">2</span> The geometry of folding</a></li>
+<li><a class="" href="generative.html"><span class="header-section-number">3</span> Folding as a generative model</a></li>
+<li class="book-part">Methods under test</li>
+<li><a class="" href="linear.html"><span class="header-section-number">4</span> Linear projections and where they break</a></li>
+<li><a class="" href="geodesic.html"><span class="header-section-number">5</span> Geodesic methods</a></li>
+<li><a class="active" href="neighbor.html"><span class="header-section-number">6</span> Neighbour embeddings</a></li>
+<li><a class="" href="autoencoders.html"><span class="header-section-number">7</span> Learned folds</a></li>
+<li class="book-part">The benchmark</li>
+<li><a class="" href="benchmarks.html"><span class="header-section-number">8</span> Building crease-pattern manifolds</a></li>
+<li><a class="" href="evaluation.html"><span class="header-section-number">9</span> Ground truth and the evaluators</a></li>
+<li><a class="" href="results.html"><span class="header-section-number">10</span> Benchmark results</a></li>
+<li><a class="" href="comparison.html"><span class="header-section-number">11</span> Crease patterns vs. the Swiss roll</a></li>
+<li class="book-part">Application</li>
+<li><a class="" href="application.html"><span class="header-section-number">12</span> From benchmark to decision</a></li>
+<li class="book-part">Reference material</li>
+<li><a class="" href="notation.html"><span class="header-section-number">A</span> Notation</a></li>
+<li><a class="" href="datasets.html"><span class="header-section-number">B</span> Datasets and codebook</a></li>
+<li><a class="" href="glossary.html">Glossary</a></li>
+<li><a class="" href="colophon.html">Colophon</a></li>
+<li><a class="" href="about-the-author.html">About the author</a></li>
+<li><a class="" href="citing.html">Citing this book</a></li>
+<li><a class="" href="references.html">References</a></li>
+</ul>
+<div class="book-extra">
+<p><a href="https://github.com/r-heller/folding-in-r" id="book-repo">View book source <i class="fab fa-github"></i></a></p>
+</div>
+</nav>
+</div>
+</header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><img src="https://vg09.met.vgwort.de/na/21bddb137c004abf8e2dc0a4f482e9b5" width="1" height="1" alt="" loading="eager" referrerpolicy="no-referrer-when-downgrade"><div class="section level1" id="neighbor" number="6">
+<h1>Neighbour embeddings — Where it fails</h1><nav aria-label="Book and chapter downloads" class="book-downloads book-downloads--unified"><div class="book-download-group"><span class="book-download-label">Entire book</span><a aria-label="Download entire book as PDF" download="" href="folding-in-r.pdf" title="Download entire book as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download entire book as EPUB" download="" href="folding-in-r.epub" title="Download entire book as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div><div class="book-download-group"><span class="book-download-label">This chapter</span><a aria-label="Download this chapter as PDF" download="" href="downloads/chapters/neighbor.pdf" title="Download this chapter as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download this chapter as EPUB" download="" href="downloads/chapters/neighbor.epub" title="Download this chapter as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div></nav>
+<nav aria-label="Article navigation"><a href="neighbor.html">6 Neighbour embeddings</a> · <a href="read-neighbor-nbr-diagnostics.html">Previous article</a></nav><!-- page-provenance:start -->
+<div class="page-provenance">
+<p><em>R. Heller · Date: 2026-07-29 · Last changed: 2026-09-07</em></p>
+</div>
+<!-- page-provenance:end -->
+<div data-editorial-body="" class="article-reading"><div class="section level2" id="nbr-limits" number="6.7">
+<h2>
+<span class="header-section-number">6.7</span> Where it fails<a aria-label="anchor" class="anchor" href="#nbr-limits"><i class="fas fa-link"></i></a>
+</h2>
+<div class="section level3" id="preserve.seed-and-a-correction-to-the-correction" number="6.7.1">
+<h3>
+<span class="header-section-number">6.7.1</span> <code>preserve.seed</code>, and a correction to the correction<a aria-label="anchor" class="anchor" href="#preserve.seed-and-a-correction-to-the-correction"><i class="fas fa-link"></i></a>
+</h3>
+<div class="sourceCode" id="cb49"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">small</span> <span class="op">&lt;-</span> <span class="fu">sample_manifold</span><span class="op">(</span><span class="va">pat</span>, theta <span class="op">=</span> <span class="fl">0.5</span>, n <span class="op">=</span> <span class="fl">200L</span>, seed <span class="op">=</span> <span class="va">BENCH_SEEDS</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span><span class="op">)</span></span>
+<span><span class="va">runs</span>  <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">preserve</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">1L</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/lapply.html">vapply</a></span><span class="op">(</span><span class="va">BENCH_SEEDS</span>, <span class="kw">function</span><span class="op">(</span><span class="va">s</span><span class="op">)</span></span>
+<span>    <span class="fu">umap</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/umap/man/umap.html">umap</a></span><span class="op">(</span><span class="va">small</span><span class="op">$</span><span class="va">X</span>, n_neighbors <span class="op">=</span> <span class="va">K_DEFAULT</span>, n_epochs <span class="op">=</span> <span class="fl">60L</span>,</span>
+<span>               preserve.seed <span class="op">=</span> <span class="va">preserve</span><span class="op">)</span><span class="op">$</span><span class="va">layout</span><span class="op">[</span><span class="fl">1L</span>, <span class="fl">1L</span><span class="op">]</span>, <span class="fu"><a href="https://rdrr.io/r/base/numeric.html">numeric</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span><span class="va">has_arg</span>  <span class="op">&lt;-</span> <span class="st">"preserve.seed"</span> <span class="op"><a href="https://rdrr.io/r/base/match.html">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/names.html">names</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/formals.html">formals</a></span><span class="op">(</span><span class="fu">umap</span><span class="fu">::</span><span class="va"><a href="https://rdrr.io/pkg/umap/man/umap.html">umap</a></span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">default</span>  <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/formals.html">formals</a></span><span class="op">(</span><span class="fu">umap</span><span class="fu">::</span><span class="va"><a href="https://rdrr.io/pkg/umap/man/umap.html">umap</a></span><span class="op">)</span><span class="op">$</span><span class="va">preserve.seed</span></span>
+<span><span class="va">distinct</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>kept <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/length.html">length</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/unique.html">unique</a></span><span class="op">(</span><span class="fu">runs</span><span class="op">(</span><span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>              released <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/length.html">length</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/unique.html">unique</a></span><span class="op">(</span><span class="fu">runs</span><span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<p>The natural idiom for standing rule 1 is to seed once and loop. With
+<code><a href="https://rdrr.io/pkg/umap/man/umap.html">umap::umap()</a></code> that idiom silently collapses the whole loop into one run. The
+pinned version takes a <code>preserve.seed</code> argument — present:
+TRUE, default: TRUE — and that default is the mechanism.
+Twenty calls with the argument at its default return
+1 distinct answer; the same twenty with it switched off
+return 20. The function restores R’s random state on
+exit, so consecutive calls all start from the same place, and the reported
+seed-to-seed spread of every UMAP result in this book would have been exactly
+zero — a violation of standing rule 1 that produces no warning, no error and
+numbers that look fine.</p>
+<div class="boxreport">
+<p>
+The provenance of this finding needs stating, because the repository
+twice recorded it wrongly and in opposite directions.
+<code>PLAN.md</code> S1-6 predicted the defect and named
+<code>preserve.seed</code> as its cause. <code>R/methods.R</code> and
+<code>tests/testthat/test-methods.R</code> then recorded that the
+prediction had named the wrong mechanism, on the ground that the pinned
+version has no such argument, and asserted the behaviour instead. The
+prediction was right: the argument is present, it defaults to
+<code>TRUE</code>, and switching it off restores the variation — all
+three checked in the chunk above rather than asserted here. The test is
+still a good test, because it pins the behaviour rather than an
+explanation of it; its comment is wrong and the registry’s is too.
+</p>
+</div>
+<p>The registry uses <code><a href="https://jlmelville.github.io/uwot/reference/umap.html">uwot::umap()</a></code> instead, which consumes R’s random stream, so
+a caller who forgets to seed gets visibly different answers rather than twenty
+identical ones. The choice of implementation moves the answer, and it moves it
+by changing what a seed means rather than by changing an algorithm.</p>
+</div>
+<div class="section level3" id="laplacian-eigenmaps-declines-a-whole-noise-model" number="6.7.2">
+<h3>
+<span class="header-section-number">6.7.2</span> Laplacian eigenmaps declines a whole noise model<a aria-label="anchor" class="anchor" href="#laplacian-eigenmaps-declines-a-whole-noise-model"><i class="fas fa-link"></i></a>
+</h3>
+<p><code>embed_laplacian()</code> returned nothing on 400 of the
+1200 cells it was offered, which is
+33% of them, and every one of those cells carries the
+outlier noise model: outlier and nothing else.
+The heat kernel underflows on a spread sample, rows of the weight matrix go to
+zero, the graph disconnects at working precision, and the second eigenvector is
+then read out of a degenerate space where every direction is equally valid. The
+helper detects that and refuses. A refusal is a result and the grid records it
+as one; what it is not is a score, and Chapter <a href="results.html#results">10</a> must not average
+over the cells that are missing.</p>
+</div>
+<div class="section level3" id="lle-under-outliers-stops-being-a-curve" number="6.7.3">
+<h3>
+<span class="header-section-number">6.7.3</span> LLE under outliers stops being a curve<a aria-label="anchor" class="anchor" href="#lle-under-outliers-stops-being-a-curve"><i class="fas fa-link"></i></a>
+</h3>
+<p>LLE never declines a cell, and that is worse than declining one. Under the
+outlier model its median error over the upper half of the fold sweep is
+0.832, second only to the diffusion map,
+and its <span class="math inline">\(Q_{NX}\)</span> against the chart stops behaving like a function of <span class="math inline">\(\theta\)</span>:
+between adjacent grid points it steps <em>upward</em> by as much as
+0.18, against
+0.003 on the clean sweep. Standing rule 2 asks for
+a curve; what this cell array produces is a scatter that happens to be indexed
+by <span class="math inline">\(\theta\)</span>. The reconstruction weights are least-squares fits in the ambient
+space, so one displaced neighbour rewrites a row of the weight matrix, and the
+whole embedding is a null space of that matrix. Nothing in the method notices.</p>
+</div>
+<div class="section level3" id="what-this-chapter-does-not-establish" number="6.7.4">
+<h3>
+<span class="header-section-number">6.7.4</span> What this chapter does not establish<a aria-label="anchor" class="anchor" href="#what-this-chapter-does-not-establish"><i class="fas fa-link"></i></a>
+</h3>
+<p>One pattern family, one tessellation size, one ambient dimension, and
+800 points. The neighbourhood sweep runs to 70, which is
+9% of the sample — the curves are still
+falling there and this chapter cannot say where they stop. Nothing here
+measures whether these methods are good at the task they were built for, which
+is a question about cluster recovery that a folded sheet with no clusters
+cannot ask <span class="citation">(<a href="references.html#ref-espadoto2021survey">4</a>)</span>.</p>
+</div>
+</div>
+<div class="section level2" id="nbr-reproduce" number="6.8">
+<h2>
+<span class="header-section-number">6.8</span> Reproduce this<a aria-label="anchor" class="anchor" href="#nbr-reproduce"><i class="fas fa-link"></i></a>
+</h2>
+<ul>
+<li>
+<code>scripts/run-benchmark-grid.R</code> → <code>data/processed/benchmark-grid.rds</code>, the
+<span class="math inline">\(\theta\)</span> sweep at fixed <span class="math inline">\(k\)</span>.</li>
+<li>
+<code>scripts/run-part2-sweeps.R</code> → <code>data/processed/part2-sweeps.rds</code>, the <span class="math inline">\(k\)</span>
+sweep at three fixed <span class="math inline">\(\theta\)</span>.</li>
+<li>
+<code>scripts/measure-seed-budget.R</code> → <code>data/processed/seed-budget.rds</code>.</li>
+<li>
+<code>tests/testthat/test-methods.R</code> asserts the unseeded refusal, the
+seed-to-seed variation of <code>Rtsne</code> and <code>uwot</code>, and the <code><a href="https://rdrr.io/pkg/umap/man/umap.html">umap::umap</a></code>
+behaviour above.</li>
+</ul>
+<p>Each script’s header declares the artefact it writes, and
+<code>scripts/check-artefact-producers.R</code> maps every artefact the book reads back to
+one.</p>
+</div>
+<div class="section level2" id="nbr-reading" number="6.9">
+<h2>
+<span class="header-section-number">6.9</span> Further reading<a aria-label="anchor" class="anchor" href="#nbr-reading"><i class="fas fa-link"></i></a>
+</h2>
+<p>Roweis and Saul <span class="citation">(<a href="references.html#ref-roweis2000lle">30</a>)</span> and Belkin and Niyogi <span class="citation">(<a href="references.html#ref-belkin2003laplacian">28</a>)</span>
+are the primary sources for the two spectral methods, and both are usually read
+beside Isomap <span class="citation">(<a href="references.html#ref-tenenbaum2000isomap">6</a>)</span>, which Chapter <a href="geodesic.html#geodesic">5</a> covers and
+which is the one method here that consumes a geometry a crease pattern supplies
+exactly. Van der Maaten and Hinton <span class="citation">(<a href="references.html#ref-vandermaaten2008tsne">7</a>)</span> and
+McInnes, Healy and Melville <span class="citation">(<a href="references.html#ref-mcinnes2018umap">8</a>)</span> are the primary sources for the
+other two.</p>
+<p>On what the pictures are worth, Wattenberg, Viégas and Johnson
+<span class="citation">(<a href="references.html#ref-wattenberg2016tsne">31</a>)</span> is the clearest demonstration that the perplexity setting
+manufactures structure; Kobak and Berens <span class="citation">(<a href="references.html#ref-kobak2019art">19</a>)</span> is the practical
+counterpart. Kobak and Linderman <span class="citation">(<a href="references.html#ref-kobak2021initialization">33</a>)</span> show that the
+global structure both methods are accused of losing is substantially a matter
+of initialisation rather than of the objective. Chari and Pachter
+<span class="citation">(<a href="references.html#ref-chari2023specious">1</a>)</span> press the case against reading these embeddings as maps
+and Lause, Berens and Kobak <span class="citation">(<a href="references.html#ref-lause2024elephant">2</a>)</span> answer it. For the rank-based
+criteria used here, Lee and Verleysen <span class="citation">(<a href="references.html#ref-lee2009quality">32</a>)</span> is the reference, and
+Machado, Behrisch and Telea <span class="citation">(<a href="references.html#ref-machado2025necessary">3</a>)</span> make the point this
+chapter’s two-metric disagreement illustrates: a projection quality metric is
+necessary and not sufficient.</p>
+</div>
+</div></div>
+<!-- Dark / light mode toggle (replaces Harrer's emoji with a Font Awesome glyph) -->
+<div class="sticky-item">
+<button aria-label="Toggle dark mode" class="btn-circle-mode" id="mode-switch" type="button">
+<i aria-hidden="true" class="fa-solid fa-circle-half-stroke"></i>
+</button>
+</div>
+<script>
+  (function () {
+    var stored = localStorage.getItem('themeMode');
+    var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var initial = stored || (prefersDark ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', initial);
+
+    document.addEventListener('DOMContentLoaded', function () {
+      var btn = document.getElementById('mode-switch');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        var current = document.documentElement.getAttribute('data-theme');
+        var next = current === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('themeMode', next);
+      });
+    });
+  })();
+</script><!-- Left-sidebar Part dividers: add the roman numeral bs4_book leaves off --><script>
+  document.addEventListener("DOMContentLoaded", function () {
+    // bookdown 0.47 renders "# (PART)" into the bs4_book sidebar by itself, as
+    // <li class="book-part">Folding</li> — earlier versions did not, and the
+    // script inherited from methods-in-r injected its own <li> keyed on
+    // chapter filenames. Doing that now duplicates every divider. What is
+    // still missing is the numeral, so this decorates what bookdown emits
+    // rather than adding anything.
+    var parts = document.querySelectorAll(".book-toc li.book-part");
+    if (!parts.length) return;
+
+    // The appendix carries a word, not a numeral, and does not advance the
+    // count. Matched on the rendered text, which comes from the first line of
+    // part-appendix.Rmd.
+    var APPENDIX = "Reference material";
+    var ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
+    var n = 0;
+
+    parts.forEach(function (li) {
+      var title = li.textContent.trim();
+      var kicker = title === APPENDIX ? "Appendix" : "Part " + (ROMAN[n++] || "");
+
+      li.classList.add("part-header");
+      li.textContent = "";
+
+      var k = document.createElement("span");
+      k.className = "part-kicker";
+      k.textContent = kicker;
+      var t = document.createElement("span");
+      t.className = "part-title";
+      t.textContent = title;
+      li.appendChild(k);
+      li.appendChild(t);
+    });
+  });
+</script><!-- Right-panel "Downloads" section, injected above View source / Edit this page --><!-- Footer attribution --><div class="bookdown-attribution">
+  This book was built by the <a href="https://bookdown.org/"><strong>bookdown</strong></a> R package.
+</div>
+<script>
+// A pasted query can arrive before bookdown's focus-triggered index fetch ends.
+// Keep that first query pending until the index is ready.
+(function () {
+  var search = window.searchFuse;
+  if (typeof search !== 'function') return;
+  var ready;
+  window.searchFuse = async function (query, callback) {
+    if (!window.fuse) {
+      if (!ready) ready = fetch('search.json').then(function (response) {
+        if (!response.ok) throw new Error('Search index unavailable');
+        return response.json();
+      }).then(function (data) {
+        window.fuse = new Fuse(data, {
+          keys: ['heading', 'text', 'code'], ignoreLocation: true,
+          ignoreFieldNorm: true, threshold: 0.1, includeMatches: true,
+          includeScore: true
+        });
+      }).catch(function () { ready = undefined; });
+      await ready;
+    }
+    return search(query, callback);
+  };
+})();
+</script><div class="chapter-nav">
+<div class="prev"><a href="geodesic.html"><span class="header-section-number">5</span> Geodesic methods</a></div>
+<div class="next"><a href="autoencoders.html"><span class="header-section-number">7</span> Learned folds</a></div>
+</div>
+<!-- verified-downloads:start -->
+
+<!-- verified-downloads:end -->
+<nav aria-label="Publication information" class="publication-links"><p><a href="https://r-heller.github.io/folding-in-r/impressum.html">Book imprint</a> · <a href="https://r-heller.github.io/website/impressum/">Legal notice (German)</a> · <a href="https://r-heller.github.io/website/privacy/">Privacy policy</a> · <a href="https://r-heller.github.io/folding-in-r/impressum.html#vg-wort">VG WORT and privacy</a></p></nav></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+<nav aria-label="On this page" data-toggle="toc" id="toc"><h2>On this page</h2>
+
+<div class="book-extra">
+<ul class="list-unstyled">
+<li><a href="https://github.com/r-heller/folding-in-r/blob/main/06-neighbor-embeddings.Rmd" id="book-source">View source <i class="fab fa-github"></i></a></li>
+<li><a href="https://github.com/r-heller/folding-in-r/edit/main/06-neighbor-embeddings.Rmd" id="book-edit">Edit this page <i class="fab fa-github"></i></a></li>
+</ul>
+</div>
+<ul class="nav navbar-nav"><li><a href="#nbr-limits" class="nav-link" data-scroll-target="#nbr-limits">6.7 Where it fails</a></li><li><a href="#preserve.seed-and-a-correction-to-the-correction" class="nav-link" data-scroll-target="#preserve.seed-and-a-correction-to-the-correction">6.7.1 preserve.seed, and a correction to the correction</a></li><li><a href="#laplacian-eigenmaps-declines-a-whole-noise-model" class="nav-link" data-scroll-target="#laplacian-eigenmaps-declines-a-whole-noise-model">6.7.2 Laplacian eigenmaps declines a whole noise model</a></li><li><a href="#lle-under-outliers-stops-being-a-curve" class="nav-link" data-scroll-target="#lle-under-outliers-stops-being-a-curve">6.7.3 LLE under outliers stops being a curve</a></li><li><a href="#what-this-chapter-does-not-establish" class="nav-link" data-scroll-target="#what-this-chapter-does-not-establish">6.7.4 What this chapter does not establish</a></li><li><a href="#nbr-reproduce" class="nav-link" data-scroll-target="#nbr-reproduce">6.8 Reproduce this</a></li><li><a href="#nbr-reading" class="nav-link" data-scroll-target="#nbr-reading">6.9 Further reading</a></li></ul></nav>
+</div>
+</div>
+</div> <!-- .container -->
+<footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
+<div class="col-12 col-md-6 mt-3">
+<p>"<strong>Folding in R</strong>: Origami, Manifolds, and Dimension Reduction" was written by R. Heller. It was last built on 2026-12-18.</p>
+</div>
+<div class="col-12 col-md-6 mt-3">
+<p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
+</div>
+</div></div>
+</footer><!-- dynamically load mathjax for compatibility with self-contained --><script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script><script type="text/x-mathjax-config">const popovers = document.querySelectorAll('a.footnote-ref[data-toggle="popover"]');
+for (let popover of popovers) {
+  const div = document.createElement('div');
+  div.setAttribute('style', 'position: absolute; top: 0, left:0; width:0, height:0, overflow: hidden; visibility: hidden;');
+  div.innerHTML = popover.getAttribute('data-content');
+
+  var has_math = div.querySelector("span.math");
+  if (has_math) {
+    document.body.appendChild(div);
+    MathJax.Hub.Queue(["Typeset", MathJax.Hub, div]);
+    MathJax.Hub.Queue(function() {
+      popover.setAttribute('data-content', div.innerHTML);
+      document.body.removeChild(div);
+    })
+  }
+}
+</script>
+</body>
+</html>

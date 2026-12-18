@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+<title>Geodesic methods — The geodesic you do not have to estimate | Folding in R</title>
+<meta content="R. Heller" name="author">
+<meta content="Folding preserves distance along the surface exactly (Chapter 2). So the length of a path on the folded sheet equals the length of its preimage in the flat chart, and the shortest path in th" name="description">
+<meta content="bookdown 0.47 with bs4_book()" name="generator">
+<meta content="Geodesic methods — The geodesic you do not have to estimate | Folding in R" property="og:title">
+<meta content="book" property="og:type">
+<meta content="https://r-heller.github.io/folding-in-r/read-geodesic-geo-core.html" property="og:url">
+<meta content="https://r-heller.github.io/folding-in-r/images/cover.png" property="og:image">
+<meta content="Folding preserves distance along the surface exactly (Chapter 2). So the length of a path on the folded sheet equals the length of its preimage in the flat chart, and the shortest path in th" property="og:description">
+<meta content="summary" name="twitter:card">
+<meta content="Geodesic methods — The geodesic you do not have to estimate | Folding in R" name="twitter:title">
+<meta content="Folding preserves distance along the surface exactly (Chapter 2). So the length of a path on the folded sheet equals the length of its preimage in the flat chart, and the shortest path in th" name="twitter:description">
+<meta content="https://r-heller.github.io/folding-in-r/images/cover.png" name="twitter:image">
+<!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script crossorigin="anonymous" src="https://kit.fontawesome.com/6ecbd6c532.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><link href="libs/Inter-0.4.10/font.css" rel="stylesheet">
+<link href="libs/JetBrains_Mono-0.4.10/font.css" rel="stylesheet">
+<script src="libs/bs3compat-0.11.0/transition.js"></script><script src="libs/bs3compat-0.11.0/tabs.js"></script><script src="libs/bs3compat-0.11.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="style/font-awesome.min.css" rel="stylesheet">
+<script data-domain="r-heller.github.io/folding-in-r" defer src="https://analytics.hellebo.de/js/script.file-downloads.outbound-links.js"></script><script crossorigin="anonymous" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js"></script><script crossorigin="anonymous" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js"></script><!-- CSS --><style type="text/css">
+    
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  </style>
+<style type="text/css">
+    /* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+        }
+    .hanging div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }
+  </style>
+<link href="style/style.css" rel="stylesheet">
+<style id="unified-book-download-style">
+.book-downloads--unified {display:flex!important;flex-wrap:wrap;gap:12px 24px;margin:16px 0 24px!important;padding:14px 16px!important;border:1px solid #a8adb4;border-radius:8px;background:transparent;color:inherit;font-family:system-ui,sans-serif;font-size:14px;line-height:1.4;box-sizing:border-box;max-width:100%;}
+.book-downloads--unified .book-download-group {display:flex;align-items:center;flex-wrap:wrap;gap:8px;}
+.book-downloads--unified .book-download-label {font-weight:600;margin-right:4px;}
+.book-downloads--unified a {display:inline-flex;align-items:center;gap:5px;padding:6px 9px;border:1px solid currentColor;border-radius:5px;text-decoration:none!important;font-weight:600;color:inherit;}
+.book-downloads--unified a:hover {background:rgba(127,127,127,.14);}
+.book-downloads--unified a:focus-visible {outline:3px solid #2684d9;outline-offset:3px;}
+.book-downloads--unified svg {height:20px;width:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+.book-downloads:not(.book-downloads--unified),.book-download-footer,.sidebar-downloads {display:none!important;}
+@media(max-width:500px){.book-downloads--unified{gap:12px;padding:12px!important;}.book-downloads--unified .book-download-group{width:100%;}.book-downloads--unified .book-download-label{min-width:92px;}}
+@media print{.book-downloads--unified{display:none!important;}}
+</style><link rel="canonical" href="https://r-heller.github.io/folding-in-r/read-geodesic-geo-core.html"></head>
+<body data-spy="scroll" data-target="#toc">
+<div class="container-fluid">
+<div class="row">
+<header class="col-sm-12 col-lg-3 sidebar sidebar-book"><a class="sr-only sr-only-focusable" href="#content">Skip to main content</a>
+<div class="d-flex align-items-start justify-content-between">
+<h1>
+<a href="index.html" title="Origami, Manifolds, and Dimension Reduction">Folding in R</a>:
+        <small class="text-muted">Origami, Manifolds, and Dimension Reduction</small>
+</h1>
+<button aria-controls="main-nav" aria-expanded="true" class="btn btn-outline-primary d-lg-none ml-2 mt-1" data-target="#main-nav" data-toggle="collapse" type="button"><i class="fas fa-bars"></i><span class="sr-only">Show table of contents</span></button>
+</div>
+<div class="collapse-lg" id="main-nav">
+<form role="search">
+<input aria-label="Search" class="form-control" id="search" placeholder="Search" type="search">
+</form>
+<nav aria-label="Table of contents"><h2>Table of contents</h2>
+<ul class="book-toc list-unstyled">
+<li><a class="" href="index.html">Preface</a></li>
+<li><a class="" href="impressum.html">Impressum</a></li>
+<li><a class="" href="acknowledgments.html">Acknowledgments</a></li>
+<li><a class="" href="how-to-use-this-book.html">How to use this book</a></li>
+<li class="book-part">Folding</li>
+<li><a class="" href="intro.html"><span class="header-section-number">1</span> Introduction</a></li>
+<li><a class="" href="folding-geometry.html"><span class="header-section-number">2</span> The geometry of folding</a></li>
+<li><a class="" href="generative.html"><span class="header-section-number">3</span> Folding as a generative model</a></li>
+<li class="book-part">Methods under test</li>
+<li><a class="" href="linear.html"><span class="header-section-number">4</span> Linear projections and where they break</a></li>
+<li><a class="active" href="geodesic.html"><span class="header-section-number">5</span> Geodesic methods</a></li>
+<li><a class="" href="neighbor.html"><span class="header-section-number">6</span> Neighbour embeddings</a></li>
+<li><a class="" href="autoencoders.html"><span class="header-section-number">7</span> Learned folds</a></li>
+<li class="book-part">The benchmark</li>
+<li><a class="" href="benchmarks.html"><span class="header-section-number">8</span> Building crease-pattern manifolds</a></li>
+<li><a class="" href="evaluation.html"><span class="header-section-number">9</span> Ground truth and the evaluators</a></li>
+<li><a class="" href="results.html"><span class="header-section-number">10</span> Benchmark results</a></li>
+<li><a class="" href="comparison.html"><span class="header-section-number">11</span> Crease patterns vs. the Swiss roll</a></li>
+<li class="book-part">Application</li>
+<li><a class="" href="application.html"><span class="header-section-number">12</span> From benchmark to decision</a></li>
+<li class="book-part">Reference material</li>
+<li><a class="" href="notation.html"><span class="header-section-number">A</span> Notation</a></li>
+<li><a class="" href="datasets.html"><span class="header-section-number">B</span> Datasets and codebook</a></li>
+<li><a class="" href="glossary.html">Glossary</a></li>
+<li><a class="" href="colophon.html">Colophon</a></li>
+<li><a class="" href="about-the-author.html">About the author</a></li>
+<li><a class="" href="citing.html">Citing this book</a></li>
+<li><a class="" href="references.html">References</a></li>
+</ul>
+<div class="book-extra">
+<p><a href="https://github.com/r-heller/folding-in-r" id="book-repo">View book source <i class="fab fa-github"></i></a></p>
+</div>
+</nav>
+</div>
+</header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><img src="https://vg09.met.vgwort.de/na/2152daccedb04c0299ce35df0e364e1d" width="1" height="1" alt="" loading="eager" referrerpolicy="no-referrer-when-downgrade"><div class="section level1" id="geodesic" number="5">
+<h1>Geodesic methods — The geodesic you do not have to estimate</h1><nav aria-label="Book and chapter downloads" class="book-downloads book-downloads--unified"><div class="book-download-group"><span class="book-download-label">Entire book</span><a aria-label="Download entire book as PDF" download="" href="folding-in-r.pdf" title="Download entire book as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download entire book as EPUB" download="" href="folding-in-r.epub" title="Download entire book as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div><div class="book-download-group"><span class="book-download-label">This chapter</span><a aria-label="Download this chapter as PDF" download="" href="downloads/chapters/geodesic.pdf" title="Download this chapter as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download this chapter as EPUB" download="" href="downloads/chapters/geodesic.epub" title="Download this chapter as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div></nav>
+<nav aria-label="Article navigation"><a href="geodesic.html">5 Geodesic methods</a> · <a href="read-geodesic-geo-question.html">Previous article</a> · <a href="read-geodesic-geo-bridge.html">Next article</a></nav><!-- page-provenance:start -->
+<div class="page-provenance">
+<p><em>R. Heller · Date: 2026-07-29 · Last changed: 2026-10-30</em></p>
+</div>
+<!-- page-provenance:end -->
+<div data-editorial-body="" class="article-reading"><div class="section level2" id="geo-core" number="5.4">
+<h2>
+<span class="header-section-number">5.4</span> The geodesic you do not have to estimate<a aria-label="anchor" class="anchor" href="#geo-core"><i class="fas fa-link"></i></a>
+</h2>
+<div class="section level3" id="the-claim-and-its-one-condition" number="5.4.1">
+<h3>
+<span class="header-section-number">5.4.1</span> The claim, and its one condition<a aria-label="anchor" class="anchor" href="#the-claim-and-its-one-condition"><i class="fas fa-link"></i></a>
+</h3>
+<p>Folding preserves distance along the surface exactly (Chapter
+<a href="folding-geometry.html#folding-geometry">2</a>). So the length of a path on the folded sheet equals the
+length of its preimage in the flat chart, and the shortest path in the chart
+between two points is the straight segment between them. Therefore
+<code>dist(s$truth)</code> is the geodesic distance matrix — not a discretisation of it.</p>
+<p>The condition is that the straight segment stays on the paper. A Miura’s
+unfolded outline is not convex, so this is a real condition and not a
+formality; <code>sample_manifold()</code>’s default <code>boundary = FALSE</code> trims the sample to a
+convex sub-rectangle, and the trimming is what makes the equality hold rather
+than a bound.</p>
+<div class="sourceCode" id="cb31"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">dU</span>   <span class="op">&lt;-</span> <span class="fu">reference_dist</span><span class="op">(</span><span class="va">s</span>, <span class="st">"chart"</span><span class="op">)</span></span>
+<span><span class="va">dA</span>   <span class="op">&lt;-</span> <span class="fu">reference_dist</span><span class="op">(</span><span class="va">s</span>, <span class="st">"ambient"</span><span class="op">)</span></span>
+<span><span class="va">same</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/outer.html">outer</a></span><span class="op">(</span><span class="va">s</span><span class="op">$</span><span class="va">facet</span>, <span class="va">s</span><span class="op">$</span><span class="va">facet</span>, <span class="st">"=="</span><span class="op">)</span></span>
+<span><span class="va">up</span>   <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lower.tri.html">upper.tri</a></span><span class="op">(</span><span class="va">dU</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">within</span>  <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">max</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">abs</a></span><span class="op">(</span><span class="va">dA</span> <span class="op">-</span> <span class="va">dU</span><span class="op">)</span><span class="op">[</span><span class="va">same</span> <span class="op">&amp;</span> <span class="va">up</span><span class="op">]</span><span class="op">)</span>          <span class="co"># isometry, inside a facet</span></span>
+<span><span class="va">across</span>  <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">max</a></span><span class="op">(</span><span class="op">(</span><span class="va">dA</span> <span class="op">-</span> <span class="va">dU</span><span class="op">)</span><span class="op">[</span><span class="op">!</span><span class="va">same</span> <span class="op">&amp;</span> <span class="va">up</span><span class="op">]</span><span class="op">)</span>            <span class="co"># contraction, across a crease</span></span>
+<span><span class="va">exit</span>    <span class="op">&lt;-</span> <span class="fu">chart_exit_fraction</span><span class="op">(</span><span class="va">s</span>, <span class="va">p</span><span class="op">)</span>             <span class="co"># segments that leave the sheet</span></span></code></pre></div>
+<p>Three checks, and each one is a different half of the claim. Inside a facet
+ambient and chart distance agree to 1.1e-15, which is rounding on a
+closed form. Across a crease the ambient distance is strictly smaller — the
+largest signed difference over all 308,887
+such pairs is -6.2e-07, a negative number. And
+<code>chart_exit_fraction()</code> reports that 0 of sampled segments leave the
+sheet, so the chart distance is the geodesic for every pair in this sample and
+not merely a lower bound on it.</p>
+</div>
+<div class="section level3" id="the-decomposition" number="5.4.2">
+<h3>
+<span class="header-section-number">5.4.2</span> The decomposition<a aria-label="anchor" class="anchor" href="#the-decomposition"><i class="fas fa-link"></i></a>
+</h3>
+<div class="sourceCode" id="cb32"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">Y_exact</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/cmdscale.html">cmdscale</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/dist.html">as.dist</a></span><span class="op">(</span><span class="va">dU</span><span class="op">)</span>, k <span class="op">=</span> <span class="va">EMBED_DIM</span><span class="op">)</span>           <span class="co"># exact geodesics in</span></span>
+<span><span class="va">dG</span>      <span class="op">&lt;-</span> <span class="fu">reference_dist</span><span class="op">(</span><span class="va">s</span>, <span class="st">"graph"</span>, k <span class="op">=</span> <span class="va">K_DEFAULT</span><span class="op">)</span>      <span class="co"># what Isomap estimates</span></span>
+<span><span class="va">Y_iso</span>   <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/embed.html">embed</a></span><span class="op">(</span><span class="st">"isomap"</span>, <span class="va">s</span>, k <span class="op">=</span> <span class="va">K_DEFAULT</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">err_embed</span> <span class="op">&lt;-</span> <span class="fu">reconstruction_error</span><span class="op">(</span><span class="va">Y_exact</span>, <span class="va">s</span><span class="op">$</span><span class="va">truth</span><span class="op">)</span></span>
+<span><span class="va">err_total</span> <span class="op">&lt;-</span> <span class="fu">reconstruction_error</span><span class="op">(</span><span class="va">Y_iso</span>,   <span class="va">s</span><span class="op">$</span><span class="va">truth</span><span class="op">)</span></span>
+<span><span class="va">agree</span>     <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">max</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">abs</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/unname.html">unname</a></span><span class="op">(</span><span class="va">Y_iso</span><span class="op">)</span> <span class="op">-</span> <span class="fu"><a href="https://rdrr.io/r/base/unname.html">unname</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/cmdscale.html">cmdscale</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/dist.html">as.dist</a></span><span class="op">(</span><span class="va">dG</span><span class="op">)</span>, k <span class="op">=</span> <span class="va">EMBED_DIM</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">graph_dev</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">sqrt</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="op">(</span><span class="op">(</span><span class="va">dG</span> <span class="op">-</span> <span class="va">dU</span><span class="op">)</span><span class="op">[</span><span class="va">up</span><span class="op">]</span><span class="op">)</span><span class="op">^</span><span class="fl">2</span><span class="op">)</span><span class="op">)</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">sqrt</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="op">(</span><span class="va">dU</span><span class="op">[</span><span class="va">up</span><span class="op">]</span><span class="op">)</span><span class="op">^</span><span class="fl">2</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<p>Feed classical scaling the exact geodesic distances and it returns the chart, at
+a Procrustes error of 4.9e-16. That
+is the embedding term, and it is zero: the chart is a two-dimensional Euclidean
+configuration, so double-centring its squared distances and taking two
+eigenvectors inverts the construction exactly.</p>
+<p>Isomap on the same sample scores 0.0266. It differs from
+<code><a href="https://rdrr.io/r/stats/cmdscale.html">cmdscale()</a></code> on the graph distances by 9e-15,
+because it <em>is</em> <code><a href="https://rdrr.io/r/stats/cmdscale.html">cmdscale()</a></code> on the graph distances. So the whole of that
+0.0266 is the graph term, and the graph term is small in the
+distances themselves — the shortest-path matrix departs from the exact geodesics
+by 2.95 per cent in relative root-mean-square.</p>
+<p>This is the sense in which the chapter’s title is not a metaphor. Isomap’s error
+on a crease pattern has one cause, it is a property of a graph rather than of an
+optimiser, and it can be looked at directly.</p>
+<div class="figure" style="text-align: center">
+<span id="fig:geo-graph-fig" style="display:block;"></span>
+<img alt="Two scatter panels side by side, each with exact geodesic distance on the horizontal axis and the ratio of graph distance to geodesic distance on the vertical, with a reference line at one. In the left panel, at a small fold angle, the cloud spreads widely above the line at the shortest distances, reaching roughly twice the geodesic, then narrows quickly into a tight band sitting just above one for the rest of the range. In the right panel, at a large fold angle, the same narrowing happens but the band has dropped below the line: the short-distance scatter now runs from about a half to about twice, and beyond a moderate distance the band settles a little under one." src="05-geodesic-methods_files/figure-html/geo-graph-fig-1.png" width="90%"><p class="caption">
+Figure 5.1: Shortest-path distance on the ambient neighbourhood graph against the exact geodesic distance, as a ratio, for a lightly folded sheet and a deeply folded one. The horizontal line at one is exactness. Points above it are the discretisation bias of walking along graph edges; points below it are distances the fold has contracted. A random ten thousand pairs are drawn in each panel.
+</p>
+</div>
+<p>Figure <a href="geodesic.html#fig:geo-graph-fig">5.1</a> is the graph term seen twice. At a small fold
+angle it is a <em>positive</em> bias: a path made of graph edges zigzags where a
+geodesic runs straight, so shortest paths come out too long, and the scatter
+collapses onto a tight band just above one as the pair gets further apart and the
+zigzag averages out. At a large fold angle that band has dropped below the line. Edges that cross a crease are shortened by
+the <span class="math inline">\(\sin(\rho/2)\)</span> factor Chapter <a href="folding-geometry.html#folding-geometry">2</a> derives, shortest paths
+route through as many creases as they can, and the estimate falls below the
+truth. The two biases are different mechanisms with opposite signs, and
+<code>geo-diagnostics</code> is where they cancel.</p>
+</div>
+</div>
+<div class="section level2" id="geo-results" number="5.5">
+<h2>
+<span class="header-section-number">5.5</span> Results<a aria-label="anchor" class="anchor" href="#geo-results"><i class="fas fa-link"></i></a>
+</h2>
+<div class="sourceCode" id="cb33"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">clean</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/subset.html">subset</a></span><span class="op">(</span><span class="va">grid</span>, <span class="va">noise</span> <span class="op">==</span> <span class="st">"none"</span> <span class="op">&amp;</span> <span class="va">ran</span><span class="op">)</span></span>
+<span><span class="va">cur</span>   <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/aggregate.html">aggregate</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html">cbind</a></span><span class="op">(</span><span class="va">rmse</span>, <span class="va">qnx</span><span class="op">)</span> <span class="op">~</span> <span class="va">method</span> <span class="op">+</span> <span class="va">theta</span>, <span class="va">clean</span>, <span class="va">mean</span><span class="op">)</span></span>
+<span><span class="va">band</span>  <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/aggregate.html">aggregate</a></span><span class="op">(</span><span class="va">rmse</span> <span class="op">~</span> <span class="va">method</span> <span class="op">+</span> <span class="va">theta</span>, <span class="va">clean</span>,</span>
+<span>                   <span class="kw">function</span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>lo <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">min</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span>, hi <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">max</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">band</span>  <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span><span class="va">band</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"method"</span>, <span class="st">"theta"</span><span class="op">)</span><span class="op">]</span>, <span class="va">band</span><span class="op">$</span><span class="va">rmse</span><span class="op">)</span></span>
+<span><span class="va">cur</span>   <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/merge.html">merge</a></span><span class="op">(</span><span class="va">cur</span>, <span class="va">band</span>, by <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"method"</span>, <span class="st">"theta"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">cur</span>   <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/subset.html">subset</a></span><span class="op">(</span><span class="va">cur</span>, <span class="va">method</span> <span class="op"><a href="https://rdrr.io/r/base/match.html">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"isomap"</span>, <span class="st">"diffusion"</span>, <span class="st">"pca"</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">at</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">m</span>, <span class="va">t</span>, <span class="va">col</span> <span class="op">=</span> <span class="st">"rmse"</span><span class="op">)</span> <span class="va">cur</span><span class="op">[[</span><span class="va">col</span><span class="op">]</span><span class="op">]</span><span class="op">[</span><span class="va">cur</span><span class="op">$</span><span class="va">method</span> <span class="op">==</span> <span class="va">m</span> <span class="op">&amp;</span> <span class="va">cur</span><span class="op">$</span><span class="va">theta</span> <span class="op">==</span> <span class="va">t</span><span class="op">]</span></span>
+<span><span class="va">wide</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/reshape.html">reshape</a></span><span class="op">(</span><span class="va">cur</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"theta"</span>, <span class="st">"method"</span>, <span class="st">"rmse"</span>, <span class="st">"qnx"</span><span class="op">)</span><span class="op">]</span>,</span>
+<span>                idvar <span class="op">=</span> <span class="st">"theta"</span>, timevar <span class="op">=</span> <span class="st">"method"</span>, direction <span class="op">=</span> <span class="st">"wide"</span><span class="op">)</span></span>
+<span><span class="va">wide</span> <span class="op">&lt;-</span> <span class="va">wide</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/order.html">order</a></span><span class="op">(</span><span class="va">wide</span><span class="op">$</span><span class="va">theta</span><span class="op">)</span>, <span class="op">]</span></span>
+<span><span class="va">cross_rmse</span> <span class="op">&lt;-</span> <span class="va">wide</span><span class="op">$</span><span class="va">theta</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/which.html">which</a></span><span class="op">(</span><span class="va">wide</span><span class="op">$</span><span class="va">rmse.isomap</span> <span class="op">&lt;</span> <span class="va">wide</span><span class="op">$</span><span class="va">rmse.pca</span><span class="op">)</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span></span>
+<span><span class="va">cross_qnx</span>  <span class="op">&lt;-</span> <span class="va">wide</span><span class="op">$</span><span class="va">theta</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/which.html">which</a></span><span class="op">(</span><span class="va">wide</span><span class="op">$</span><span class="va">qnx.isomap</span>  <span class="op">&gt;</span> <span class="va">wide</span><span class="op">$</span><span class="va">qnx.pca</span><span class="op">)</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span></span>
+<span><span class="va">noisy</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/aggregate.html">aggregate</a></span><span class="op">(</span><span class="va">rmse</span> <span class="op">~</span> <span class="va">noise</span> <span class="op">+</span> <span class="va">theta</span>, <span class="fu"><a href="https://rdrr.io/r/base/subset.html">subset</a></span><span class="op">(</span><span class="va">grid</span>, <span class="va">method</span> <span class="op">==</span> <span class="st">"isomap"</span> <span class="op">&amp;</span> <span class="va">ran</span><span class="op">)</span>,</span>
+<span>                   <span class="va">mean</span><span class="op">)</span></span></code></pre></div>
+<div class="figure" style="text-align: center">
+<span id="fig:geo-curves-fig" style="display:block;"></span>
+<img alt="Two panels sharing a horizontal axis, the folding parameter from zero to nearly one. Panel A, reconstruction error: the PCA curve starts at zero and rises smoothly to about 0.21; the Isomap curve starts at about 0.024, stays nearly flat through the first half and then rises to about 0.19, crossing below the PCA curve at around 0.4; the diffusion curve is nearly flat at about 0.2 across the whole range and rises at the very end. Panel B, Q-NX: PCA starts at one and falls to about 0.68; Isomap starts at about 0.94, falls slowly and crosses above PCA near 0.6; diffusion runs flat near 0.785 and falls at the end." src="05-geodesic-methods_files/figure-html/geo-curves-fig-1.png" width="90%"><p class="caption">
+Figure 5.2: Isomap and diffusion maps over the fold sweep, with PCA from Chapter 4 as the reference. Panel A is reconstruction error against the chart, panel B is <span class="math inline">\(Q_{NX}\)</span> at <span class="math inline">\(K_{QNX}\)</span> against the chart. Lines are means over the twenty benchmark seeds and bands in panel A are their full range. Lower is better in A, higher in B.
+</p>
+</div>
+<p>Three readings of Figure <a href="geodesic.html#fig:geo-curves-fig">5.2</a>, in order of how much they
+cost the reader to accept.</p>
+<p><strong>Isomap wins, eventually, and pays an entry fee for it.</strong> On the flat sheet its
+error is 0.024 where PCA’s is zero: the graph term is
+there at <span class="math inline">\(\theta = 0\)</span>, because a neighbourhood graph is a discretisation whether
+or not anything has been folded. Isomap does not overtake PCA on reconstruction
+error until <span class="math inline">\(\theta = 0.4\)</span>, and on <span class="math inline">\(Q_{NX}\)</span> not until
+<span class="math inline">\(\theta = 0.6\)</span>. From 0.4 to the end of the sweep it is the
+best method in the book on this grid, and at the last fold angle it scores
+0.188 against PCA’s
+0.212.</p>
+<p>That the two metrics put the crossing in different places is not a discrepancy to
+be resolved. Reconstruction error reads distances and <span class="math inline">\(Q_{NX}\)</span> reads rank order,
+and Chapter <a href="evaluation.html#evaluation">9</a> is where the disagreement is the subject rather
+than a nuisance.</p>
+<p><strong>The curve has a shape, and the shape is the point.</strong> Isomap’s error is
+essentially flat through the first half of the sweep — it grows by a factor of
+1.19 between the flat sheet and the
+middle — and then rises by a factor of
+6.58 over the second
+half. A benchmark reporting one fold angle would have called this method robust
+or fragile depending entirely on which angle it chose.</p>
+<p><strong>Diffusion maps does not improve on PCA anywhere.</strong> Its error is close to flat
+across the whole sweep, from 0.201 to
+0.329, and it is the <em>worst</em> of the
+three at
+20 of the
+20 fold angles in the sweep. A method that consumes ambient
+distance and embeds a random walk on it has no mechanism for undoing a fold; it
+is in this chapter to show that the family label is not what does the work.</p>
+<p>Noise moves Isomap’s curve without changing it. At <span class="math inline">\(\theta = 0\)</span> the error is
+already 0.124
+under ambient Gaussian noise and
+0.416 under
+outliers, on a sheet that is not folded at all. Displaced points are new
+neighbours, and a graph method’s whole input is who is a neighbour.</p>
+</div>
+</div></div>
+<!-- Dark / light mode toggle (replaces Harrer's emoji with a Font Awesome glyph) -->
+<div class="sticky-item">
+<button aria-label="Toggle dark mode" class="btn-circle-mode" id="mode-switch" type="button">
+<i aria-hidden="true" class="fa-solid fa-circle-half-stroke"></i>
+</button>
+</div>
+<script>
+  (function () {
+    var stored = localStorage.getItem('themeMode');
+    var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var initial = stored || (prefersDark ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', initial);
+
+    document.addEventListener('DOMContentLoaded', function () {
+      var btn = document.getElementById('mode-switch');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        var current = document.documentElement.getAttribute('data-theme');
+        var next = current === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('themeMode', next);
+      });
+    });
+  })();
+</script><!-- Left-sidebar Part dividers: add the roman numeral bs4_book leaves off --><script>
+  document.addEventListener("DOMContentLoaded", function () {
+    // bookdown 0.47 renders "# (PART)" into the bs4_book sidebar by itself, as
+    // <li class="book-part">Folding</li> — earlier versions did not, and the
+    // script inherited from methods-in-r injected its own <li> keyed on
+    // chapter filenames. Doing that now duplicates every divider. What is
+    // still missing is the numeral, so this decorates what bookdown emits
+    // rather than adding anything.
+    var parts = document.querySelectorAll(".book-toc li.book-part");
+    if (!parts.length) return;
+
+    // The appendix carries a word, not a numeral, and does not advance the
+    // count. Matched on the rendered text, which comes from the first line of
+    // part-appendix.Rmd.
+    var APPENDIX = "Reference material";
+    var ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
+    var n = 0;
+
+    parts.forEach(function (li) {
+      var title = li.textContent.trim();
+      var kicker = title === APPENDIX ? "Appendix" : "Part " + (ROMAN[n++] || "");
+
+      li.classList.add("part-header");
+      li.textContent = "";
+
+      var k = document.createElement("span");
+      k.className = "part-kicker";
+      k.textContent = kicker;
+      var t = document.createElement("span");
+      t.className = "part-title";
+      t.textContent = title;
+      li.appendChild(k);
+      li.appendChild(t);
+    });
+  });
+</script><!-- Right-panel "Downloads" section, injected above View source / Edit this page --><!-- Footer attribution --><div class="bookdown-attribution">
+  This book was built by the <a href="https://bookdown.org/"><strong>bookdown</strong></a> R package.
+</div>
+<script>
+// A pasted query can arrive before bookdown's focus-triggered index fetch ends.
+// Keep that first query pending until the index is ready.
+(function () {
+  var search = window.searchFuse;
+  if (typeof search !== 'function') return;
+  var ready;
+  window.searchFuse = async function (query, callback) {
+    if (!window.fuse) {
+      if (!ready) ready = fetch('search.json').then(function (response) {
+        if (!response.ok) throw new Error('Search index unavailable');
+        return response.json();
+      }).then(function (data) {
+        window.fuse = new Fuse(data, {
+          keys: ['heading', 'text', 'code'], ignoreLocation: true,
+          ignoreFieldNorm: true, threshold: 0.1, includeMatches: true,
+          includeScore: true
+        });
+      }).catch(function () { ready = undefined; });
+      await ready;
+    }
+    return search(query, callback);
+  };
+})();
+</script><div class="chapter-nav">
+<div class="prev"><a href="linear.html"><span class="header-section-number">4</span> Linear projections and where they break</a></div>
+<div class="next"><a href="neighbor.html"><span class="header-section-number">6</span> Neighbour embeddings</a></div>
+</div>
+<!-- verified-downloads:start -->
+
+<!-- verified-downloads:end -->
+<nav aria-label="Publication information" class="publication-links"><p><a href="https://r-heller.github.io/folding-in-r/impressum.html">Book imprint</a> · <a href="https://r-heller.github.io/website/impressum/">Legal notice (German)</a> · <a href="https://r-heller.github.io/website/privacy/">Privacy policy</a> · <a href="https://r-heller.github.io/folding-in-r/impressum.html#vg-wort">VG WORT and privacy</a></p></nav></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+<nav aria-label="On this page" data-toggle="toc" id="toc"><h2>On this page</h2>
+
+<div class="book-extra">
+<ul class="list-unstyled">
+<li><a href="https://github.com/r-heller/folding-in-r/blob/main/05-geodesic-methods.Rmd" id="book-source">View source <i class="fab fa-github"></i></a></li>
+<li><a href="https://github.com/r-heller/folding-in-r/edit/main/05-geodesic-methods.Rmd" id="book-edit">Edit this page <i class="fab fa-github"></i></a></li>
+</ul>
+</div>
+<ul class="nav navbar-nav"><li><a href="#geo-core" class="nav-link" data-scroll-target="#geo-core">5.4 The geodesic you do not have to estimate</a></li><li><a href="#the-claim-and-its-one-condition" class="nav-link" data-scroll-target="#the-claim-and-its-one-condition">5.4.1 The claim, and its one condition</a></li><li><a href="#the-decomposition" class="nav-link" data-scroll-target="#the-decomposition">5.4.2 The decomposition</a></li><li><a href="#geo-results" class="nav-link" data-scroll-target="#geo-results">5.5 Results</a></li></ul></nav>
+</div>
+</div>
+</div> <!-- .container -->
+<footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
+<div class="col-12 col-md-6 mt-3">
+<p>"<strong>Folding in R</strong>: Origami, Manifolds, and Dimension Reduction" was written by R. Heller. It was last built on 2026-12-18.</p>
+</div>
+<div class="col-12 col-md-6 mt-3">
+<p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
+</div>
+</div></div>
+</footer><!-- dynamically load mathjax for compatibility with self-contained --><script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script><script type="text/x-mathjax-config">const popovers = document.querySelectorAll('a.footnote-ref[data-toggle="popover"]');
+for (let popover of popovers) {
+  const div = document.createElement('div');
+  div.setAttribute('style', 'position: absolute; top: 0, left:0; width:0, height:0, overflow: hidden; visibility: hidden;');
+  div.innerHTML = popover.getAttribute('data-content');
+
+  var has_math = div.querySelector("span.math");
+  if (has_math) {
+    document.body.appendChild(div);
+    MathJax.Hub.Queue(["Typeset", MathJax.Hub, div]);
+    MathJax.Hub.Queue(function() {
+      popover.setAttribute('data-content', div.innerHTML);
+      document.body.removeChild(div);
+    })
+  }
+}
+</script>
+</body>
+</html>

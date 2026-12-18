@@ -1,32 +1,31 @@
 <!DOCTYPE html>
-
 <html lang="en-GB">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
 <title>Chapter 6 Neighbour embeddings | Folding in R</title>
-<meta content="R. Heller" name="author"/>
-<meta content="R. Heller · Date: 2026-07-29 · Last changed: 2026-09-07  Why do t-SNE and UMAP disagree about the same data?  6.1 What this chapter answers The four methods in this chapter — LLE, Laplacian..." name="description"/>
-<meta content="bookdown 0.47 with bs4_book()" name="generator"/>
-<meta content="Chapter 6 Neighbour embeddings | Folding in R" property="og:title"/>
-<meta content="book" property="og:type"/>
-<meta content="https://r-heller.github.io/folding-in-r/neighbor.html" property="og:url"/>
-<meta content="https://r-heller.github.io/folding-in-r/images/cover.png" property="og:image"/>
-<meta content="R. Heller · Date: 2026-07-29 · Last changed: 2026-09-07  Why do t-SNE and UMAP disagree about the same data?  6.1 What this chapter answers The four methods in this chapter — LLE, Laplacian..." property="og:description"/>
-<meta content="summary" name="twitter:card"/>
-<meta content="Chapter 6 Neighbour embeddings | Folding in R" name="twitter:title"/>
-<meta content="R. Heller · Date: 2026-07-29 · Last changed: 2026-09-07  Why do t-SNE and UMAP disagree about the same data?  6.1 What this chapter answers The four methods in this chapter — LLE, Laplacian..." name="twitter:description"/>
-<meta content="https://r-heller.github.io/folding-in-r/images/cover.png" name="twitter:image"/>
-<!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script crossorigin="anonymous" src="https://kit.fontawesome.com/6ecbd6c532.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
-<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet"/>
-<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><link href="libs/Inter-0.4.10/font.css" rel="stylesheet"/>
-<link href="libs/JetBrains_Mono-0.4.10/font.css" rel="stylesheet"/>
-<script src="libs/bs3compat-0.11.0/transition.js"></script><script src="libs/bs3compat-0.11.0/tabs.js"></script><script src="libs/bs3compat-0.11.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet"/>
-<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
-<link href="style/font-awesome.min.css" rel="stylesheet"/>
-<script data-domain="r-heller.github.io/folding-in-r" defer="" src="https://analytics.hellebo.de/js/script.file-downloads.outbound-links.js"></script><script crossorigin="anonymous" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js"></script><script crossorigin="anonymous" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js"></script><!-- CSS --><style type="text/css">
+<meta content="R. Heller" name="author">
+<meta content="R. Heller · Date: 2026-07-29 · Last changed: 2026-09-07  Why do t-SNE and UMAP disagree about the same data?  6.1 What this chapter answers The four methods in this chapter — LLE, Laplacian..." name="description">
+<meta content="bookdown 0.47 with bs4_book()" name="generator">
+<meta content="Chapter 6 Neighbour embeddings | Folding in R" property="og:title">
+<meta content="book" property="og:type">
+<meta content="https://r-heller.github.io/folding-in-r/neighbor.html" property="og:url">
+<meta content="https://r-heller.github.io/folding-in-r/images/cover.png" property="og:image">
+<meta content="R. Heller · Date: 2026-07-29 · Last changed: 2026-09-07  Why do t-SNE and UMAP disagree about the same data?  6.1 What this chapter answers The four methods in this chapter — LLE, Laplacian..." property="og:description">
+<meta content="summary" name="twitter:card">
+<meta content="Chapter 6 Neighbour embeddings | Folding in R" name="twitter:title">
+<meta content="R. Heller · Date: 2026-07-29 · Last changed: 2026-09-07  Why do t-SNE and UMAP disagree about the same data?  6.1 What this chapter answers The four methods in this chapter — LLE, Laplacian..." name="twitter:description">
+<meta content="https://r-heller.github.io/folding-in-r/images/cover.png" name="twitter:image">
+<!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script crossorigin="anonymous" src="https://kit.fontawesome.com/6ecbd6c532.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><link href="libs/Inter-0.4.10/font.css" rel="stylesheet">
+<link href="libs/JetBrains_Mono-0.4.10/font.css" rel="stylesheet">
+<script src="libs/bs3compat-0.11.0/transition.js"></script><script src="libs/bs3compat-0.11.0/tabs.js"></script><script src="libs/bs3compat-0.11.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="style/font-awesome.min.css" rel="stylesheet">
+<script data-domain="r-heller.github.io/folding-in-r" defer src="https://analytics.hellebo.de/js/script.file-downloads.outbound-links.js"></script><script crossorigin="anonymous" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js"></script><script crossorigin="anonymous" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js"></script><!-- CSS --><style type="text/css">
     
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
   </style>
@@ -52,7 +51,7 @@
       margin-left: 2em;
     }
   </style>
-<link href="style/style.css" rel="stylesheet"/>
+<link href="style/style.css" rel="stylesheet">
 <style id="unified-book-download-style">
 .book-downloads--unified {display:flex!important;flex-wrap:wrap;gap:12px 24px;margin:16px 0 24px!important;padding:14px 16px!important;border:1px solid #a8adb4;border-radius:8px;background:transparent;color:inherit;font-family:system-ui,sans-serif;font-size:14px;line-height:1.4;box-sizing:border-box;max-width:100%;}
 .book-downloads--unified .book-download-group {display:flex;align-items:center;flex-wrap:wrap;gap:8px;}
@@ -78,7 +77,7 @@
 </div>
 <div class="collapse-lg" id="main-nav">
 <form role="search">
-<input aria-label="Search" class="form-control" id="search" placeholder="Search" type="search"/>
+<input aria-label="Search" class="form-control" id="search" placeholder="Search" type="search">
 </form>
 <nav aria-label="Table of contents"><h2>Table of contents</h2>
 <ul class="book-toc list-unstyled">
@@ -120,7 +119,7 @@
 <h1>
 <span class="header-section-number">6</span> Neighbour embeddings<a aria-label="anchor" class="anchor" href="#neighbor"><i class="fas fa-link"></i></a>
 </h1><nav aria-label="Book and chapter downloads" class="book-downloads book-downloads--unified"><div class="book-download-group"><span class="book-download-label">Entire book</span><a aria-label="Download entire book as PDF" download="" href="folding-in-r.pdf" title="Download entire book as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download entire book as EPUB" download="" href="folding-in-r.epub" title="Download entire book as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div><div class="book-download-group"><span class="book-download-label">This chapter</span><a aria-label="Download this chapter as PDF" download="" href="downloads/chapters/neighbor.pdf" title="Download this chapter as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download this chapter as EPUB" download="" href="downloads/chapters/neighbor.epub" title="Download this chapter as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div></nav>
-<!-- page-provenance:start -->
+<details class="reading-list" data-exclude-editorial="true"><summary>Read as individual articles (5)</summary><ol><li><a href="read-neighbor-nbr-question.html">Neighbour embeddings — What this chapter answers</a></li><li><a href="read-neighbor-nbr-core.html">Neighbour embeddings — What the methods produce, and what it costs</a></li><li><a href="read-neighbor-nbr-results.html">Neighbour embeddings — Results</a></li><li><a href="read-neighbor-nbr-diagnostics.html">Neighbour embeddings — Diagnostics</a></li><li><a href="read-neighbor-nbr-limits.html">Neighbour embeddings — Where it fails</a></li></ol></details><!-- page-provenance:start -->
 <div class="page-provenance">
 <p><em>R. Heller · Date: 2026-07-29 · Last changed: 2026-09-07</em></p>
 </div>
@@ -130,7 +129,7 @@
 <h2>
 <span class="header-section-number">6.1</span> What this chapter answers<a aria-label="anchor" class="anchor" href="#nbr-question"><i class="fas fa-link"></i></a>
 </h2>
-<p>The four methods in this chapter — LLE, Laplacian eigenmaps, t-SNE and UMAP —
+<nav aria-label="Article view"><a href="read-neighbor-nbr-question.html#nbr-question">Open as an article</a></nav><p>The four methods in this chapter — LLE, Laplacian eigenmaps, t-SNE and UMAP —
 do not try to recover the unfolding. That sentence has to come before any
 number, because the rest of the chapter scores them against the unfolding and a
 reader who meets the scores first will read them as a verdict on the methods
@@ -251,7 +250,7 @@ neighbourhood size.
 <h2>
 <span class="header-section-number">6.4</span> What the methods produce, and what it costs<a aria-label="anchor" class="anchor" href="#nbr-core"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb42"><pre class="downlit sourceCode r">
+<nav aria-label="Article view"><a href="read-neighbor-nbr-core.html#nbr-core">Open as an article</a></nav><div class="sourceCode" id="cb42"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html">lapply</a></span><span class="op">(</span><span class="va">NBR</span>, <span class="kw">function</span><span class="op">(</span><span class="va">m</span><span class="op">)</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/stats/embed.html">embed</a></span><span class="op">(</span><span class="va">m</span>, <span class="va">cell</span>, k <span class="op">=</span> <span class="va">K_DEFAULT</span>,</span>
 <span>        seed <span class="op">=</span> <span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Logic.html">isTRUE</a></span><span class="op">(</span><span class="va">METHOD_REGISTRY</span><span class="op">[[</span><span class="va">m</span><span class="op">]</span><span class="op">]</span><span class="op">$</span><span class="va">stochastic</span><span class="op">)</span><span class="op">)</span> <span class="va">BENCH_SEEDS</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span><span class="op">)</span><span class="op">)</span></span>
@@ -262,7 +261,7 @@ neighbourhood size.
 <span><span class="va">cell_qnx</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html">vapply</a></span><span class="op">(</span><span class="va">fit</span>, <span class="va">qnx</span>, <span class="fu"><a href="https://rdrr.io/r/base/numeric.html">numeric</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span>, reference <span class="op">=</span> <span class="va">Dchart</span>, K <span class="op">=</span> <span class="va">K_QNX</span><span class="op">)</span></span></code></pre></div>
 <div class="figure" style="text-align: center">
 <span id="fig:nbr-fig-embeddings" style="display:block;"></span>
-<img alt="Four scatter panels of the same 800 points, each with its own axes. The LLE panel is an evenly filled quadrilateral with a smooth top-to-bottom colour ramp and four level-set paths that run across it without crossing. The Laplacian eigenmaps panel is a quadrilateral whose points crowd onto its edges, leaving the interior sparse. The t-SNE panel is broken into many small separated islands with the level-set paths jumping between them. The UMAP panel is broken into curved filaments and loops with the ramp ordered left to right along them." src="06-neighbor-embeddings_files/figure-html/nbr-fig-embeddings-1.png" width="90%"/><p class="caption">
+<img alt="Four scatter panels of the same 800 points, each with its own axes. The LLE panel is an evenly filled quadrilateral with a smooth top-to-bottom colour ramp and four level-set paths that run across it without crossing. The Laplacian eigenmaps panel is a quadrilateral whose points crowd onto its edges, leaving the interior sparse. The t-SNE panel is broken into many small separated islands with the level-set paths jumping between them. The UMAP panel is broken into curved filaments and loops with the ramp ordered left to right along them." src="06-neighbor-embeddings_files/figure-html/nbr-fig-embeddings-1.png" width="90%"><p class="caption">
 Figure 6.1: One folded sample, embedded four ways. Colour is the first chart coordinate and the black paths are level sets of the second, so a faithful embedding shows a smooth colour ramp crossed by non-intersecting paths. The Procrustes error against the chart is printed under each panel. The axes carry no numbers because an embedding is defined only up to a similarity and its units mean nothing.
 </p>
 </div>
@@ -297,7 +296,7 @@ is done by looking. That is the part exact truth is able to expose.</p>
 <span><span class="va">perp_qnx</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html">vapply</a></span><span class="op">(</span><span class="va">tperp</span>, <span class="va">qnx</span>, <span class="fu"><a href="https://rdrr.io/r/base/numeric.html">numeric</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span>, reference <span class="op">=</span> <span class="va">Dchart</span>, K <span class="op">=</span> <span class="va">K_QNX</span><span class="op">)</span></span></code></pre></div>
 <div class="figure" style="text-align: center">
 <span id="fig:nbr-fig-perplexity" style="display:block;"></span>
-<img alt="Four scatter panels of the same 800 points at perplexity 5, 12, 30 and 70. The first is a spray of small separated islands with black level-set paths crossing all over it. The second has fewer, larger islands. The third is nearly a filled quadrilateral with two indentations. The fourth is a filled quadrilateral with a smooth diagonal colour ramp and level-set paths that do not cross." src="06-neighbor-embeddings_files/figure-html/nbr-fig-perplexity-1.png" width="90%"/><p class="caption">
+<img alt="Four scatter panels of the same 800 points at perplexity 5, 12, 30 and 70. The first is a spray of small separated islands with black level-set paths crossing all over it. The second has fewer, larger islands. The third is nearly a filled quadrilateral with two indentations. The fourth is a filled quadrilateral with a smooth diagonal colour ramp and level-set paths that do not cross." src="06-neighbor-embeddings_files/figure-html/nbr-fig-perplexity-1.png" width="90%"><p class="caption">
 Figure 6.2: t-SNE on one sample at four perplexities. Left to right the picture loses every visible feature and gains an order of magnitude in accuracy. Colour is the first chart coordinate; the black paths are level sets of the second, and the axes are unnumbered for the same reason as in the previous figure.
 </p>
 </div>
@@ -321,7 +320,7 @@ away from the truth, monotonically, across the whole swept range.</p>
 <h2>
 <span class="header-section-number">6.5</span> Results<a aria-label="anchor" class="anchor" href="#nbr-results"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb44"><pre class="downlit sourceCode r">
+<nav aria-label="Article view"><a href="read-neighbor-nbr-results.html#nbr-results">Open as an article</a></nav><div class="sourceCode" id="cb44"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">cl</span> <span class="op">&lt;-</span> <span class="va">grid</span><span class="op">[</span><span class="va">grid</span><span class="op">$</span><span class="va">noise</span> <span class="op">==</span> <span class="st">"none"</span> <span class="op">&amp;</span> <span class="va">grid</span><span class="op">$</span><span class="va">status</span> <span class="op">==</span> <span class="st">"ok"</span> <span class="op">&amp;</span></span>
 <span>           <span class="va">grid</span><span class="op">$</span><span class="va">method</span> <span class="op"><a href="https://rdrr.io/r/base/match.html">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">NBR</span>, <span class="st">"isomap"</span><span class="op">)</span>, <span class="op">]</span></span>
 <span><span class="va">sp</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/do.call.html">do.call</a></span><span class="op">(</span><span class="va">data.frame</span>,</span>
@@ -373,7 +372,7 @@ A method that never trusted global structure has less to lose as the global
 structure degrades.</p>
 <div class="figure" style="text-align: center">
 <span id="fig:nbr-fig-theta" style="display:block;"></span>
-<img alt="Four line panels, one per method, sharing axes, in the order LLE, Laplacian eigenmaps, t-SNE, UMAP. The horizontal axis is the folding parameter from zero to one and the vertical axis is Procrustes error from zero to about one. LLE starts low and rises steadily, with a band that widens sharply beyond the middle of the range. Laplacian eigenmaps is almost horizontal with a narrow band. t-SNE is roughly horizontal with a band that spans most of the plot at every fold angle. UMAP is almost horizontal with a moderate band. In every panel the dashed grey Isomap line starts far below the band and rises steeply, reaching the lower edge of the band only at the right-hand end." src="06-neighbor-embeddings_files/figure-html/nbr-fig-theta-1.png" width="90%"/><p class="caption">
+<img alt="Four line panels, one per method, sharing axes, in the order LLE, Laplacian eigenmaps, t-SNE, UMAP. The horizontal axis is the folding parameter from zero to one and the vertical axis is Procrustes error from zero to about one. LLE starts low and rises steadily, with a band that widens sharply beyond the middle of the range. Laplacian eigenmaps is almost horizontal with a narrow band. t-SNE is roughly horizontal with a band that spans most of the plot at every fold angle. UMAP is almost horizontal with a moderate band. In every panel the dashed grey Isomap line starts far below the band and rises steeply, reaching the lower edge of the band only at the right-hand end." src="06-neighbor-embeddings_files/figure-html/nbr-fig-theta-1.png" width="90%"><p class="caption">
 Figure 6.3: Procrustes error against the chart across the fold sweep, no noise. The band is the full spread across the twenty benchmark seeds and is the result; the solid line is its median, drawn to locate the band rather than to summarise it. The dashed grey line in each panel is Isomap’s median, for scale.
 </p>
 </div>
@@ -417,7 +416,7 @@ are the ones that do not notice.</p>
 <span><span class="va">nbr_k</span> <span class="op">&lt;-</span> <span class="va">best_k</span><span class="op">[</span><span class="va">best_k</span><span class="op">$</span><span class="va">method</span> <span class="op"><a href="https://rdrr.io/r/base/match.html">%in%</a></span> <span class="va">NBR</span>, <span class="op">]</span></span></code></pre></div>
 <div class="figure" style="text-align: center">
 <span id="fig:nbr-fig-ksweep" style="display:block;"></span>
-<img alt="Five line panels, one per method, with a logarithmic horizontal axis for neighbourhood size from 5 to 70. Each panel carries three lines, one per fold angle, distinguished by colour and by line style. In the Isomap panel the three curves are U-shaped and the minimum moves left as the fold angle increases. In the LLE, t-SNE, UMAP and Laplacian panels the curves fall steeply and then flatten, with no rise at the right-hand end." src="06-neighbor-embeddings_files/figure-html/nbr-fig-ksweep-1.png" width="90%"/><p class="caption">
+<img alt="Five line panels, one per method, with a logarithmic horizontal axis for neighbourhood size from 5 to 70. Each panel carries three lines, one per fold angle, distinguished by colour and by line style. In the Isomap panel the three curves are U-shaped and the minimum moves left as the fold angle increases. In the LLE, t-SNE, UMAP and Laplacian panels the curves fall steeply and then flatten, with no rise at the right-hand end." src="06-neighbor-embeddings_files/figure-html/nbr-fig-ksweep-1.png" width="90%"><p class="caption">
 Figure 6.4: Procrustes error against neighbourhood size, at three fold angles. Each panel has its own vertical scale, because the levels differ by more than an order of magnitude and the shape of each curve is the point. Isomap has an interior optimum that moves to smaller neighbourhoods as the sheet folds; every neighbour method is still improving at the largest size swept.
 </p>
 </div>
@@ -463,7 +462,7 @@ t-SNE run is of what t-SNE does.</p>
 <h2>
 <span class="header-section-number">6.6</span> Diagnostics<a aria-label="anchor" class="anchor" href="#nbr-diagnostics"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="two-conventions-and-which-claim-needs-which" number="6.6.1">
+<nav aria-label="Article view"><a href="read-neighbor-nbr-diagnostics.html#nbr-diagnostics">Open as an article</a></nav><div class="section level3" id="two-conventions-and-which-claim-needs-which" number="6.6.1">
 <h3>
 <span class="header-section-number">6.6.1</span> Two conventions, and which claim needs which<a aria-label="anchor" class="anchor" href="#two-conventions-and-which-claim-needs-which"><i class="fas fa-link"></i></a>
 </h3>
@@ -491,7 +490,7 @@ figures is one of the two chart-referenced ones.</p>
 <span><span class="va">ts</span> <span class="op">&lt;-</span> <span class="va">rx</span><span class="op">[</span><span class="va">rx</span><span class="op">$</span><span class="va">method</span> <span class="op">==</span> <span class="st">"tsne"</span>, <span class="op">]</span></span></code></pre></div>
 <div class="figure" style="text-align: center">
 <span id="fig:nbr-fig-rnx" style="display:block;"></span>
-<img alt="A line chart with a logarithmic horizontal axis for neighbourhood size K from 2 to 400 and a vertical axis for corrected rank preservation from about 0.6 to 1. The dashed PCA curve is the highest across the whole range and is nearly flat. The dashed Isomap curve starts below LLE at the smallest K, crosses above it early, and rises to the top by the right-hand end. Four solid curves sit below: LLE is nearly flat and highest of them; t-SNE starts close to LLE at small K and falls steadily to the lowest position at K equals 400; Laplacian eigenmaps and UMAP start lowest and rise together. Each curve is labelled at its right-hand end." src="06-neighbor-embeddings_files/figure-html/nbr-fig-rnx-1.png" width="90%"/><p class="caption">
+<img alt="A line chart with a logarithmic horizontal axis for neighbourhood size K from 2 to 400 and a vertical axis for corrected rank preservation from about 0.6 to 1. The dashed PCA curve is the highest across the whole range and is nearly flat. The dashed Isomap curve starts below LLE at the smallest K, crosses above it early, and rises to the top by the right-hand end. Four solid curves sit below: LLE is nearly flat and highest of them; t-SNE starts close to LLE at small K and falls steadily to the lowest position at K equals 400; Laplacian eigenmaps and UMAP start lowest and rise together. Each curve is labelled at its right-hand end." src="06-neighbor-embeddings_files/figure-html/nbr-fig-rnx-1.png" width="90%"><p class="caption">
 Figure 6.5: Rank preservation against the chart across every neighbourhood size, on one sample. The two methods that consume distance or geodesics are drawn dashed. No neighbour method reaches PCA at any neighbourhood size, and t-SNE is the only curve that falls as the neighbourhood grows.
 </p>
 </div>
@@ -595,7 +594,7 @@ name, and only for t-SNE and UMAP does it mean what the phrase suggests.</p>
 <h2>
 <span class="header-section-number">6.7</span> Where it fails<a aria-label="anchor" class="anchor" href="#nbr-limits"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="preserve.seed-and-a-correction-to-the-correction" number="6.7.1">
+<nav aria-label="Article view"><a href="read-neighbor-nbr-limits.html#nbr-limits">Open as an article</a></nav><div class="section level3" id="preserve.seed-and-a-correction-to-the-correction" number="6.7.1">
 <h3>
 <span class="header-section-number">6.7.1</span> <code>preserve.seed</code>, and a correction to the correction<a aria-label="anchor" class="anchor" href="#preserve.seed-and-a-correction-to-the-correction"><i class="fas fa-link"></i></a>
 </h3>
@@ -827,7 +826,7 @@ necessary and not sufficient.</p>
 <!-- verified-downloads:start -->
 
 <!-- verified-downloads:end -->
-</main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+<nav aria-label="Publication information" class="publication-links"><p><a href="https://r-heller.github.io/folding-in-r/impressum.html">Book imprint</a> · <a href="https://r-heller.github.io/website/impressum/">Legal notice (German)</a> · <a href="https://r-heller.github.io/website/privacy/">Privacy policy</a> · <a href="https://r-heller.github.io/folding-in-r/impressum.html#vg-wort">VG WORT and privacy</a></p></nav></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
 <nav aria-label="On this page" data-toggle="toc" id="toc"><h2>On this page</h2>
 <ul class="nav navbar-nav">
 <li><a class="nav-link" href="#neighbor"><span class="header-section-number">6</span> Neighbour embeddings</a></li>
@@ -872,7 +871,7 @@ necessary and not sufficient.</p>
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Folding in R</strong>: Origami, Manifolds, and Dimension Reduction" was written by R. Heller. It was last built on 2026-12-09.</p>
+<p>"<strong>Folding in R</strong>: Origami, Manifolds, and Dimension Reduction" was written by R. Heller. It was last built on 2026-12-18.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

@@ -1,0 +1,257 @@
+[
+  {
+    "path": "read-benchmarks-bench-question.html",
+    "chapter": "benchmarks.html",
+    "title": "Building crease-pattern manifolds — What this chapter answers"
+  },
+  {
+    "path": "read-benchmarks-bench-core.html",
+    "chapter": "benchmarks.html",
+    "title": "Building crease-pattern manifolds — Constructions that keep the answer key"
+  },
+  {
+    "path": "read-benchmarks-products-raising-intrinsic-dimension-without-losing-truth.html",
+    "chapter": "benchmarks.html",
+    "title": "Building crease-pattern manifolds — Products: raising intrinsic dimension without losing truth"
+  },
+  {
+    "path": "read-benchmarks-bench-results.html",
+    "chapter": "benchmarks.html",
+    "title": "Building crease-pattern manifolds — Results"
+  },
+  {
+    "path": "read-benchmarks-bench-diagnostics.html",
+    "chapter": "benchmarks.html",
+    "title": "Building crease-pattern manifolds — Diagnostics"
+  },
+  {
+    "path": "read-benchmarks-bench-reproduce.html",
+    "chapter": "benchmarks.html",
+    "title": "Building crease-pattern manifolds — Reproduce this"
+  },
+  {
+    "path": "read-comparison-comp-question.html",
+    "chapter": "comparison.html",
+    "title": "Crease patterns vs. the Swiss roll — What this chapter answers"
+  },
+  {
+    "path": "read-comparison-comp-core.html",
+    "chapter": "comparison.html",
+    "title": "Crease patterns vs. the Swiss roll — Difficulty has two axes, not one"
+  },
+  {
+    "path": "read-comparison-comp-results.html",
+    "chapter": "comparison.html",
+    "title": "Crease patterns vs. the Swiss roll — Results"
+  },
+  {
+    "path": "read-comparison-comp-diagnostics.html",
+    "chapter": "comparison.html",
+    "title": "Crease patterns vs. the Swiss roll — Diagnostics"
+  },
+  {
+    "path": "read-evaluation-eval-question.html",
+    "chapter": "evaluation.html",
+    "title": "Ground truth and the evaluators — What “correct” means here"
+  },
+  {
+    "path": "read-evaluation-eval-background.html",
+    "chapter": "evaluation.html",
+    "title": "Ground truth and the evaluators — The headline metric: normalised Procrustes RMSE"
+  },
+  {
+    "path": "read-evaluation-the-four-metrics-under-audit.html",
+    "chapter": "evaluation.html",
+    "title": "Ground truth and the evaluators — The four metrics under audit"
+  },
+  {
+    "path": "read-evaluation-eval-core.html",
+    "chapter": "evaluation.html",
+    "title": "Ground truth and the evaluators — The known-answer test"
+  },
+  {
+    "path": "read-evaluation-eval-results.html",
+    "chapter": "evaluation.html",
+    "title": "Ground truth and the evaluators — How optimistic, and in what units"
+  },
+  {
+    "path": "read-evaluation-eval-diagnostics.html",
+    "chapter": "evaluation.html",
+    "title": "Ground truth and the evaluators — Diagnostics"
+  },
+  {
+    "path": "read-evaluation-eval-limits.html",
+    "chapter": "evaluation.html",
+    "title": "Ground truth and the evaluators — Where it fails"
+  },
+  {
+    "path": "read-folding-geometry-geom-question.html",
+    "chapter": "folding-geometry.html",
+    "title": "The geometry of folding — What this chapter answers"
+  },
+  {
+    "path": "read-folding-geometry-two-kinds-of-isometry.html",
+    "chapter": "folding-geometry.html",
+    "title": "The geometry of folding — Two kinds of isometry"
+  },
+  {
+    "path": "read-folding-geometry-geom-core.html",
+    "chapter": "folding-geometry.html",
+    "title": "The geometry of folding — The isometry, in five steps"
+  },
+  {
+    "path": "read-folding-geometry-four-what-folding-does-to-distance-through-space.html",
+    "chapter": "folding-geometry.html",
+    "title": "The geometry of folding — Four: what folding does to distance through space"
+  },
+  {
+    "path": "read-folding-geometry-geom-diagnostics.html",
+    "chapter": "folding-geometry.html",
+    "title": "The geometry of folding — Diagnostics"
+  },
+  {
+    "path": "read-folding-geometry-geom-limits.html",
+    "chapter": "folding-geometry.html",
+    "title": "The geometry of folding — Where it fails"
+  },
+  {
+    "path": "read-generative-gen-question.html",
+    "chapter": "generative.html",
+    "title": "Folding as a generative model — What this chapter answers"
+  },
+  {
+    "path": "read-generative-gen-core.html",
+    "chapter": "generative.html",
+    "title": "Folding as a generative model — The Miura-ori in four scalars"
+  },
+  {
+    "path": "read-generative-gen-sampling.html",
+    "chapter": "generative.html",
+    "title": "Folding as a generative model — Sampling and noise"
+  },
+  {
+    "path": "read-generative-gen-results.html",
+    "chapter": "generative.html",
+    "title": "Folding as a generative model — Results: what theta does"
+  },
+  {
+    "path": "read-generative-gen-diagnostics.html",
+    "chapter": "generative.html",
+    "title": "Folding as a generative model — Diagnostics"
+  },
+  {
+    "path": "read-geodesic-geo-question.html",
+    "chapter": "geodesic.html",
+    "title": "Geodesic methods — What this chapter answers"
+  },
+  {
+    "path": "read-geodesic-geo-core.html",
+    "chapter": "geodesic.html",
+    "title": "Geodesic methods — The geodesic you do not have to estimate"
+  },
+  {
+    "path": "read-geodesic-geo-bridge.html",
+    "chapter": "geodesic.html",
+    "title": "Geodesic methods — When does the graph bridge?"
+  },
+  {
+    "path": "read-geodesic-geo-diagnostics.html",
+    "chapter": "geodesic.html",
+    "title": "Geodesic methods — Diagnostics"
+  },
+  {
+    "path": "read-geodesic-geo-limits.html",
+    "chapter": "geodesic.html",
+    "title": "Geodesic methods — Where it fails"
+  },
+  {
+    "path": "read-intro-intro-question.html",
+    "chapter": "intro.html",
+    "title": "Introduction — What this chapter answers"
+  },
+  {
+    "path": "read-intro-intro-core.html",
+    "chapter": "intro.html",
+    "title": "Introduction — The answer key"
+  },
+  {
+    "path": "read-intro-intro-limits.html",
+    "chapter": "intro.html",
+    "title": "Introduction — What is claimed, and what is not"
+  },
+  {
+    "path": "read-intro-intro-roadmap.html",
+    "chapter": "intro.html",
+    "title": "Introduction — How the book is organised"
+  },
+  {
+    "path": "read-linear-lin-question.html",
+    "chapter": "linear.html",
+    "title": "Linear projections and where they break — What this chapter answers"
+  },
+  {
+    "path": "read-linear-lin-core.html",
+    "chapter": "linear.html",
+    "title": "Linear projections and where they break — A shadow, and two names for it"
+  },
+  {
+    "path": "read-linear-lin-results.html",
+    "chapter": "linear.html",
+    "title": "Linear projections and where they break — Results"
+  },
+  {
+    "path": "read-linear-lin-limits.html",
+    "chapter": "linear.html",
+    "title": "Linear projections and where they break — Where it fails"
+  },
+  {
+    "path": "read-neighbor-nbr-question.html",
+    "chapter": "neighbor.html",
+    "title": "Neighbour embeddings — What this chapter answers"
+  },
+  {
+    "path": "read-neighbor-nbr-core.html",
+    "chapter": "neighbor.html",
+    "title": "Neighbour embeddings — What the methods produce, and what it costs"
+  },
+  {
+    "path": "read-neighbor-nbr-results.html",
+    "chapter": "neighbor.html",
+    "title": "Neighbour embeddings — Results"
+  },
+  {
+    "path": "read-neighbor-nbr-diagnostics.html",
+    "chapter": "neighbor.html",
+    "title": "Neighbour embeddings — Diagnostics"
+  },
+  {
+    "path": "read-neighbor-nbr-limits.html",
+    "chapter": "neighbor.html",
+    "title": "Neighbour embeddings — Where it fails"
+  },
+  {
+    "path": "read-results-results-question.html",
+    "chapter": "results.html",
+    "title": "Benchmark results — What this chapter answers"
+  },
+  {
+    "path": "read-results-results-core.html",
+    "chapter": "results.html",
+    "title": "Benchmark results — Where the benchmark has resolving power"
+  },
+  {
+    "path": "read-results-results-results.html",
+    "chapter": "results.html",
+    "title": "Benchmark results — Results"
+  },
+  {
+    "path": "read-results-results-diagnostics.html",
+    "chapter": "results.html",
+    "title": "Benchmark results — Diagnostics"
+  },
+  {
+    "path": "read-results-results-rule.html",
+    "chapter": "results.html",
+    "title": "Benchmark results — The pre-registered selection rule"
+  }
+]

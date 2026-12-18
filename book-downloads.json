@@ -1,4 +1,22 @@
 {
+  "links": [
+    [
+      "Book imprint",
+      "https://r-heller.github.io/folding-in-r/impressum.html"
+    ],
+    [
+      "Legal notice (German)",
+      "https://r-heller.github.io/website/impressum/"
+    ],
+    [
+      "Privacy policy",
+      "https://r-heller.github.io/website/privacy/"
+    ],
+    [
+      "VG WORT and privacy",
+      "https://r-heller.github.io/folding-in-r/impressum.html#vg-wort"
+    ]
+  ],
   "book": "folding-in-r",
   "title": "Folding in R",
   "site": "https://r-heller.github.io/folding-in-r/",

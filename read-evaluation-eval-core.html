@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+<title>Ground truth and the evaluators — The known-answer test | Folding in R</title>
+<meta content="R. Heller" name="author">
+<meta content="The design is one sentence. Hand each evaluator the exact chart as though it were a submission, alongside a two-component PCA of the folded cloud, and record which one it prefers." name="description">
+<meta content="bookdown 0.47 with bs4_book()" name="generator">
+<meta content="Ground truth and the evaluators — The known-answer test | Folding in R" property="og:title">
+<meta content="book" property="og:type">
+<meta content="https://r-heller.github.io/folding-in-r/read-evaluation-eval-core.html" property="og:url">
+<meta content="https://r-heller.github.io/folding-in-r/images/cover.png" property="og:image">
+<meta content="The design is one sentence. Hand each evaluator the exact chart as though it were a submission, alongside a two-component PCA of the folded cloud, and record which one it prefers." property="og:description">
+<meta content="summary" name="twitter:card">
+<meta content="Ground truth and the evaluators — The known-answer test | Folding in R" name="twitter:title">
+<meta content="The design is one sentence. Hand each evaluator the exact chart as though it were a submission, alongside a two-component PCA of the folded cloud, and record which one it prefers." name="twitter:description">
+<meta content="https://r-heller.github.io/folding-in-r/images/cover.png" name="twitter:image">
+<!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script crossorigin="anonymous" src="https://kit.fontawesome.com/6ecbd6c532.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><link href="libs/Inter-0.4.10/font.css" rel="stylesheet">
+<link href="libs/JetBrains_Mono-0.4.10/font.css" rel="stylesheet">
+<script src="libs/bs3compat-0.11.0/transition.js"></script><script src="libs/bs3compat-0.11.0/tabs.js"></script><script src="libs/bs3compat-0.11.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="style/font-awesome.min.css" rel="stylesheet">
+<script data-domain="r-heller.github.io/folding-in-r" defer src="https://analytics.hellebo.de/js/script.file-downloads.outbound-links.js"></script><script crossorigin="anonymous" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js"></script><script crossorigin="anonymous" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js"></script><!-- CSS --><style type="text/css">
+    
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  </style>
+<style type="text/css">
+    /* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+        }
+    .hanging div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }
+  </style>
+<link href="style/style.css" rel="stylesheet">
+<style id="unified-book-download-style">
+.book-downloads--unified {display:flex!important;flex-wrap:wrap;gap:12px 24px;margin:16px 0 24px!important;padding:14px 16px!important;border:1px solid #a8adb4;border-radius:8px;background:transparent;color:inherit;font-family:system-ui,sans-serif;font-size:14px;line-height:1.4;box-sizing:border-box;max-width:100%;}
+.book-downloads--unified .book-download-group {display:flex;align-items:center;flex-wrap:wrap;gap:8px;}
+.book-downloads--unified .book-download-label {font-weight:600;margin-right:4px;}
+.book-downloads--unified a {display:inline-flex;align-items:center;gap:5px;padding:6px 9px;border:1px solid currentColor;border-radius:5px;text-decoration:none!important;font-weight:600;color:inherit;}
+.book-downloads--unified a:hover {background:rgba(127,127,127,.14);}
+.book-downloads--unified a:focus-visible {outline:3px solid #2684d9;outline-offset:3px;}
+.book-downloads--unified svg {height:20px;width:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+.book-downloads:not(.book-downloads--unified),.book-download-footer,.sidebar-downloads {display:none!important;}
+@media(max-width:500px){.book-downloads--unified{gap:12px;padding:12px!important;}.book-downloads--unified .book-download-group{width:100%;}.book-downloads--unified .book-download-label{min-width:92px;}}
+@media print{.book-downloads--unified{display:none!important;}}
+</style><link rel="canonical" href="https://r-heller.github.io/folding-in-r/read-evaluation-eval-core.html"></head>
+<body data-spy="scroll" data-target="#toc">
+<div class="container-fluid">
+<div class="row">
+<header class="col-sm-12 col-lg-3 sidebar sidebar-book"><a class="sr-only sr-only-focusable" href="#content">Skip to main content</a>
+<div class="d-flex align-items-start justify-content-between">
+<h1>
+<a href="index.html" title="Origami, Manifolds, and Dimension Reduction">Folding in R</a>:
+        <small class="text-muted">Origami, Manifolds, and Dimension Reduction</small>
+</h1>
+<button aria-controls="main-nav" aria-expanded="true" class="btn btn-outline-primary d-lg-none ml-2 mt-1" data-target="#main-nav" data-toggle="collapse" type="button"><i class="fas fa-bars"></i><span class="sr-only">Show table of contents</span></button>
+</div>
+<div class="collapse-lg" id="main-nav">
+<form role="search">
+<input aria-label="Search" class="form-control" id="search" placeholder="Search" type="search">
+</form>
+<nav aria-label="Table of contents"><h2>Table of contents</h2>
+<ul class="book-toc list-unstyled">
+<li><a class="" href="index.html">Preface</a></li>
+<li><a class="" href="impressum.html">Impressum</a></li>
+<li><a class="" href="acknowledgments.html">Acknowledgments</a></li>
+<li><a class="" href="how-to-use-this-book.html">How to use this book</a></li>
+<li class="book-part">Folding</li>
+<li><a class="" href="intro.html"><span class="header-section-number">1</span> Introduction</a></li>
+<li><a class="" href="folding-geometry.html"><span class="header-section-number">2</span> The geometry of folding</a></li>
+<li><a class="" href="generative.html"><span class="header-section-number">3</span> Folding as a generative model</a></li>
+<li class="book-part">Methods under test</li>
+<li><a class="" href="linear.html"><span class="header-section-number">4</span> Linear projections and where they break</a></li>
+<li><a class="" href="geodesic.html"><span class="header-section-number">5</span> Geodesic methods</a></li>
+<li><a class="" href="neighbor.html"><span class="header-section-number">6</span> Neighbour embeddings</a></li>
+<li><a class="" href="autoencoders.html"><span class="header-section-number">7</span> Learned folds</a></li>
+<li class="book-part">The benchmark</li>
+<li><a class="" href="benchmarks.html"><span class="header-section-number">8</span> Building crease-pattern manifolds</a></li>
+<li><a class="active" href="evaluation.html"><span class="header-section-number">9</span> Ground truth and the evaluators</a></li>
+<li><a class="" href="results.html"><span class="header-section-number">10</span> Benchmark results</a></li>
+<li><a class="" href="comparison.html"><span class="header-section-number">11</span> Crease patterns vs. the Swiss roll</a></li>
+<li class="book-part">Application</li>
+<li><a class="" href="application.html"><span class="header-section-number">12</span> From benchmark to decision</a></li>
+<li class="book-part">Reference material</li>
+<li><a class="" href="notation.html"><span class="header-section-number">A</span> Notation</a></li>
+<li><a class="" href="datasets.html"><span class="header-section-number">B</span> Datasets and codebook</a></li>
+<li><a class="" href="glossary.html">Glossary</a></li>
+<li><a class="" href="colophon.html">Colophon</a></li>
+<li><a class="" href="about-the-author.html">About the author</a></li>
+<li><a class="" href="citing.html">Citing this book</a></li>
+<li><a class="" href="references.html">References</a></li>
+</ul>
+<div class="book-extra">
+<p><a href="https://github.com/r-heller/folding-in-r" id="book-repo">View book source <i class="fab fa-github"></i></a></p>
+</div>
+</nav>
+</div>
+</header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><img src="https://vg09.met.vgwort.de/na/20eead7dd10149f7a92f107a99096569" width="1" height="1" alt="" loading="eager" referrerpolicy="no-referrer-when-downgrade"><div class="section level1" id="evaluation" number="9">
+<h1>Ground truth and the evaluators — The known-answer test</h1><nav aria-label="Book and chapter downloads" class="book-downloads book-downloads--unified"><div class="book-download-group"><span class="book-download-label">Entire book</span><a aria-label="Download entire book as PDF" download="" href="folding-in-r.pdf" title="Download entire book as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download entire book as EPUB" download="" href="folding-in-r.epub" title="Download entire book as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div><div class="book-download-group"><span class="book-download-label">This chapter</span><a aria-label="Download this chapter as PDF" download="" href="downloads/chapters/evaluation.pdf" title="Download this chapter as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download this chapter as EPUB" download="" href="downloads/chapters/evaluation.epub" title="Download this chapter as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div></nav>
+<nav aria-label="Article navigation"><a href="evaluation.html">9 Ground truth and the evaluators</a> · <a href="read-evaluation-the-four-metrics-under-audit.html">Previous article</a> · <a href="read-evaluation-eval-results.html">Next article</a></nav><!-- page-provenance:start -->
+<div class="page-provenance">
+<p><em>R. Heller · Date: 2026-07-29 · Last changed: 2026-09-07</em></p>
+</div>
+<!-- page-provenance:end -->
+<div data-editorial-body="" class="article-reading"><div class="section level2" id="eval-core" number="9.4">
+<h2>
+<span class="header-section-number">9.4</span> The known-answer test<a aria-label="anchor" class="anchor" href="#eval-core"><i class="fas fa-link"></i></a>
+</h2>
+<p>The design is one sentence. Hand each evaluator the exact chart as though it
+were a submission, alongside a two-component PCA of the folded cloud, and record
+which one it prefers.</p>
+<p>PCA is the sharp choice of wrong answer rather than a straw man. It is the wrong
+chart — it flattens the corrugation instead of unfolding it — and it is
+simultaneously the least-squares-optimal <em>linear</em> reproduction of the ambient
+configuration it was given <span class="citation">(<a href="references.html#ref-pearson1901lines">17</a>)</span>. An evaluator that scores
+reproduction of ambient distance is being handed the best available competitor
+at exactly the thing it measures.</p>
+<div class="figure" style="text-align: center">
+<span id="fig:eval-fig-candidates" style="display:block;"></span>
+<img alt="Three scatter panels of 800 points each. Panel A is the exact chart: an evenly filled rectangle with a smooth left-to-right colour ramp and four level-set paths running nearly straight down it. Panel B is the two-component PCA at the chapter's working fold angle: the same rectangle, its points gathered into faint vertical bands and its level sets kinked. Panel C is the same PCA at the last fold angle of the sweep: the points are now gathered into pronounced stripes with visible gaps between them, and the level sets are strongly zigzagged. The three subtitles give scores of about zero, one tenth and one fifth." src="09-ground-truth-evaluation_files/figure-html/eval-fig-candidates-1.png" width="90%"><p class="caption">
+Figure 9.2: The candidates, Procrustes-aligned to the same answer key and scored against it. Point colour is the first chart coordinate and the grey paths are its level sets, which the exact chart draws as straight nested lines and a wrong chart does not. The wrongness is a function of the fold angle, which is why the audit sweeps it rather than fixing it.
+</p>
+</div>
+<p>Figure <a href="evaluation.html#fig:eval-fig-candidates">9.2</a> is the comparison the audit runs at every
+cell. The exact chart scores 1.7e-16. PCA scores
+0.108 at the fold angle used throughout this chapter
+and 0.21 at the last angle of the sweep, and the level sets it
+draws are kinked where the creases ran. An <strong>inversion</strong> is an evaluator ranking
+panel A below panel B or C.</p>
+<p>Panel B is worth pausing on, because it is the reason this is a hard test rather
+than an easy one. At a moderate fold a Miura is still close to planar, so its
+principal-component projection is not a grotesque failure — it is a mildly wrong
+answer that looks reasonable. An evaluator that cannot separate panel A from
+panel B is failing at a discrimination that matters, not at a trick.</p>
+<div class="figure" style="text-align: center">
+<span id="fig:eval-fig-inversion" style="display:block;"></span>
+<img alt="Four line panels, one per metric, sharing a vertical axis from zero to one labelled share of seeds inverted, against the folding parameter theta from zero to one. In the trustworthiness, kNN preservation and Q_NX panels almost every curve lies flat along zero, apart from a small bump near theta of 0.05 and, for the largest neighbourhood size, a low ragged band around one fifth that jumps to near one at the far right. The continuity panel is different: four sigmoid curves rise from zero to one, the largest neighbourhood size rising first at about theta 0.2 and the smallest last at about theta 0.9." src="09-ground-truth-evaluation_files/figure-html/eval-fig-inversion-1.png" width="90%"><p class="caption">
+Figure 9.3: Inversion rate against the folding parameter: the share of seeds in which the evaluator ranks the exact chart below a two-component PCA of the same cloud. Ambient reference, n = 800. Neighbourhood size is encoded by colour and line style together. The panels do not pool over sample size, because the two sample sizes are two different phenomena.
+</p>
+</div>
+<p>Figure <a href="evaluation.html#fig:eval-fig-inversion">9.3</a> is the result at the larger sample size,
+and it is four different pictures rather than one. Continuity inverts on a
+clean sigmoid whose location slides left as <span class="math inline">\(k\)</span> grows. Trustworthiness, kNN
+preservation and <span class="math inline">\(Q_{NX}\)</span> mostly do not invert at all: they rank the exact
+chart first almost everywhere, with a bump near <span class="math inline">\(\theta\)</span> = 0.05 where the
+two candidates are barely distinguishable, and a low ragged band at the largest
+<span class="math inline">\(k\)</span> that only becomes a majority in the last cell of the sweep.</p>
+<div class="sourceCode" id="cb65"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">inv</span> <span class="op">&lt;-</span> <span class="va">audit</span><span class="op">$</span><span class="va">inversions</span></span>
+<span><span class="va">flat_inversions</span>  <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">inv</span><span class="op">$</span><span class="va">inverted</span><span class="op">[</span><span class="va">inv</span><span class="op">$</span><span class="va">theta</span> <span class="op">==</span> <span class="fl">0</span><span class="op">]</span><span class="op">)</span></span>
+<span><span class="va">chart_inversions</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">inv</span><span class="op">$</span><span class="va">inverted</span><span class="op">[</span><span class="va">inv</span><span class="op">$</span><span class="va">reference</span> <span class="op">==</span> <span class="st">"chart"</span><span class="op">]</span><span class="op">)</span></span>
+<span><span class="va">chart_rows</span>       <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">inv</span><span class="op">$</span><span class="va">reference</span> <span class="op">==</span> <span class="st">"chart"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">sc</span> <span class="op">&lt;-</span> <span class="va">audit</span><span class="op">$</span><span class="va">scores</span></span>
+<span><span class="va">chart_truth</span> <span class="op">&lt;-</span> <span class="va">sc</span><span class="op">[</span><span class="va">sc</span><span class="op">$</span><span class="va">reference</span> <span class="op">==</span> <span class="st">"chart"</span> <span class="op">&amp;</span> <span class="va">sc</span><span class="op">$</span><span class="va">candidate</span> <span class="op">==</span> <span class="st">"truth"</span>, <span class="op">]</span></span>
+<span><span class="va">truth_exact</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/all.html">all</a></span><span class="op">(</span><span class="va">chart_truth</span><span class="op">$</span><span class="va">trust</span> <span class="op">==</span> <span class="fl">1</span> <span class="op">&amp;</span> <span class="va">chart_truth</span><span class="op">$</span><span class="va">cont</span> <span class="op">==</span> <span class="fl">1</span> <span class="op">&amp;</span></span>
+<span>                     <span class="va">chart_truth</span><span class="op">$</span><span class="va">knn</span> <span class="op">==</span> <span class="fl">1</span> <span class="op">&amp;</span> <span class="va">chart_truth</span><span class="op">$</span><span class="va">qnx</span> <span class="op">==</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div>
+<p>Two controls make this a mechanism rather than a rate, and both come out clean.</p>
+<p>At <span class="math inline">\(\theta\)</span> = 0 the inversion count over the whole artefact is
+0. A flat sheet contracts nothing, ambient distance <em>is</em>
+chart distance, and there is nothing to invert — which is the prediction
+Chapter <a href="folding-geometry.html#folding-geometry">2</a>’s contraction result makes, evaluated at the one
+point where the contraction vanishes.</p>
+<p>Against the chart reference the count is 0 in
+12800 rows. Not rare: never. And the reason is arithmetic rather than
+luck — handed the chart as its reference, every metric scores the chart as a
+candidate at exactly one, which is checked here rather than asserted
+(<code>truth_exact</code> is TRUE). No candidate can beat a perfect score, so
+no inversion is available.</p>
+<p>The inversion is therefore not a property of the metric. It is a property of the
+pair (metric, reference geometry), and the reference is doing most of the work.</p>
+<p>An inversion is also not a <em>bug</em>. It is the evaluator answering the question it
+was actually asked. An ambient-referenced metric measures reproduction of
+ambient distance; folding contracts ambient distance strictly; so the exact
+unfolding reproduces ambient distance badly by construction, and something that
+was fitted to reproduce it does better. That much is Chapter
+<a href="folding-geometry.html#folding-geometry">2</a>’s stress proposition and needed no experiment.</p>
+<p>What did need one is that a <em>rank</em> metric inverts at all. Rank metrics are
+invariant to any monotone transformation of distances, and the argument that
+they should therefore be safe here is the argument this chapter was budgeted to
+test. It fails on a detail: folding is not a monotone map on ambient distance.
+The contraction factor is <span class="math inline">\(\sin(\rho/2)\)</span> <em>per crease crossed</em>, so a pair
+straddling a fold contracts while a pair of the same chart distance inside one
+facet does not, and their order swaps. Neighbour identity therefore changes,
+and the amount it changes is measurable.</p>
+<div class="sourceCode" id="cb66"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">rk</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">D</span><span class="op">)</span> <span class="op">{</span> <span class="fu"><a href="https://rdrr.io/r/base/diag.html">diag</a></span><span class="op">(</span><span class="va">D</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="op">-</span><span class="cn">Inf</span></span>
+<span>                    <span class="fu"><a href="https://rdrr.io/r/base/t.html">t</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/apply.html">apply</a></span><span class="op">(</span><span class="va">D</span>, <span class="fl">1L</span>, <span class="va">rank</span>, ties.method <span class="op">=</span> <span class="st">"first"</span><span class="op">)</span><span class="op">)</span> <span class="op">-</span> <span class="fl">1L</span> <span class="op">}</span></span>
+<span><span class="va">agree</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">r1</span>, <span class="va">r2</span>, <span class="va">K</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/colSums.html">rowSums</a></span><span class="op">(</span><span class="va">r1</span> <span class="op">&gt;=</span> <span class="fl">1L</span> <span class="op">&amp;</span> <span class="va">r1</span> <span class="op">&lt;=</span> <span class="va">K</span> <span class="op">&amp;</span> <span class="va">r2</span> <span class="op">&gt;=</span> <span class="fl">1L</span> <span class="op">&amp;</span> <span class="va">r2</span> <span class="op">&lt;=</span> <span class="va">K</span><span class="op">)</span><span class="op">)</span> <span class="op">/</span> <span class="va">K</span></span>
+<span></span>
+<span><span class="va">m_flat</span>  <span class="op">&lt;-</span> <span class="fu">sample_manifold</span><span class="op">(</span><span class="va">p</span>, theta <span class="op">=</span> <span class="fl">0</span>, n <span class="op">=</span> <span class="va">N_DEFAULT</span>, seed <span class="op">=</span> <span class="va">BENCH_SEEDS</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span><span class="op">)</span></span>
+<span><span class="va">ra_flat</span> <span class="op">&lt;-</span> <span class="fu">rk</span><span class="op">(</span><span class="fu">reference_dist</span><span class="op">(</span><span class="va">m_flat</span>, <span class="st">"ambient"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">rc_flat</span> <span class="op">&lt;-</span> <span class="fu">rk</span><span class="op">(</span><span class="fu">reference_dist</span><span class="op">(</span><span class="va">m_flat</span>, <span class="st">"chart"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">ra</span> <span class="op">&lt;-</span> <span class="fu">rk</span><span class="op">(</span><span class="va">D_amb</span><span class="op">)</span>; <span class="va">rc</span> <span class="op">&lt;-</span> <span class="fu">rk</span><span class="op">(</span><span class="va">D_cha</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">moved_flat</span> <span class="op">&lt;-</span> <span class="fl">1</span> <span class="op">-</span> <span class="fu">agree</span><span class="op">(</span><span class="va">ra_flat</span>, <span class="va">rc_flat</span>, <span class="va">K_DEFAULT</span><span class="op">)</span></span>
+<span><span class="va">moved_fold</span> <span class="op">&lt;-</span> <span class="fl">1</span> <span class="op">-</span> <span class="fu">agree</span><span class="op">(</span><span class="va">ra</span>, <span class="va">rc</span>, <span class="va">K_DEFAULT</span><span class="op">)</span></span></code></pre></div>
+<p>At <span class="math inline">\(\theta\)</span> = 0 a point’s ambient neighbours and its chart neighbours are
+the same set: the share that differ is 0. At <span class="math inline">\(\theta\)</span> =
+0.8 it is 0.13. That number is the whole mechanism.
+An eighth of every neighbourhood has been rewritten by the fold, the exact chart
+is scored on reproducing the rewritten version, and it does not reproduce it —
+because it is right.</p>
+<div class="section level3" id="why-the-obvious-fix-fails" number="9.4.1">
+<h3>
+<span class="header-section-number">9.4.1</span> Why the obvious fix fails<a aria-label="anchor" class="anchor" href="#why-the-obvious-fix-fails"><i class="fas fa-link"></i></a>
+</h3>
+<p>The obvious repair is to keep the metric and replace the reference: score against
+estimated geodesics instead of ambient distance, which is what a practitioner
+who has read Isomap would reach for. It does nothing, and it cannot.</p>
+<div class="sourceCode" id="cb67"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">D_gra</span> <span class="op">&lt;-</span> <span class="fu">reference_dist</span><span class="op">(</span><span class="va">m</span>, <span class="st">"graph"</span>, k <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">max</a></span><span class="op">(</span><span class="va">prov</span><span class="op">$</span><span class="va">k</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">rg</span>    <span class="op">&lt;-</span> <span class="fu">rk</span><span class="op">(</span><span class="va">D_gra</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">Ks</span>          <span class="op">&lt;-</span> <span class="va">prov</span><span class="op">$</span><span class="va">k</span></span>
+<span><span class="va">agree_graph</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html">vapply</a></span><span class="op">(</span><span class="va">Ks</span>, <span class="kw">function</span><span class="op">(</span><span class="va">K</span><span class="op">)</span> <span class="fu">agree</span><span class="op">(</span><span class="va">ra</span>, <span class="va">rg</span>, <span class="va">K</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/numeric.html">numeric</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">agree_chart</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html">vapply</a></span><span class="op">(</span><span class="va">Ks</span>, <span class="kw">function</span><span class="op">(</span><span class="va">K</span><span class="op">)</span> <span class="fu">agree</span><span class="op">(</span><span class="va">ra</span>, <span class="va">rc</span>, <span class="va">K</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/numeric.html">numeric</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">graph_above</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/all.html">all</a></span><span class="op">(</span><span class="va">D_gra</span> <span class="op">&gt;=</span> <span class="va">D_amb</span> <span class="op">-</span> <span class="va">TOL</span><span class="op">$</span><span class="va">default</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">key</span>      <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"k"</span>, <span class="st">"theta"</span>, <span class="st">"n"</span>, <span class="st">"seed"</span>, <span class="st">"candidate"</span><span class="op">)</span></span>
+<span><span class="va">paired</span>   <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/merge.html">merge</a></span><span class="op">(</span><span class="va">sc</span><span class="op">[</span><span class="va">sc</span><span class="op">$</span><span class="va">reference</span> <span class="op">==</span> <span class="st">"ambient"</span>, <span class="op">]</span>, <span class="va">sc</span><span class="op">[</span><span class="va">sc</span><span class="op">$</span><span class="va">reference</span> <span class="op">==</span> <span class="st">"graph"</span>, <span class="op">]</span>,</span>
+<span>                  by <span class="op">=</span> <span class="va">key</span>, suffixes <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">".a"</span>, <span class="st">".g"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">gap_graph</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html">vapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/names.html">names</a></span><span class="op">(</span><span class="va">METRIC_LABEL</span><span class="op">)</span>, <span class="kw">function</span><span class="op">(</span><span class="va">v</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">max</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">abs</a></span><span class="op">(</span><span class="va">paired</span><span class="op">[[</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste0</a></span><span class="op">(</span><span class="va">v</span>, <span class="st">".a"</span><span class="op">)</span><span class="op">]</span><span class="op">]</span> <span class="op">-</span> <span class="va">paired</span><span class="op">[[</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste0</a></span><span class="op">(</span><span class="va">v</span>, <span class="st">".g"</span><span class="op">)</span><span class="op">]</span><span class="op">]</span><span class="op">)</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/numeric.html">numeric</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<p>The graph reference agrees with the ambient reference on
+1, 1, 1, 1 of the neighbour sets at
+<span class="math inline">\(k\)</span> of 5, 10, 20, 40 — that is, on all of them. The chart
+reference, over the same points, agrees on only
+0.908, 0.873, 0.865, 0.879.</p>
+<p>The identity is exact and has a one-line proof. Any path through a Euclidean
+graph is at least as long as the straight line between its endpoints, so graph
+distance is never below ambient distance (<code>graph_above</code> is TRUE);
+and the graph contains an edge to each of a point’s <span class="math inline">\(k\)</span> nearest ambient
+neighbours, whose shortest path is therefore that edge. So for every
+<span class="math inline">\(K \le k\)</span> the two geometries have the <em>same</em> <span class="math inline">\(K\)</span> nearest neighbours in the
+<em>same</em> order. A rank metric evaluated at <span class="math inline">\(K \le k\)</span> cannot see the difference.</p>
+<p>The audit says the same thing across all 19200 scored rows: the largest
+gap between an ambient-referenced and a graph-referenced score is
+0 for continuity, kNN
+preservation and <span class="math inline">\(Q_{NX}\)</span>, and 0.0022 for
+trustworthiness. Trustworthiness is the only one that moves, and that too
+follows: it is the one metric that asks for the reference rank of a point the
+<em>embedding</em> placed nearby, which can lie far outside the graph’s own <span class="math inline">\(k\)</span>.</p>
+<p>An estimated geodesic is not a different question from an ambient distance at
+the scale a rank metric looks at. Only an exact chart is, and only a benchmark
+with an answer key has one. This is a stronger statement than “graph distances
+are fragile” — the short-circuit failures of Chapter <a href="geodesic.html#geodesic">5</a>
+<span class="citation">(<a href="references.html#ref-balasubramanian2002isomap">9</a>)</span> are about the long-range structure, and the point
+here is that even a <em>perfectly</em> connected graph changes nothing locally.</p>
+</div>
+</div>
+</div></div>
+<!-- Dark / light mode toggle (replaces Harrer's emoji with a Font Awesome glyph) -->
+<div class="sticky-item">
+<button aria-label="Toggle dark mode" class="btn-circle-mode" id="mode-switch" type="button">
+<i aria-hidden="true" class="fa-solid fa-circle-half-stroke"></i>
+</button>
+</div>
+<script>
+  (function () {
+    var stored = localStorage.getItem('themeMode');
+    var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var initial = stored || (prefersDark ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', initial);
+
+    document.addEventListener('DOMContentLoaded', function () {
+      var btn = document.getElementById('mode-switch');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        var current = document.documentElement.getAttribute('data-theme');
+        var next = current === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('themeMode', next);
+      });
+    });
+  })();
+</script><!-- Left-sidebar Part dividers: add the roman numeral bs4_book leaves off --><script>
+  document.addEventListener("DOMContentLoaded", function () {
+    // bookdown 0.47 renders "# (PART)" into the bs4_book sidebar by itself, as
+    // <li class="book-part">Folding</li> — earlier versions did not, and the
+    // script inherited from methods-in-r injected its own <li> keyed on
+    // chapter filenames. Doing that now duplicates every divider. What is
+    // still missing is the numeral, so this decorates what bookdown emits
+    // rather than adding anything.
+    var parts = document.querySelectorAll(".book-toc li.book-part");
+    if (!parts.length) return;
+
+    // The appendix carries a word, not a numeral, and does not advance the
+    // count. Matched on the rendered text, which comes from the first line of
+    // part-appendix.Rmd.
+    var APPENDIX = "Reference material";
+    var ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
+    var n = 0;
+
+    parts.forEach(function (li) {
+      var title = li.textContent.trim();
+      var kicker = title === APPENDIX ? "Appendix" : "Part " + (ROMAN[n++] || "");
+
+      li.classList.add("part-header");
+      li.textContent = "";
+
+      var k = document.createElement("span");
+      k.className = "part-kicker";
+      k.textContent = kicker;
+      var t = document.createElement("span");
+      t.className = "part-title";
+      t.textContent = title;
+      li.appendChild(k);
+      li.appendChild(t);
+    });
+  });
+</script><!-- Right-panel "Downloads" section, injected above View source / Edit this page --><!-- Footer attribution --><div class="bookdown-attribution">
+  This book was built by the <a href="https://bookdown.org/"><strong>bookdown</strong></a> R package.
+</div>
+<script>
+// A pasted query can arrive before bookdown's focus-triggered index fetch ends.
+// Keep that first query pending until the index is ready.
+(function () {
+  var search = window.searchFuse;
+  if (typeof search !== 'function') return;
+  var ready;
+  window.searchFuse = async function (query, callback) {
+    if (!window.fuse) {
+      if (!ready) ready = fetch('search.json').then(function (response) {
+        if (!response.ok) throw new Error('Search index unavailable');
+        return response.json();
+      }).then(function (data) {
+        window.fuse = new Fuse(data, {
+          keys: ['heading', 'text', 'code'], ignoreLocation: true,
+          ignoreFieldNorm: true, threshold: 0.1, includeMatches: true,
+          includeScore: true
+        });
+      }).catch(function () { ready = undefined; });
+      await ready;
+    }
+    return search(query, callback);
+  };
+})();
+</script><div class="chapter-nav">
+<div class="prev"><a href="benchmarks.html"><span class="header-section-number">8</span> Building crease-pattern manifolds</a></div>
+<div class="next"><a href="results.html"><span class="header-section-number">10</span> Benchmark results</a></div>
+</div>
+<!-- verified-downloads:start -->
+
+<!-- verified-downloads:end -->
+<nav aria-label="Publication information" class="publication-links"><p><a href="https://r-heller.github.io/folding-in-r/impressum.html">Book imprint</a> · <a href="https://r-heller.github.io/website/impressum/">Legal notice (German)</a> · <a href="https://r-heller.github.io/website/privacy/">Privacy policy</a> · <a href="https://r-heller.github.io/folding-in-r/impressum.html#vg-wort">VG WORT and privacy</a></p></nav></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+<nav aria-label="On this page" data-toggle="toc" id="toc"><h2>On this page</h2>
+
+<div class="book-extra">
+<ul class="list-unstyled">
+<li><a href="https://github.com/r-heller/folding-in-r/blob/main/09-ground-truth-evaluation.Rmd" id="book-source">View source <i class="fab fa-github"></i></a></li>
+<li><a href="https://github.com/r-heller/folding-in-r/edit/main/09-ground-truth-evaluation.Rmd" id="book-edit">Edit this page <i class="fab fa-github"></i></a></li>
+</ul>
+</div>
+<ul class="nav navbar-nav"><li><a href="#eval-core" class="nav-link" data-scroll-target="#eval-core">9.4 The known-answer test</a></li><li><a href="#why-the-obvious-fix-fails" class="nav-link" data-scroll-target="#why-the-obvious-fix-fails">9.4.1 Why the obvious fix fails</a></li></ul></nav>
+</div>
+</div>
+</div> <!-- .container -->
+<footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
+<div class="col-12 col-md-6 mt-3">
+<p>"<strong>Folding in R</strong>: Origami, Manifolds, and Dimension Reduction" was written by R. Heller. It was last built on 2026-12-18.</p>
+</div>
+<div class="col-12 col-md-6 mt-3">
+<p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
+</div>
+</div></div>
+</footer><!-- dynamically load mathjax for compatibility with self-contained --><script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script><script type="text/x-mathjax-config">const popovers = document.querySelectorAll('a.footnote-ref[data-toggle="popover"]');
+for (let popover of popovers) {
+  const div = document.createElement('div');
+  div.setAttribute('style', 'position: absolute; top: 0, left:0; width:0, height:0, overflow: hidden; visibility: hidden;');
+  div.innerHTML = popover.getAttribute('data-content');
+
+  var has_math = div.querySelector("span.math");
+  if (has_math) {
+    document.body.appendChild(div);
+    MathJax.Hub.Queue(["Typeset", MathJax.Hub, div]);
+    MathJax.Hub.Queue(function() {
+      popover.setAttribute('data-content', div.innerHTML);
+      document.body.removeChild(div);
+    })
+  }
+}
+</script>
+</body>
+</html>

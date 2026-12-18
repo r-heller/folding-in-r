@@ -1,32 +1,31 @@
 <!DOCTYPE html>
-
 <html lang="en-GB">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
 <title>Chapter 1 Introduction | Folding in R</title>
-<meta content="R. Heller" name="author"/>
-<meta content="R. Heller · Date: 2026-07-29 · Last changed: 2026-09-07  Why should a crease pattern tell you anything about a gene expression matrix?  1.1 What this chapter answers It should not, and this book..." name="description"/>
-<meta content="bookdown 0.47 with bs4_book()" name="generator"/>
-<meta content="Chapter 1 Introduction | Folding in R" property="og:title"/>
-<meta content="book" property="og:type"/>
-<meta content="https://r-heller.github.io/folding-in-r/intro.html" property="og:url"/>
-<meta content="https://r-heller.github.io/folding-in-r/images/cover.png" property="og:image"/>
-<meta content="R. Heller · Date: 2026-07-29 · Last changed: 2026-09-07  Why should a crease pattern tell you anything about a gene expression matrix?  1.1 What this chapter answers It should not, and this book..." property="og:description"/>
-<meta content="summary" name="twitter:card"/>
-<meta content="Chapter 1 Introduction | Folding in R" name="twitter:title"/>
-<meta content="R. Heller · Date: 2026-07-29 · Last changed: 2026-09-07  Why should a crease pattern tell you anything about a gene expression matrix?  1.1 What this chapter answers It should not, and this book..." name="twitter:description"/>
-<meta content="https://r-heller.github.io/folding-in-r/images/cover.png" name="twitter:image"/>
-<!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script crossorigin="anonymous" src="https://kit.fontawesome.com/6ecbd6c532.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
-<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet"/>
-<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><link href="libs/Inter-0.4.10/font.css" rel="stylesheet"/>
-<link href="libs/JetBrains_Mono-0.4.10/font.css" rel="stylesheet"/>
-<script src="libs/bs3compat-0.11.0/transition.js"></script><script src="libs/bs3compat-0.11.0/tabs.js"></script><script src="libs/bs3compat-0.11.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet"/>
-<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
-<link href="style/font-awesome.min.css" rel="stylesheet"/>
-<script data-domain="r-heller.github.io/folding-in-r" defer="" src="https://analytics.hellebo.de/js/script.file-downloads.outbound-links.js"></script><script crossorigin="anonymous" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js"></script><script crossorigin="anonymous" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js"></script><!-- CSS --><style type="text/css">
+<meta content="R. Heller" name="author">
+<meta content="R. Heller · Date: 2026-07-29 · Last changed: 2026-09-07  Why should a crease pattern tell you anything about a gene expression matrix?  1.1 What this chapter answers It should not, and this book..." name="description">
+<meta content="bookdown 0.47 with bs4_book()" name="generator">
+<meta content="Chapter 1 Introduction | Folding in R" property="og:title">
+<meta content="book" property="og:type">
+<meta content="https://r-heller.github.io/folding-in-r/intro.html" property="og:url">
+<meta content="https://r-heller.github.io/folding-in-r/images/cover.png" property="og:image">
+<meta content="R. Heller · Date: 2026-07-29 · Last changed: 2026-09-07  Why should a crease pattern tell you anything about a gene expression matrix?  1.1 What this chapter answers It should not, and this book..." property="og:description">
+<meta content="summary" name="twitter:card">
+<meta content="Chapter 1 Introduction | Folding in R" name="twitter:title">
+<meta content="R. Heller · Date: 2026-07-29 · Last changed: 2026-09-07  Why should a crease pattern tell you anything about a gene expression matrix?  1.1 What this chapter answers It should not, and this book..." name="twitter:description">
+<meta content="https://r-heller.github.io/folding-in-r/images/cover.png" name="twitter:image">
+<!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script crossorigin="anonymous" src="https://kit.fontawesome.com/6ecbd6c532.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><link href="libs/Inter-0.4.10/font.css" rel="stylesheet">
+<link href="libs/JetBrains_Mono-0.4.10/font.css" rel="stylesheet">
+<script src="libs/bs3compat-0.11.0/transition.js"></script><script src="libs/bs3compat-0.11.0/tabs.js"></script><script src="libs/bs3compat-0.11.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="style/font-awesome.min.css" rel="stylesheet">
+<script data-domain="r-heller.github.io/folding-in-r" defer src="https://analytics.hellebo.de/js/script.file-downloads.outbound-links.js"></script><script crossorigin="anonymous" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js"></script><script crossorigin="anonymous" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js"></script><!-- CSS --><style type="text/css">
     
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
   </style>
@@ -52,7 +51,7 @@
       margin-left: 2em;
     }
   </style>
-<link href="style/style.css" rel="stylesheet"/>
+<link href="style/style.css" rel="stylesheet">
 <style id="unified-book-download-style">
 .book-downloads--unified {display:flex!important;flex-wrap:wrap;gap:12px 24px;margin:16px 0 24px!important;padding:14px 16px!important;border:1px solid #a8adb4;border-radius:8px;background:transparent;color:inherit;font-family:system-ui,sans-serif;font-size:14px;line-height:1.4;box-sizing:border-box;max-width:100%;}
 .book-downloads--unified .book-download-group {display:flex;align-items:center;flex-wrap:wrap;gap:8px;}
@@ -78,7 +77,7 @@
 </div>
 <div class="collapse-lg" id="main-nav">
 <form role="search">
-<input aria-label="Search" class="form-control" id="search" placeholder="Search" type="search"/>
+<input aria-label="Search" class="form-control" id="search" placeholder="Search" type="search">
 </form>
 <nav aria-label="Table of contents"><h2>Table of contents</h2>
 <ul class="book-toc list-unstyled">
@@ -120,7 +119,7 @@
 <h1>
 <span class="header-section-number">1</span> Introduction<a aria-label="anchor" class="anchor" href="#intro"><i class="fas fa-link"></i></a>
 </h1><nav aria-label="Book and chapter downloads" class="book-downloads book-downloads--unified"><div class="book-download-group"><span class="book-download-label">Entire book</span><a aria-label="Download entire book as PDF" download="" href="folding-in-r.pdf" title="Download entire book as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download entire book as EPUB" download="" href="folding-in-r.epub" title="Download entire book as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div><div class="book-download-group"><span class="book-download-label">This chapter</span><a aria-label="Download this chapter as PDF" download="" href="downloads/chapters/intro.pdf" title="Download this chapter as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download this chapter as EPUB" download="" href="downloads/chapters/intro.epub" title="Download this chapter as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div></nav>
-<!-- page-provenance:start -->
+<details class="reading-list" data-exclude-editorial="true"><summary>Read as individual articles (4)</summary><ol><li><a href="read-intro-intro-question.html">Introduction — What this chapter answers</a></li><li><a href="read-intro-intro-core.html">Introduction — The answer key</a></li><li><a href="read-intro-intro-limits.html">Introduction — What is claimed, and what is not</a></li><li><a href="read-intro-intro-roadmap.html">Introduction — How the book is organised</a></li></ol></details><!-- page-provenance:start -->
 <div class="page-provenance">
 <p><em>R. Heller · Date: 2026-07-29 · Last changed: 2026-09-07</em></p>
 </div>
@@ -130,7 +129,7 @@
 <h2>
 <span class="header-section-number">1.1</span> What this chapter answers<a aria-label="anchor" class="anchor" href="#intro-question"><i class="fas fa-link"></i></a>
 </h2>
-<p>It should not, and this book never argues that it does. A gene expression matrix
+<nav aria-label="Article view"><a href="read-intro-intro-question.html#intro-question">Open as an article</a></nav><p>It should not, and this book never argues that it does. A gene expression matrix
 is not a folded sheet of paper, and no chapter here claims a resemblance between
 them.</p>
 <p>What a crease pattern has is a property no real dataset has. Its correct
@@ -234,7 +233,7 @@ two-dimensional embedding is for.</p>
 <h2>
 <span class="header-section-number">1.3</span> The answer key<a aria-label="anchor" class="anchor" href="#intro-core"><i class="fas fa-link"></i></a>
 </h2>
-<p>The construction is one pattern family and it is not new. Miura’s report
+<nav aria-label="Article view"><a href="read-intro-intro-core.html#intro-core">Open as an article</a></nav><p>The construction is one pattern family and it is not new. Miura’s report
 describes the tessellation this book folds as “the isometric transfer of an
 infinite plane subject to biaxial shortening” <span class="citation">(<a href="references.html#ref-miura1985method">5</a>)</span>, which is the
 whole claim in the words of the person who first wrote it down. Chapter
@@ -290,7 +289,7 @@ apply to this book’s manifolds at all — not weakly, not approximately. Chapt
 <h2>
 <span class="header-section-number">1.4</span> What is claimed, and what is not<a aria-label="anchor" class="anchor" href="#intro-limits"><i class="fas fa-link"></i></a>
 </h2>
-<p><strong>Most of the methods under test never claimed what the headline metric
+<nav aria-label="Article view"><a href="read-intro-intro-limits.html#intro-limits">Open as an article</a></nav><p><strong>Most of the methods under test never claimed what the headline metric
 measures.</strong> Isomap consumes geodesic distances, and its assumption is satisfied
 exactly on a crease pattern <span class="citation">(<a href="references.html#ref-tenenbaum2000isomap">6</a>)</span>; it is the one method in Part
 II trying to do the thing a Procrustes score scores. t-SNE optimises a
@@ -381,7 +380,7 @@ support claims about pattern variety, and none are made.</p>
 <h2>
 <span class="header-section-number">1.5</span> How the book is organised<a aria-label="anchor" class="anchor" href="#intro-roadmap"><i class="fas fa-link"></i></a>
 </h2>
-<p><strong>Part I builds the object.</strong> Chapter <a href="folding-geometry.html#folding-geometry">2</a> derives the
+<nav aria-label="Article view"><a href="read-intro-intro-roadmap.html#intro-roadmap">Open as an article</a></nav><p><strong>Part I builds the object.</strong> Chapter <a href="folding-geometry.html#folding-geometry">2</a> derives the
 folding and proves what it preserves and what it destroys, including a
 proposition that an ambient-referenced stress must rank the exact unfolding
 below a two-component PCA — a theorem rather than a simulation. Chapter
@@ -532,7 +531,7 @@ goes deeper on its own subject than this one can.</p>
 <!-- verified-downloads:start -->
 
 <!-- verified-downloads:end -->
-</main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+<nav aria-label="Publication information" class="publication-links"><p><a href="https://r-heller.github.io/folding-in-r/impressum.html">Book imprint</a> · <a href="https://r-heller.github.io/website/impressum/">Legal notice (German)</a> · <a href="https://r-heller.github.io/website/privacy/">Privacy policy</a> · <a href="https://r-heller.github.io/folding-in-r/impressum.html#vg-wort">VG WORT and privacy</a></p></nav></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
 <nav aria-label="On this page" data-toggle="toc" id="toc"><h2>On this page</h2>
 <ul class="nav navbar-nav">
 <li><a class="nav-link" href="#intro"><span class="header-section-number">1</span> Introduction</a></li>
@@ -555,7 +554,7 @@ goes deeper on its own subject than this one can.</p>
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Folding in R</strong>: Origami, Manifolds, and Dimension Reduction" was written by R. Heller. It was last built on 2026-12-09.</p>
+<p>"<strong>Folding in R</strong>: Origami, Manifolds, and Dimension Reduction" was written by R. Heller. It was last built on 2026-12-18.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

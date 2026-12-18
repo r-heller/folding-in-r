@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+<title>The geometry of folding — The isometry, in five steps | Folding in R</title>
+<meta content="R. Heller" name="author">
+<meta content="The Miura-ori is a tessellation of congruent parallelograms (5). Its flat vertex \((i, j)\) sits at" name="description">
+<meta content="bookdown 0.47 with bs4_book()" name="generator">
+<meta content="The geometry of folding — The isometry, in five steps | Folding in R" property="og:title">
+<meta content="book" property="og:type">
+<meta content="https://r-heller.github.io/folding-in-r/read-folding-geometry-geom-core.html" property="og:url">
+<meta content="https://r-heller.github.io/folding-in-r/images/cover.png" property="og:image">
+<meta content="The Miura-ori is a tessellation of congruent parallelograms (5). Its flat vertex \((i, j)\) sits at" property="og:description">
+<meta content="summary" name="twitter:card">
+<meta content="The geometry of folding — The isometry, in five steps | Folding in R" name="twitter:title">
+<meta content="The Miura-ori is a tessellation of congruent parallelograms (5). Its flat vertex \((i, j)\) sits at" name="twitter:description">
+<meta content="https://r-heller.github.io/folding-in-r/images/cover.png" name="twitter:image">
+<!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script crossorigin="anonymous" src="https://kit.fontawesome.com/6ecbd6c532.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><link href="libs/Inter-0.4.10/font.css" rel="stylesheet">
+<link href="libs/JetBrains_Mono-0.4.10/font.css" rel="stylesheet">
+<script src="libs/bs3compat-0.11.0/transition.js"></script><script src="libs/bs3compat-0.11.0/tabs.js"></script><script src="libs/bs3compat-0.11.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="style/font-awesome.min.css" rel="stylesheet">
+<script data-domain="r-heller.github.io/folding-in-r" defer src="https://analytics.hellebo.de/js/script.file-downloads.outbound-links.js"></script><script crossorigin="anonymous" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js"></script><script crossorigin="anonymous" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js"></script><!-- CSS --><style type="text/css">
+    
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  </style>
+<style type="text/css">
+    /* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+        }
+    .hanging div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }
+  </style>
+<link href="style/style.css" rel="stylesheet">
+<style id="unified-book-download-style">
+.book-downloads--unified {display:flex!important;flex-wrap:wrap;gap:12px 24px;margin:16px 0 24px!important;padding:14px 16px!important;border:1px solid #a8adb4;border-radius:8px;background:transparent;color:inherit;font-family:system-ui,sans-serif;font-size:14px;line-height:1.4;box-sizing:border-box;max-width:100%;}
+.book-downloads--unified .book-download-group {display:flex;align-items:center;flex-wrap:wrap;gap:8px;}
+.book-downloads--unified .book-download-label {font-weight:600;margin-right:4px;}
+.book-downloads--unified a {display:inline-flex;align-items:center;gap:5px;padding:6px 9px;border:1px solid currentColor;border-radius:5px;text-decoration:none!important;font-weight:600;color:inherit;}
+.book-downloads--unified a:hover {background:rgba(127,127,127,.14);}
+.book-downloads--unified a:focus-visible {outline:3px solid #2684d9;outline-offset:3px;}
+.book-downloads--unified svg {height:20px;width:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+.book-downloads:not(.book-downloads--unified),.book-download-footer,.sidebar-downloads {display:none!important;}
+@media(max-width:500px){.book-downloads--unified{gap:12px;padding:12px!important;}.book-downloads--unified .book-download-group{width:100%;}.book-downloads--unified .book-download-label{min-width:92px;}}
+@media print{.book-downloads--unified{display:none!important;}}
+</style><link rel="canonical" href="https://r-heller.github.io/folding-in-r/read-folding-geometry-geom-core.html"></head>
+<body data-spy="scroll" data-target="#toc">
+<div class="container-fluid">
+<div class="row">
+<header class="col-sm-12 col-lg-3 sidebar sidebar-book"><a class="sr-only sr-only-focusable" href="#content">Skip to main content</a>
+<div class="d-flex align-items-start justify-content-between">
+<h1>
+<a href="index.html" title="Origami, Manifolds, and Dimension Reduction">Folding in R</a>:
+        <small class="text-muted">Origami, Manifolds, and Dimension Reduction</small>
+</h1>
+<button aria-controls="main-nav" aria-expanded="true" class="btn btn-outline-primary d-lg-none ml-2 mt-1" data-target="#main-nav" data-toggle="collapse" type="button"><i class="fas fa-bars"></i><span class="sr-only">Show table of contents</span></button>
+</div>
+<div class="collapse-lg" id="main-nav">
+<form role="search">
+<input aria-label="Search" class="form-control" id="search" placeholder="Search" type="search">
+</form>
+<nav aria-label="Table of contents"><h2>Table of contents</h2>
+<ul class="book-toc list-unstyled">
+<li><a class="" href="index.html">Preface</a></li>
+<li><a class="" href="impressum.html">Impressum</a></li>
+<li><a class="" href="acknowledgments.html">Acknowledgments</a></li>
+<li><a class="" href="how-to-use-this-book.html">How to use this book</a></li>
+<li class="book-part">Folding</li>
+<li><a class="" href="intro.html"><span class="header-section-number">1</span> Introduction</a></li>
+<li><a class="active" href="folding-geometry.html"><span class="header-section-number">2</span> The geometry of folding</a></li>
+<li><a class="" href="generative.html"><span class="header-section-number">3</span> Folding as a generative model</a></li>
+<li class="book-part">Methods under test</li>
+<li><a class="" href="linear.html"><span class="header-section-number">4</span> Linear projections and where they break</a></li>
+<li><a class="" href="geodesic.html"><span class="header-section-number">5</span> Geodesic methods</a></li>
+<li><a class="" href="neighbor.html"><span class="header-section-number">6</span> Neighbour embeddings</a></li>
+<li><a class="" href="autoencoders.html"><span class="header-section-number">7</span> Learned folds</a></li>
+<li class="book-part">The benchmark</li>
+<li><a class="" href="benchmarks.html"><span class="header-section-number">8</span> Building crease-pattern manifolds</a></li>
+<li><a class="" href="evaluation.html"><span class="header-section-number">9</span> Ground truth and the evaluators</a></li>
+<li><a class="" href="results.html"><span class="header-section-number">10</span> Benchmark results</a></li>
+<li><a class="" href="comparison.html"><span class="header-section-number">11</span> Crease patterns vs. the Swiss roll</a></li>
+<li class="book-part">Application</li>
+<li><a class="" href="application.html"><span class="header-section-number">12</span> From benchmark to decision</a></li>
+<li class="book-part">Reference material</li>
+<li><a class="" href="notation.html"><span class="header-section-number">A</span> Notation</a></li>
+<li><a class="" href="datasets.html"><span class="header-section-number">B</span> Datasets and codebook</a></li>
+<li><a class="" href="glossary.html">Glossary</a></li>
+<li><a class="" href="colophon.html">Colophon</a></li>
+<li><a class="" href="about-the-author.html">About the author</a></li>
+<li><a class="" href="citing.html">Citing this book</a></li>
+<li><a class="" href="references.html">References</a></li>
+</ul>
+<div class="book-extra">
+<p><a href="https://github.com/r-heller/folding-in-r" id="book-repo">View book source <i class="fab fa-github"></i></a></p>
+</div>
+</nav>
+</div>
+</header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><img src="https://vg09.met.vgwort.de/na/2118e9302f8a411c9702c3ef65265ffd" width="1" height="1" alt="" loading="eager" referrerpolicy="no-referrer-when-downgrade"><div class="section level1" id="folding-geometry" number="2">
+<h1>The geometry of folding — The isometry, in five steps</h1><nav aria-label="Book and chapter downloads" class="book-downloads book-downloads--unified"><div class="book-download-group"><span class="book-download-label">Entire book</span><a aria-label="Download entire book as PDF" download="" href="folding-in-r.pdf" title="Download entire book as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download entire book as EPUB" download="" href="folding-in-r.epub" title="Download entire book as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div><div class="book-download-group"><span class="book-download-label">This chapter</span><a aria-label="Download this chapter as PDF" download="" href="downloads/chapters/folding-geometry.pdf" title="Download this chapter as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download this chapter as EPUB" download="" href="downloads/chapters/folding-geometry.epub" title="Download this chapter as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div></nav>
+<nav aria-label="Article navigation"><a href="folding-geometry.html">2 The geometry of folding</a> · <a href="read-folding-geometry-two-kinds-of-isometry.html">Previous article</a> · <a href="read-folding-geometry-four-what-folding-does-to-distance-through-space.html">Next article</a></nav><!-- page-provenance:start -->
+<div class="page-provenance">
+<p><em>R. Heller · Date: 2026-07-29 · Last changed: 2026-08-31</em></p>
+</div>
+<!-- page-provenance:end -->
+<div data-editorial-body="" class="article-reading"><div class="section level2" id="geom-core" number="2.4">
+<h2>
+<span class="header-section-number">2.4</span> The isometry, in five steps<a aria-label="anchor" class="anchor" href="#geom-core"><i class="fas fa-link"></i></a>
+</h2>
+</div>
+<div class="section level2" id="one-the-folding-is-written-down-not-solved-for" number="2.4.1">
+<h2>
+<span class="header-section-number">2.4.1</span> One: the folding is written down, not solved for<a aria-label="anchor" class="anchor" href="#one-the-folding-is-written-down-not-solved-for"><i class="fas fa-link"></i></a>
+</h2>
+<p>The Miura-ori is a tessellation of congruent parallelograms <span class="citation">(<a href="references.html#ref-miura1985method">5</a>)</span>.
+Its flat vertex <span class="math inline">\((i, j)\)</span> sits at</p>
+<p><span class="math display">\[x = i\,a + (j \bmod 2)\, b \cos\alpha, \qquad y = j\, b \sin\alpha,\]</span></p>
+<p>where <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> are the cell side lengths and <span class="math inline">\(\alpha\)</span> its acute angle. The
+<span class="math inline">\((j \bmod 2)\)</span> term is the entire pattern: it makes the transverse crease lines
+zigzag with period two instead of running straight, which is what turns a plain
+parallelogram lattice into something that folds.</p>
+<p>The folded placement is obtained by <em>positing</em> a form and solving for the
+constants rather than by rotating facets about creases and hoping the result
+closes. Look for</p>
+<p><span class="math display">\[x = i L_x + (j \bmod 2)\, d_x, \qquad y = j L_y, \qquad z = (i \bmod 2)\, H .\]</span></p>
+<p>Two facet side vectors follow immediately, <span class="math inline">\(e_1 = (L_x, 0, \pm H)\)</span> for the
+horizontal edge of flat length <span class="math inline">\(a\)</span>, and <span class="math inline">\(e_2 = (\pm d_x, L_y, 0)\)</span> for the zigzag
+edge of flat length <span class="math inline">\(b\)</span>. Because both are shared by opposite sides, every facet
+is a parallelogram and therefore planar with no further conditions. Isometry
+then needs only the two edge lengths and the angle between them:</p>
+<p><span class="math display">\[L_x^2 + H^2 = a^2, \qquad d_x^2 + L_y^2 = b^2, \qquad L_x d_x = ab\cos\alpha .\]</span></p>
+<p>Three equations in four unknowns: a one-parameter family, which is the rigid
+folding. Writing <span class="math inline">\(L_x = a\cos\varphi\)</span> and <span class="math inline">\(H = a\sin\varphi\)</span> solves the first
+identically and leaves <span class="math inline">\(d_x = b\cos\alpha/\cos\varphi\)</span> and
+<span class="math inline">\(L_y = b\sqrt{1 - \cos^2\alpha/\cos^2\varphi}\)</span>.</p>
+<p><span class="math inline">\(L_y\)</span> is real only while <span class="math inline">\(\varphi \le \alpha\)</span>, and vanishes exactly at
+<span class="math inline">\(\varphi = \alpha\)</span>, which is the flat-folded state. So <span class="math inline">\(\varphi\)</span> runs on
+<span class="math inline">\([0, \alpha]\)</span> and the natural normalised parameter is <span class="math inline">\(\theta = \varphi/\alpha\)</span>.</p>
+<p><strong><span class="math inline">\(\theta\)</span> is a parameter, not an angle.</strong> It runs on <span class="math inline">\([0, 1]\)</span>: zero is the flat
+sheet and one is flat-folded. The dihedral angle <span class="math inline">\(\rho\)</span> at a crease is <em>derived</em>
+from it and is never a synonym for it — a distinction this project got wrong
+once and now states in three places.</p>
+</div>
+<div class="section level2" id="two-the-isometry-is-exact-not-converged" number="2.4.2">
+<h2>
+<span class="header-section-number">2.4.2</span> Two: the isometry is exact, not converged<a aria-label="anchor" class="anchor" href="#two-the-isometry-is-exact-not-converged"><i class="fas fa-link"></i></a>
+</h2>
+<p>Because the placement was derived by imposing edge lengths and facet angles, the
+isometry holds by construction rather than to a solver’s tolerance. That is a
+claim about algebra, and algebra is exactly the thing that might be wrong, so it
+is measured.</p>
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">worst_iso</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">max</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html">vapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">1</span>, by <span class="op">=</span> <span class="fl">0.05</span><span class="op">)</span>,</span>
+<span>                        <span class="kw">function</span><span class="op">(</span><span class="va">t</span><span class="op">)</span> <span class="fu">facet_isometry_error</span><span class="op">(</span><span class="va">p</span>, <span class="va">t</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/numeric.html">numeric</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<p><code>facet_isometry_error()</code> compares <strong>all pairwise distances</strong> between a facet’s
+vertices, folded against flat, not just its edges: an implementation that
+preserved every edge of a parallelogram while shearing it would pass an edge
+test and would not be a rigid folding. Over the whole <span class="math inline">\(\theta\)</span> sweep the worst
+departure on this pattern is 0, which is floating-point
+noise on a closed form rather than a tolerance anyone chose.</p>
+<div class="figure" style="text-align: center">
+<span id="fig:geom-pattern" style="display:block;"></span>
+<img alt="Two panels. The left panel is a flat Miura-ori crease pattern: a grid of congruent parallelograms whose vertical crease lines zigzag, with creases drawn in two colours and two line styles for mountain and valley. The right panel shows the same sheet folded into a corrugated surface, seen from above and to one side, with the near facets drawn over the far ones." src="02-folding-geometry_files/figure-html/geom-pattern-1.png" width="90%"><p class="caption">
+Figure 2.1: The flat crease pattern and the same sheet folded. Mountain and valley creases are distinguished by colour and by line style together, so the distinction survives greyscale printing.
+</p>
+</div>
+<p>Panel A of Figure <a href="folding-geometry.html#fig:geom-pattern">2.1</a> is the answer key. Panel B is what a
+dimension-reduction method is shown. Everything in Part III is a measurement of
+the gap between them.</p>
+<div class="figure" style="text-align: center">
+<span id="fig:geom-sweep" style="display:block;"></span>
+<img alt="Three panels showing the same Miura-ori sheet folded to increasing degrees, left to right. In the leftmost the sheet is nearly flat and wide; in the middle it is visibly corrugated; in the rightmost it has contracted to roughly half its width and the corrugations are deep. All three are drawn at the same scale." src="02-folding-geometry_files/figure-html/geom-sweep-1.png" width="90%"><p class="caption">
+Figure 2.2: One pattern at three points of its one-parameter family. The sheet contracts in both directions as it folds; the flat chart behind it does not change at all.
+</p>
+</div>
+<p>Figure <a href="folding-geometry.html#fig:geom-sweep">2.2</a> is that family at three values of <span class="math inline">\(\theta\)</span>, drawn
+at one scale. Two things are visible and both matter later. The sheet contracts
+in <strong>both</strong> directions at once, which is why fold angle is a difficulty
+parameter rather than a nuisance: it moves the ambient geometry continuously
+while leaving the chart exactly where it was. And the contraction is not
+uniform — the far end of the range does most of it, which is why the <span class="math inline">\(\theta\)</span>
+grid in Part III is even in <span class="math inline">\(\theta\)</span> and uneven in everything a method cares
+about.</p>
+<p>The derivation above is for one family. Nothing in this book requires a second,
+and two candidates for one were withdrawn on evidence rather than dropped
+quietly; Chapter <a href="benchmarks.html#benchmarks">8</a> reports both as results. What a reader should
+take from that is the standard a folding has to meet here: a closed form, an
+exact isometry, and a fold that reaches every crease family. Two of the three are
+easy.</p>
+</div>
+<div class="section level2" id="three-what-folding-does-to-distance-along-the-surface" number="2.4.3">
+<h2>
+<span class="header-section-number">2.4.3</span> Three: what folding does to distance along the surface<a aria-label="anchor" class="anchor" href="#three-what-folding-does-to-distance-along-the-surface"><i class="fas fa-link"></i></a>
+</h2>
+<p>Nothing. That is the point, and it needs no further argument once the facets are
+congruent: a path on the sheet crosses the same facets in the same places at any
+<span class="math inline">\(\theta\)</span>, so its length is the same. Geodesic distance between two sample points
+is therefore exactly the distance between their positions in the flat chart,
+subject to one caveat that is stated in <code>geom-limits</code> rather than hidden here.</p>
+</div>
+</div></div>
+<!-- Dark / light mode toggle (replaces Harrer's emoji with a Font Awesome glyph) -->
+<div class="sticky-item">
+<button aria-label="Toggle dark mode" class="btn-circle-mode" id="mode-switch" type="button">
+<i aria-hidden="true" class="fa-solid fa-circle-half-stroke"></i>
+</button>
+</div>
+<script>
+  (function () {
+    var stored = localStorage.getItem('themeMode');
+    var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var initial = stored || (prefersDark ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', initial);
+
+    document.addEventListener('DOMContentLoaded', function () {
+      var btn = document.getElementById('mode-switch');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        var current = document.documentElement.getAttribute('data-theme');
+        var next = current === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('themeMode', next);
+      });
+    });
+  })();
+</script><!-- Left-sidebar Part dividers: add the roman numeral bs4_book leaves off --><script>
+  document.addEventListener("DOMContentLoaded", function () {
+    // bookdown 0.47 renders "# (PART)" into the bs4_book sidebar by itself, as
+    // <li class="book-part">Folding</li> — earlier versions did not, and the
+    // script inherited from methods-in-r injected its own <li> keyed on
+    // chapter filenames. Doing that now duplicates every divider. What is
+    // still missing is the numeral, so this decorates what bookdown emits
+    // rather than adding anything.
+    var parts = document.querySelectorAll(".book-toc li.book-part");
+    if (!parts.length) return;
+
+    // The appendix carries a word, not a numeral, and does not advance the
+    // count. Matched on the rendered text, which comes from the first line of
+    // part-appendix.Rmd.
+    var APPENDIX = "Reference material";
+    var ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
+    var n = 0;
+
+    parts.forEach(function (li) {
+      var title = li.textContent.trim();
+      var kicker = title === APPENDIX ? "Appendix" : "Part " + (ROMAN[n++] || "");
+
+      li.classList.add("part-header");
+      li.textContent = "";
+
+      var k = document.createElement("span");
+      k.className = "part-kicker";
+      k.textContent = kicker;
+      var t = document.createElement("span");
+      t.className = "part-title";
+      t.textContent = title;
+      li.appendChild(k);
+      li.appendChild(t);
+    });
+  });
+</script><!-- Right-panel "Downloads" section, injected above View source / Edit this page --><!-- Footer attribution --><div class="bookdown-attribution">
+  This book was built by the <a href="https://bookdown.org/"><strong>bookdown</strong></a> R package.
+</div>
+<script>
+// A pasted query can arrive before bookdown's focus-triggered index fetch ends.
+// Keep that first query pending until the index is ready.
+(function () {
+  var search = window.searchFuse;
+  if (typeof search !== 'function') return;
+  var ready;
+  window.searchFuse = async function (query, callback) {
+    if (!window.fuse) {
+      if (!ready) ready = fetch('search.json').then(function (response) {
+        if (!response.ok) throw new Error('Search index unavailable');
+        return response.json();
+      }).then(function (data) {
+        window.fuse = new Fuse(data, {
+          keys: ['heading', 'text', 'code'], ignoreLocation: true,
+          ignoreFieldNorm: true, threshold: 0.1, includeMatches: true,
+          includeScore: true
+        });
+      }).catch(function () { ready = undefined; });
+      await ready;
+    }
+    return search(query, callback);
+  };
+})();
+</script><div class="chapter-nav">
+<div class="prev"><a href="intro.html"><span class="header-section-number">1</span> Introduction</a></div>
+<div class="next"><a href="generative.html"><span class="header-section-number">3</span> Folding as a generative model</a></div>
+</div>
+<!-- verified-downloads:start -->
+
+<!-- verified-downloads:end -->
+<nav aria-label="Publication information" class="publication-links"><p><a href="https://r-heller.github.io/folding-in-r/impressum.html">Book imprint</a> · <a href="https://r-heller.github.io/website/impressum/">Legal notice (German)</a> · <a href="https://r-heller.github.io/website/privacy/">Privacy policy</a> · <a href="https://r-heller.github.io/folding-in-r/impressum.html#vg-wort">VG WORT and privacy</a></p></nav></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+<nav aria-label="On this page" data-toggle="toc" id="toc"><h2>On this page</h2>
+
+<div class="book-extra">
+<ul class="list-unstyled">
+<li><a href="https://github.com/r-heller/folding-in-r/blob/main/02-folding-geometry.Rmd" id="book-source">View source <i class="fab fa-github"></i></a></li>
+<li><a href="https://github.com/r-heller/folding-in-r/edit/main/02-folding-geometry.Rmd" id="book-edit">Edit this page <i class="fab fa-github"></i></a></li>
+</ul>
+</div>
+<ul class="nav navbar-nav"><li><a href="#geom-core" class="nav-link" data-scroll-target="#geom-core">2.4 The isometry, in five steps</a></li><li><a href="#one-the-folding-is-written-down-not-solved-for" class="nav-link" data-scroll-target="#one-the-folding-is-written-down-not-solved-for">2.4.1 One: the folding is written down, not solved for</a></li><li><a href="#two-the-isometry-is-exact-not-converged" class="nav-link" data-scroll-target="#two-the-isometry-is-exact-not-converged">2.4.2 Two: the isometry is exact, not converged</a></li><li><a href="#three-what-folding-does-to-distance-along-the-surface" class="nav-link" data-scroll-target="#three-what-folding-does-to-distance-along-the-surface">2.4.3 Three: what folding does to distance along the surface</a></li></ul></nav>
+</div>
+</div>
+</div> <!-- .container -->
+<footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
+<div class="col-12 col-md-6 mt-3">
+<p>"<strong>Folding in R</strong>: Origami, Manifolds, and Dimension Reduction" was written by R. Heller. It was last built on 2026-12-18.</p>
+</div>
+<div class="col-12 col-md-6 mt-3">
+<p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
+</div>
+</div></div>
+</footer><!-- dynamically load mathjax for compatibility with self-contained --><script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script><script type="text/x-mathjax-config">const popovers = document.querySelectorAll('a.footnote-ref[data-toggle="popover"]');
+for (let popover of popovers) {
+  const div = document.createElement('div');
+  div.setAttribute('style', 'position: absolute; top: 0, left:0; width:0, height:0, overflow: hidden; visibility: hidden;');
+  div.innerHTML = popover.getAttribute('data-content');
+
+  var has_math = div.querySelector("span.math");
+  if (has_math) {
+    document.body.appendChild(div);
+    MathJax.Hub.Queue(["Typeset", MathJax.Hub, div]);
+    MathJax.Hub.Queue(function() {
+      popover.setAttribute('data-content', div.innerHTML);
+      document.body.removeChild(div);
+    })
+  }
+}
+</script>
+</body>
+</html>

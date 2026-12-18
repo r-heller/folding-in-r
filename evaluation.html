@@ -1,32 +1,31 @@
 <!DOCTYPE html>
-
 <html lang="en-GB">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
 <title>Chapter 9 Ground truth and the evaluators | Folding in R</title>
-<meta content="R. Heller" name="author"/>
-<meta content="R. Heller · Date: 2026-07-29 · Last changed: 2026-09-07  Your embedding looks good. Is it correct?  9.1 What “correct” means here Machado, Behrisch and Telea built projections that score well on..." name="description"/>
-<meta content="bookdown 0.47 with bs4_book()" name="generator"/>
-<meta content="Chapter 9 Ground truth and the evaluators | Folding in R" property="og:title"/>
-<meta content="book" property="og:type"/>
-<meta content="https://r-heller.github.io/folding-in-r/evaluation.html" property="og:url"/>
-<meta content="https://r-heller.github.io/folding-in-r/images/cover.png" property="og:image"/>
-<meta content="R. Heller · Date: 2026-07-29 · Last changed: 2026-09-07  Your embedding looks good. Is it correct?  9.1 What “correct” means here Machado, Behrisch and Telea built projections that score well on..." property="og:description"/>
-<meta content="summary" name="twitter:card"/>
-<meta content="Chapter 9 Ground truth and the evaluators | Folding in R" name="twitter:title"/>
-<meta content="R. Heller · Date: 2026-07-29 · Last changed: 2026-09-07  Your embedding looks good. Is it correct?  9.1 What “correct” means here Machado, Behrisch and Telea built projections that score well on..." name="twitter:description"/>
-<meta content="https://r-heller.github.io/folding-in-r/images/cover.png" name="twitter:image"/>
-<!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script crossorigin="anonymous" src="https://kit.fontawesome.com/6ecbd6c532.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
-<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet"/>
-<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><link href="libs/Inter-0.4.10/font.css" rel="stylesheet"/>
-<link href="libs/JetBrains_Mono-0.4.10/font.css" rel="stylesheet"/>
-<script src="libs/bs3compat-0.11.0/transition.js"></script><script src="libs/bs3compat-0.11.0/tabs.js"></script><script src="libs/bs3compat-0.11.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet"/>
-<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
-<link href="style/font-awesome.min.css" rel="stylesheet"/>
-<script data-domain="r-heller.github.io/folding-in-r" defer="" src="https://analytics.hellebo.de/js/script.file-downloads.outbound-links.js"></script><script crossorigin="anonymous" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js"></script><script crossorigin="anonymous" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js"></script><!-- CSS --><style type="text/css">
+<meta content="R. Heller" name="author">
+<meta content="R. Heller · Date: 2026-07-29 · Last changed: 2026-09-07  Your embedding looks good. Is it correct?  9.1 What “correct” means here Machado, Behrisch and Telea built projections that score well on..." name="description">
+<meta content="bookdown 0.47 with bs4_book()" name="generator">
+<meta content="Chapter 9 Ground truth and the evaluators | Folding in R" property="og:title">
+<meta content="book" property="og:type">
+<meta content="https://r-heller.github.io/folding-in-r/evaluation.html" property="og:url">
+<meta content="https://r-heller.github.io/folding-in-r/images/cover.png" property="og:image">
+<meta content="R. Heller · Date: 2026-07-29 · Last changed: 2026-09-07  Your embedding looks good. Is it correct?  9.1 What “correct” means here Machado, Behrisch and Telea built projections that score well on..." property="og:description">
+<meta content="summary" name="twitter:card">
+<meta content="Chapter 9 Ground truth and the evaluators | Folding in R" name="twitter:title">
+<meta content="R. Heller · Date: 2026-07-29 · Last changed: 2026-09-07  Your embedding looks good. Is it correct?  9.1 What “correct” means here Machado, Behrisch and Telea built projections that score well on..." name="twitter:description">
+<meta content="https://r-heller.github.io/folding-in-r/images/cover.png" name="twitter:image">
+<!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script crossorigin="anonymous" src="https://kit.fontawesome.com/6ecbd6c532.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><link href="libs/Inter-0.4.10/font.css" rel="stylesheet">
+<link href="libs/JetBrains_Mono-0.4.10/font.css" rel="stylesheet">
+<script src="libs/bs3compat-0.11.0/transition.js"></script><script src="libs/bs3compat-0.11.0/tabs.js"></script><script src="libs/bs3compat-0.11.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="style/font-awesome.min.css" rel="stylesheet">
+<script data-domain="r-heller.github.io/folding-in-r" defer src="https://analytics.hellebo.de/js/script.file-downloads.outbound-links.js"></script><script crossorigin="anonymous" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js"></script><script crossorigin="anonymous" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js"></script><!-- CSS --><style type="text/css">
     
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
   </style>
@@ -52,7 +51,7 @@
       margin-left: 2em;
     }
   </style>
-<link href="style/style.css" rel="stylesheet"/>
+<link href="style/style.css" rel="stylesheet">
 <style id="unified-book-download-style">
 .book-downloads--unified {display:flex!important;flex-wrap:wrap;gap:12px 24px;margin:16px 0 24px!important;padding:14px 16px!important;border:1px solid #a8adb4;border-radius:8px;background:transparent;color:inherit;font-family:system-ui,sans-serif;font-size:14px;line-height:1.4;box-sizing:border-box;max-width:100%;}
 .book-downloads--unified .book-download-group {display:flex;align-items:center;flex-wrap:wrap;gap:8px;}
@@ -78,7 +77,7 @@
 </div>
 <div class="collapse-lg" id="main-nav">
 <form role="search">
-<input aria-label="Search" class="form-control" id="search" placeholder="Search" type="search"/>
+<input aria-label="Search" class="form-control" id="search" placeholder="Search" type="search">
 </form>
 <nav aria-label="Table of contents"><h2>Table of contents</h2>
 <ul class="book-toc list-unstyled">
@@ -120,7 +119,7 @@
 <h1>
 <span class="header-section-number">9</span> Ground truth and the evaluators<a aria-label="anchor" class="anchor" href="#evaluation"><i class="fas fa-link"></i></a>
 </h1><nav aria-label="Book and chapter downloads" class="book-downloads book-downloads--unified"><div class="book-download-group"><span class="book-download-label">Entire book</span><a aria-label="Download entire book as PDF" download="" href="folding-in-r.pdf" title="Download entire book as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download entire book as EPUB" download="" href="folding-in-r.epub" title="Download entire book as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div><div class="book-download-group"><span class="book-download-label">This chapter</span><a aria-label="Download this chapter as PDF" download="" href="downloads/chapters/evaluation.pdf" title="Download this chapter as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download this chapter as EPUB" download="" href="downloads/chapters/evaluation.epub" title="Download this chapter as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div></nav>
-<!-- page-provenance:start -->
+<details class="reading-list" data-exclude-editorial="true"><summary>Read as individual articles (7)</summary><ol><li><a href="read-evaluation-eval-question.html">Ground truth and the evaluators — What “correct” means here</a></li><li><a href="read-evaluation-eval-background.html">Ground truth and the evaluators — The headline metric: normalised Procrustes RMSE</a></li><li><a href="read-evaluation-the-four-metrics-under-audit.html">Ground truth and the evaluators — The four metrics under audit</a></li><li><a href="read-evaluation-eval-core.html">Ground truth and the evaluators — The known-answer test</a></li><li><a href="read-evaluation-eval-results.html">Ground truth and the evaluators — How optimistic, and in what units</a></li><li><a href="read-evaluation-eval-diagnostics.html">Ground truth and the evaluators — Diagnostics</a></li><li><a href="read-evaluation-eval-limits.html">Ground truth and the evaluators — Where it fails</a></li></ol></details><!-- page-provenance:start -->
 <div class="page-provenance">
 <p><em>R. Heller · Date: 2026-07-29 · Last changed: 2026-09-07</em></p>
 </div>
@@ -130,7 +129,7 @@
 <h2>
 <span class="header-section-number">9.1</span> What “correct” means here<a aria-label="anchor" class="anchor" href="#eval-question"><i class="fas fa-link"></i></a>
 </h2>
-<p>Machado, Behrisch and Telea built projections that score well on trustworthiness
+<nav aria-label="Article view"><a href="read-evaluation-eval-question.html#eval-question">Open as an article</a></nav><p>Machado, Behrisch and Telea built projections that score well on trustworthiness
 and continuity while displaying structure the data does not have
 <span class="citation">(<a href="references.html#ref-machado2025necessary">3</a>)</span>. That is the false-<em>positive</em> direction, and it needs no
 ground truth: to show that a bad embedding scores high, it is enough to know
@@ -200,7 +199,7 @@ the point of having run the experiment rather than described it.</p>
 <h2>
 <span class="header-section-number">9.3</span> Background<a aria-label="anchor" class="anchor" href="#eval-background"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="the-headline-metric-normalised-procrustes-rmse" number="9.3.1">
+<nav aria-label="Article view"><a href="read-evaluation-eval-background.html#eval-background">Open as an article</a></nav><div class="section level3" id="the-headline-metric-normalised-procrustes-rmse" number="9.3.1">
 <h3>
 <span class="header-section-number">9.3.1</span> The headline metric: normalised Procrustes RMSE<a aria-label="anchor" class="anchor" href="#the-headline-metric-normalised-procrustes-rmse"><i class="fas fa-link"></i></a>
 </h3>
@@ -257,7 +256,7 @@ metric matters because Chapter <a href="results.html#results">10</a> reports eve
 over a floor, and an excess needs both ends nailed down.</p>
 <div class="figure" style="text-align: center">
 <span id="fig:eval-fig-alignment" style="display:block;"></span>
-<img alt="Three scatter panels of the same 800 points. Panel A is the exact chart, a filled rectangle whose colour ramps left to right with four roughly straight level-set paths running top to bottom. Panel B is the same rectangle, rotated, enlarged and flipped, so its colour ramp now runs diagonally from the dark top-right corner to the bright bottom-left one; its subtitle gives a score of four times ten to the minus sixteen. Panel C is the chart bent by a conformal map into a wedge that fans out towards the top, with the level sets splayed apart rather than parallel; it scores about one quarter." src="09-ground-truth-evaluation_files/figure-html/eval-fig-alignment-1.png" width="90%"/><p class="caption">
+<img alt="Three scatter panels of the same 800 points. Panel A is the exact chart, a filled rectangle whose colour ramps left to right with four roughly straight level-set paths running top to bottom. Panel B is the same rectangle, rotated, enlarged and flipped, so its colour ramp now runs diagonally from the dark top-right corner to the bright bottom-left one; its subtitle gives a score of four times ten to the minus sixteen. Panel C is the chart bent by a conformal map into a wedge that fans out towards the top, with the level sets splayed apart rather than parallel; it scores about one quarter." src="09-ground-truth-evaluation_files/figure-html/eval-fig-alignment-1.png" width="90%"><p class="caption">
 Figure 9.1: What the alignment quotients out, and what it does not. All three panels are scored against the same chart. Point colour is the first chart coordinate and the grey paths are its level sets, drawn so the structure survives greyscale printing.
 </p>
 </div>
@@ -269,7 +268,7 @@ disagree.</p>
 <h3>
 <span class="header-section-number">9.3.2</span> The four metrics under audit<a aria-label="anchor" class="anchor" href="#the-four-metrics-under-audit"><i class="fas fa-link"></i></a>
 </h3>
-<p>Four scores are computed for every cell of the book’s grid, and each is defined
+<nav aria-label="Article view"><a href="read-evaluation-the-four-metrics-under-audit.html#the-four-metrics-under-audit">Open as an article</a></nav><p>Four scores are computed for every cell of the book’s grid, and each is defined
 here against a <strong>reference geometry</strong> <span class="math inline">\(D\)</span> and a neighbourhood size <span class="math inline">\(k\)</span>. Write
 <span class="math inline">\(r_{ij}\)</span> for the rank of point <span class="math inline">\(j\)</span> in point <span class="math inline">\(i\)</span>’s ordering under <span class="math inline">\(D\)</span>, and
 <span class="math inline">\(\hat r_{ij}\)</span> for the same rank in the embedding.</p>
@@ -362,7 +361,7 @@ they are not answering the same question.</p>
 <h2>
 <span class="header-section-number">9.4</span> The known-answer test<a aria-label="anchor" class="anchor" href="#eval-core"><i class="fas fa-link"></i></a>
 </h2>
-<p>The design is one sentence. Hand each evaluator the exact chart as though it
+<nav aria-label="Article view"><a href="read-evaluation-eval-core.html#eval-core">Open as an article</a></nav><p>The design is one sentence. Hand each evaluator the exact chart as though it
 were a submission, alongside a two-component PCA of the folded cloud, and record
 which one it prefers.</p>
 <p>PCA is the sharp choice of wrong answer rather than a straw man. It is the wrong
@@ -373,7 +372,7 @@ reproduction of ambient distance is being handed the best available competitor
 at exactly the thing it measures.</p>
 <div class="figure" style="text-align: center">
 <span id="fig:eval-fig-candidates" style="display:block;"></span>
-<img alt="Three scatter panels of 800 points each. Panel A is the exact chart: an evenly filled rectangle with a smooth left-to-right colour ramp and four level-set paths running nearly straight down it. Panel B is the two-component PCA at the chapter's working fold angle: the same rectangle, its points gathered into faint vertical bands and its level sets kinked. Panel C is the same PCA at the last fold angle of the sweep: the points are now gathered into pronounced stripes with visible gaps between them, and the level sets are strongly zigzagged. The three subtitles give scores of about zero, one tenth and one fifth." src="09-ground-truth-evaluation_files/figure-html/eval-fig-candidates-1.png" width="90%"/><p class="caption">
+<img alt="Three scatter panels of 800 points each. Panel A is the exact chart: an evenly filled rectangle with a smooth left-to-right colour ramp and four level-set paths running nearly straight down it. Panel B is the two-component PCA at the chapter's working fold angle: the same rectangle, its points gathered into faint vertical bands and its level sets kinked. Panel C is the same PCA at the last fold angle of the sweep: the points are now gathered into pronounced stripes with visible gaps between them, and the level sets are strongly zigzagged. The three subtitles give scores of about zero, one tenth and one fifth." src="09-ground-truth-evaluation_files/figure-html/eval-fig-candidates-1.png" width="90%"><p class="caption">
 Figure 9.2: The candidates, Procrustes-aligned to the same answer key and scored against it. Point colour is the first chart coordinate and the grey paths are its level sets, which the exact chart draws as straight nested lines and a wrong chart does not. The wrongness is a function of the fold angle, which is why the audit sweeps it rather than fixing it.
 </p>
 </div>
@@ -390,7 +389,7 @@ answer that looks reasonable. An evaluator that cannot separate panel A from
 panel B is failing at a discrimination that matters, not at a trick.</p>
 <div class="figure" style="text-align: center">
 <span id="fig:eval-fig-inversion" style="display:block;"></span>
-<img alt="Four line panels, one per metric, sharing a vertical axis from zero to one labelled share of seeds inverted, against the folding parameter theta from zero to one. In the trustworthiness, kNN preservation and Q_NX panels almost every curve lies flat along zero, apart from a small bump near theta of 0.05 and, for the largest neighbourhood size, a low ragged band around one fifth that jumps to near one at the far right. The continuity panel is different: four sigmoid curves rise from zero to one, the largest neighbourhood size rising first at about theta 0.2 and the smallest last at about theta 0.9." src="09-ground-truth-evaluation_files/figure-html/eval-fig-inversion-1.png" width="90%"/><p class="caption">
+<img alt="Four line panels, one per metric, sharing a vertical axis from zero to one labelled share of seeds inverted, against the folding parameter theta from zero to one. In the trustworthiness, kNN preservation and Q_NX panels almost every curve lies flat along zero, apart from a small bump near theta of 0.05 and, for the largest neighbourhood size, a low ragged band around one fifth that jumps to near one at the far right. The continuity panel is different: four sigmoid curves rise from zero to one, the largest neighbourhood size rising first at about theta 0.2 and the smallest last at about theta 0.9." src="09-ground-truth-evaluation_files/figure-html/eval-fig-inversion-1.png" width="90%"><p class="caption">
 Figure 9.3: Inversion rate against the folding parameter: the share of seeds in which the evaluator ranks the exact chart below a two-component PCA of the same cloud. Ambient reference, n = 800. Neighbourhood size is encoded by colour and line style together. The panels do not pool over sample size, because the two sample sizes are two different phenomena.
 </p>
 </div>
@@ -509,7 +508,7 @@ here is that even a <em>perfectly</em> connected graph changes nothing locally.<
 <h2>
 <span class="header-section-number">9.5</span> Results<a aria-label="anchor" class="anchor" href="#eval-results"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="how-optimistic-and-in-what-units" number="9.5.1">
+<nav aria-label="Article view"><a href="read-evaluation-eval-results.html#eval-results">Open as an article</a></nav><div class="section level3" id="how-optimistic-and-in-what-units" number="9.5.1">
 <h3>
 <span class="header-section-number">9.5.1</span> How optimistic, and in what units<a aria-label="anchor" class="anchor" href="#how-optimistic-and-in-what-units"><i class="fas fa-link"></i></a>
 </h3>
@@ -517,7 +516,7 @@ here is that even a <em>perfectly</em> connected graph changes nothing locally.<
 visible before any inversion is counted.</p>
 <div class="figure" style="text-align: center">
 <span id="fig:eval-fig-scores" style="display:block;"></span>
-<img alt="Five line panels sharing a vertical axis from zero to one labelled score, plotted against the folding parameter theta. In the trustworthiness and continuity panels both curves are flat along the top of the axis at one across the entire range and are indistinguishable. In the kNN preservation and Q_NX panels both curves fall away as theta grows, the exact chart staying above the PCA curve and reaching about 0.58 and 0.71 at the right-hand end. In the fifth panel, normalised Procrustes RMSE, the exact chart is flat at zero while the PCA curve rises to about 0.21." src="09-ground-truth-evaluation_files/figure-html/eval-fig-scores-1.png" width="90%"/><p class="caption">
+<img alt="Five line panels sharing a vertical axis from zero to one labelled score, plotted against the folding parameter theta. In the trustworthiness and continuity panels both curves are flat along the top of the axis at one across the entire range and are indistinguishable. In the kNN preservation and Q_NX panels both curves fall away as theta grows, the exact chart staying above the PCA curve and reaching about 0.58 and 0.71 at the right-hand end. In the fifth panel, normalised Procrustes RMSE, the exact chart is flat at zero while the PCA curve rises to about 0.21." src="09-ground-truth-evaluation_files/figure-html/eval-fig-scores-1.png" width="90%"><p class="caption">
 Figure 9.4: The two candidates scored against ambient distance across the whole fold sweep, at the book’s default neighbourhood size and n = 800. All five quantities lie on the unit interval and share one axis, so the comparison is not an artefact of scaling. Candidate is encoded by colour and line style together.
 </p>
 </div>
@@ -561,12 +560,12 @@ error reaches a fifth of the chart’s radius, at any fold angle in the sweep.</
 <caption>
 <span id="tab:eval-optimism">Table 9.1: </span>Four metrics, four answers. Ambient reference, at the larger sample size, over every fold angle, neighbourhood size and seed in the audit. ‘Reportably’ means by more than the book’s pre-registered reportable difference.</caption>
 <colgroup>
-<col width="16%"/>
-<col width="8%"/>
-<col width="15%"/>
-<col width="17%"/>
-<col width="19%"/>
-<col width="21%"/>
+<col width="16%">
+<col width="8%">
+<col width="15%">
+<col width="17%">
+<col width="19%">
+<col width="21%">
 </colgroup>
 <thead><tr class="header">
 <th align="left">metric</th>
@@ -668,7 +667,7 @@ the benchmark grid — nine methods, three noise models, the whole <span class="
 9199 scored cells — they largely do not.</p>
 <div class="figure" style="text-align: center">
 <span id="fig:eval-fig-agreement" style="display:block;"></span>
-<img alt="Three scatter panels, each of roughly nine thousand semi-transparent points. The left panel plots Q_NX against kNN preservation and the cloud lies close to a rising curve, annotated Spearman 0.92. The middle panel plots trustworthiness against continuity, a looser rising cloud crammed into the top-right corner above 0.9 on both axes, annotated Spearman 0.70. The right panel plots trustworthiness against normalised Procrustes RMSE: a dense horizontal band pinned near trustworthiness one that stretches across the whole range of the error axis, annotated Spearman minus 0.79." src="09-ground-truth-evaluation_files/figure-html/eval-fig-agreement-1.png" width="90%"/><p class="caption">
+<img alt="Three scatter panels, each of roughly nine thousand semi-transparent points. The left panel plots Q_NX against kNN preservation and the cloud lies close to a rising curve, annotated Spearman 0.92. The middle panel plots trustworthiness against continuity, a looser rising cloud crammed into the top-right corner above 0.9 on both axes, annotated Spearman 0.70. The right panel plots trustworthiness against normalised Procrustes RMSE: a dense horizontal band pinned near trustworthiness one that stretches across the whole range of the error axis, annotated Spearman minus 0.79." src="09-ground-truth-evaluation_files/figure-html/eval-fig-agreement-1.png" width="90%"><p class="caption">
 Figure 9.5: Metric agreement across the benchmark grid. Each point is one scored cell. The two rank metrics in the left panel are computed at different neighbourhood sizes against different reference geometries and still move together; the right panel is the gap this chapter is about.
 </p>
 </div>
@@ -704,7 +703,7 @@ that close to its ceiling is not measuring the range it is being asked about.</p
 <h2>
 <span class="header-section-number">9.6</span> Diagnostics<a aria-label="anchor" class="anchor" href="#eval-diagnostics"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="does-k-change-the-answer" number="9.6.1">
+<nav aria-label="Article view"><a href="read-evaluation-eval-diagnostics.html#eval-diagnostics">Open as an article</a></nav><div class="section level3" id="does-k-change-the-answer" number="9.6.1">
 <h3>
 <span class="header-section-number">9.6.1</span> Does k change the answer?<a aria-label="anchor" class="anchor" href="#does-k-change-the-answer"><i class="fas fa-link"></i></a>
 </h3>
@@ -717,7 +716,7 @@ everywhere. The first half is right and is why the rank metrics behave at all
 differently from stress. The threshold is not.</p>
 <div class="figure" style="text-align: center">
 <span id="fig:eval-fig-threshold" style="display:block;"></span>
-<img alt="A line chart with two nearly coincident descending curves. The horizontal axis is the neighbourhood fraction k over n on a logarithmic scale from about 0.006 to 0.1; the vertical axis is the threshold fold angle from zero to one. Both curves fall steeply from about 0.9 at the left to about 0.1 to 0.2 at the right. Each point is labelled with its neighbourhood size k; the two curves interleave, so that k of 5 at n of 400 sits at the same place as k of 10 at n of 800." src="09-ground-truth-evaluation_files/figure-html/eval-fig-threshold-1.png" width="90%"/><p class="caption">
+<img alt="A line chart with two nearly coincident descending curves. The horizontal axis is the neighbourhood fraction k over n on a logarithmic scale from about 0.006 to 0.1; the vertical axis is the threshold fold angle from zero to one. Both curves fall steeply from about 0.9 at the left to about 0.1 to 0.2 at the right. Each point is labelled with its neighbourhood size k; the two curves interleave, so that k of 5 at n of 400 sits at the same place as k of 10 at n of 800." src="09-ground-truth-evaluation_files/figure-html/eval-fig-threshold-1.png" width="90%"><p class="caption">
 Figure 9.6: Where continuity’s inversion sets in. The threshold is the smallest fold angle from which the evaluator inverts on at least half of seeds and never recovers. Plotted against the neighbourhood fraction k/n, the two sample sizes fall on one curve; plotted against k alone they would not. Sample size is encoded by colour, shape and line style together.
 </p>
 </div>
@@ -824,12 +823,12 @@ shortfall belongs to the metric.</p>
 <caption>
 <span id="tab:eval-battery">Table 9.2: </span>Three distortions of one chart, each tuned by bisection to the same normalised Procrustes error. The rank metrics do not agree about them, and the disagreement is not small.</caption>
 <colgroup>
-<col width="18%"/>
-<col width="19%"/>
-<col width="19%"/>
-<col width="13%"/>
-<col width="20%"/>
-<col width="7%"/>
+<col width="18%">
+<col width="19%">
+<col width="19%">
+<col width="13%">
+<col width="20%">
+<col width="7%">
 </colgroup>
 <thead><tr class="header">
 <th align="left">distortion</th>
@@ -882,7 +881,7 @@ determine it.</p>
 <h2>
 <span class="header-section-number">9.7</span> Where it fails<a aria-label="anchor" class="anchor" href="#eval-limits"><i class="fas fa-link"></i></a>
 </h2>
-<p><strong>One family, one wrong candidate.</strong> Every number above is a Miura at one
+<nav aria-label="Article view"><a href="read-evaluation-eval-limits.html#eval-limits">Open as an article</a></nav><p><strong>One family, one wrong candidate.</strong> Every number above is a Miura at one
 tessellation size against one competitor. PCA is the right competitor for an
 ambient-referenced metric and a poor one for anything else, and an evaluator
 that survives this test has survived one test. The audit’s inversion is a
@@ -1048,7 +1047,7 @@ and Chapter <a href="comparison.html#comparison">11</a> measures this book’s c
 <!-- verified-downloads:start -->
 
 <!-- verified-downloads:end -->
-</main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+<nav aria-label="Publication information" class="publication-links"><p><a href="https://r-heller.github.io/folding-in-r/impressum.html">Book imprint</a> · <a href="https://r-heller.github.io/website/impressum/">Legal notice (German)</a> · <a href="https://r-heller.github.io/website/privacy/">Privacy policy</a> · <a href="https://r-heller.github.io/folding-in-r/impressum.html#vg-wort">VG WORT and privacy</a></p></nav></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
 <nav aria-label="On this page" data-toggle="toc" id="toc"><h2>On this page</h2>
 <ul class="nav navbar-nav">
 <li><a class="nav-link" href="#evaluation"><span class="header-section-number">9</span> Ground truth and the evaluators</a></li>
@@ -1092,7 +1091,7 @@ and Chapter <a href="comparison.html#comparison">11</a> measures this book’s c
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Folding in R</strong>: Origami, Manifolds, and Dimension Reduction" was written by R. Heller. It was last built on 2026-12-09.</p>
+<p>"<strong>Folding in R</strong>: Origami, Manifolds, and Dimension Reduction" was written by R. Heller. It was last built on 2026-12-18.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

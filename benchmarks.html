@@ -1,32 +1,31 @@
 <!DOCTYPE html>
-
 <html lang="en-GB">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
 <title>Chapter 8 Building crease-pattern manifolds | Folding in R</title>
-<meta content="R. Heller" name="author"/>
-<meta content="R. Heller · Date: 2026-07-29 · Last changed: 2026-09-07  How do you build a manifold whose true geometry you already know?  8.1 What this chapter answers A benchmark for dimension reduction has to..." name="description"/>
-<meta content="bookdown 0.47 with bs4_book()" name="generator"/>
-<meta content="Chapter 8 Building crease-pattern manifolds | Folding in R" property="og:title"/>
-<meta content="book" property="og:type"/>
-<meta content="https://r-heller.github.io/folding-in-r/benchmarks.html" property="og:url"/>
-<meta content="https://r-heller.github.io/folding-in-r/images/cover.png" property="og:image"/>
-<meta content="R. Heller · Date: 2026-07-29 · Last changed: 2026-09-07  How do you build a manifold whose true geometry you already know?  8.1 What this chapter answers A benchmark for dimension reduction has to..." property="og:description"/>
-<meta content="summary" name="twitter:card"/>
-<meta content="Chapter 8 Building crease-pattern manifolds | Folding in R" name="twitter:title"/>
-<meta content="R. Heller · Date: 2026-07-29 · Last changed: 2026-09-07  How do you build a manifold whose true geometry you already know?  8.1 What this chapter answers A benchmark for dimension reduction has to..." name="twitter:description"/>
-<meta content="https://r-heller.github.io/folding-in-r/images/cover.png" name="twitter:image"/>
-<!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script crossorigin="anonymous" src="https://kit.fontawesome.com/6ecbd6c532.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
-<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet"/>
-<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><link href="libs/Inter-0.4.10/font.css" rel="stylesheet"/>
-<link href="libs/JetBrains_Mono-0.4.10/font.css" rel="stylesheet"/>
-<script src="libs/bs3compat-0.11.0/transition.js"></script><script src="libs/bs3compat-0.11.0/tabs.js"></script><script src="libs/bs3compat-0.11.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet"/>
-<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
-<link href="style/font-awesome.min.css" rel="stylesheet"/>
-<script data-domain="r-heller.github.io/folding-in-r" defer="" src="https://analytics.hellebo.de/js/script.file-downloads.outbound-links.js"></script><script crossorigin="anonymous" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js"></script><script crossorigin="anonymous" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js"></script><!-- CSS --><style type="text/css">
+<meta content="R. Heller" name="author">
+<meta content="R. Heller · Date: 2026-07-29 · Last changed: 2026-09-07  How do you build a manifold whose true geometry you already know?  8.1 What this chapter answers A benchmark for dimension reduction has to..." name="description">
+<meta content="bookdown 0.47 with bs4_book()" name="generator">
+<meta content="Chapter 8 Building crease-pattern manifolds | Folding in R" property="og:title">
+<meta content="book" property="og:type">
+<meta content="https://r-heller.github.io/folding-in-r/benchmarks.html" property="og:url">
+<meta content="https://r-heller.github.io/folding-in-r/images/cover.png" property="og:image">
+<meta content="R. Heller · Date: 2026-07-29 · Last changed: 2026-09-07  How do you build a manifold whose true geometry you already know?  8.1 What this chapter answers A benchmark for dimension reduction has to..." property="og:description">
+<meta content="summary" name="twitter:card">
+<meta content="Chapter 8 Building crease-pattern manifolds | Folding in R" name="twitter:title">
+<meta content="R. Heller · Date: 2026-07-29 · Last changed: 2026-09-07  How do you build a manifold whose true geometry you already know?  8.1 What this chapter answers A benchmark for dimension reduction has to..." name="twitter:description">
+<meta content="https://r-heller.github.io/folding-in-r/images/cover.png" name="twitter:image">
+<!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script crossorigin="anonymous" src="https://kit.fontawesome.com/6ecbd6c532.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><link href="libs/Inter-0.4.10/font.css" rel="stylesheet">
+<link href="libs/JetBrains_Mono-0.4.10/font.css" rel="stylesheet">
+<script src="libs/bs3compat-0.11.0/transition.js"></script><script src="libs/bs3compat-0.11.0/tabs.js"></script><script src="libs/bs3compat-0.11.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="style/font-awesome.min.css" rel="stylesheet">
+<script data-domain="r-heller.github.io/folding-in-r" defer src="https://analytics.hellebo.de/js/script.file-downloads.outbound-links.js"></script><script crossorigin="anonymous" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js"></script><script crossorigin="anonymous" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js"></script><!-- CSS --><style type="text/css">
     
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
   </style>
@@ -52,7 +51,7 @@
       margin-left: 2em;
     }
   </style>
-<link href="style/style.css" rel="stylesheet"/>
+<link href="style/style.css" rel="stylesheet">
 <style id="unified-book-download-style">
 .book-downloads--unified {display:flex!important;flex-wrap:wrap;gap:12px 24px;margin:16px 0 24px!important;padding:14px 16px!important;border:1px solid #a8adb4;border-radius:8px;background:transparent;color:inherit;font-family:system-ui,sans-serif;font-size:14px;line-height:1.4;box-sizing:border-box;max-width:100%;}
 .book-downloads--unified .book-download-group {display:flex;align-items:center;flex-wrap:wrap;gap:8px;}
@@ -78,7 +77,7 @@
 </div>
 <div class="collapse-lg" id="main-nav">
 <form role="search">
-<input aria-label="Search" class="form-control" id="search" placeholder="Search" type="search"/>
+<input aria-label="Search" class="form-control" id="search" placeholder="Search" type="search">
 </form>
 <nav aria-label="Table of contents"><h2>Table of contents</h2>
 <ul class="book-toc list-unstyled">
@@ -120,7 +119,7 @@
 <h1>
 <span class="header-section-number">8</span> Building crease-pattern manifolds<a aria-label="anchor" class="anchor" href="#benchmarks"><i class="fas fa-link"></i></a>
 </h1><nav aria-label="Book and chapter downloads" class="book-downloads book-downloads--unified"><div class="book-download-group"><span class="book-download-label">Entire book</span><a aria-label="Download entire book as PDF" download="" href="folding-in-r.pdf" title="Download entire book as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download entire book as EPUB" download="" href="folding-in-r.epub" title="Download entire book as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div><div class="book-download-group"><span class="book-download-label">This chapter</span><a aria-label="Download this chapter as PDF" download="" href="downloads/chapters/benchmarks.pdf" title="Download this chapter as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download this chapter as EPUB" download="" href="downloads/chapters/benchmarks.epub" title="Download this chapter as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div></nav>
-<!-- page-provenance:start -->
+<details class="reading-list" data-exclude-editorial="true"><summary>Read as individual articles (6)</summary><ol><li><a href="read-benchmarks-bench-question.html">Building crease-pattern manifolds — What this chapter answers</a></li><li><a href="read-benchmarks-bench-core.html">Building crease-pattern manifolds — Constructions that keep the answer key</a></li><li><a href="read-benchmarks-products-raising-intrinsic-dimension-without-losing-truth.html">Building crease-pattern manifolds — Products: raising intrinsic dimension without losing truth</a></li><li><a href="read-benchmarks-bench-results.html">Building crease-pattern manifolds — Results</a></li><li><a href="read-benchmarks-bench-diagnostics.html">Building crease-pattern manifolds — Diagnostics</a></li><li><a href="read-benchmarks-bench-reproduce.html">Building crease-pattern manifolds — Reproduce this</a></li></ol></details><!-- page-provenance:start -->
 <div class="page-provenance">
 <p><em>R. Heller · Date: 2026-07-29 · Last changed: 2026-09-07</em></p>
 </div>
@@ -130,7 +129,7 @@
 <h2>
 <span class="header-section-number">8.1</span> What this chapter answers<a aria-label="anchor" class="anchor" href="#bench-question"><i class="fas fa-link"></i></a>
 </h2>
-<p>A benchmark for dimension reduction has to supply four things. Three of them are
+<nav aria-label="Article view"><a href="read-benchmarks-bench-question.html#bench-question">Open as an article</a></nav><p>A benchmark for dimension reduction has to supply four things. Three of them are
 routine. Data: points in an ambient space that a method can be handed. A
 difficulty axis: some parameter that makes the same object harder without making
 it a different object. An answer key: the coordinates the method should have
@@ -223,7 +222,7 @@ is the condition under which the answer key is the answer.</p>
 <h2>
 <span class="header-section-number">8.4</span> Constructions that keep the answer key<a aria-label="anchor" class="anchor" href="#bench-core"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="one-pattern-family-and-two-honest-gaps" number="8.4.1">
+<nav aria-label="Article view"><a href="read-benchmarks-bench-core.html#bench-core">Open as an article</a></nav><div class="section level3" id="one-pattern-family-and-two-honest-gaps" number="8.4.1">
 <h3>
 <span class="header-section-number">8.4.1</span> One pattern family, and two honest gaps<a aria-label="anchor" class="anchor" href="#one-pattern-family-and-two-honest-gaps"><i class="fas fa-link"></i></a>
 </h3>
@@ -232,7 +231,7 @@ two that were withdrawn were withdrawn for different reasons, both of which are
 worth more than the families would have been.</p>
 <div class="figure" style="text-align: center">
 <span id="fig:bench-fig-families" style="display:block;"></span>
-<img alt="Two side-by-side panels of flat crease patterns drawn in the plane. The left panel is a Miura-ori: a grid of congruent parallelograms whose transverse crease lines zigzag, with a jagged left and right edge. The right panel is a Yoshimura diamond tessellation: rows of triangles with horizontal, slanted and diagonal creases meeting six to a vertex. Both use two colours and two line styles for mountain and valley creases and a solid grey line for the sheet boundary." src="08-building-benchmarks_files/figure-html/bench-fig-families-1.png" width="90%"/><p class="caption">
+<img alt="Two side-by-side panels of flat crease patterns drawn in the plane. The left panel is a Miura-ori: a grid of congruent parallelograms whose transverse crease lines zigzag, with a jagged left and right edge. The right panel is a Yoshimura diamond tessellation: rows of triangles with horizontal, slanted and diagonal creases meeting six to a vertex. Both use two colours and two line styles for mountain and valley creases and a solid grey line for the sheet boundary." src="08-building-benchmarks_files/figure-html/bench-fig-families-1.png" width="90%"><p class="caption">
 Figure 8.1: Two valid flat crease patterns. Only the left one has a certified rigid folding; the right one is drawn here and never folded anywhere in this book. Mountain and valley are distinguished by colour and by line style together.
 </p>
 </div>
@@ -323,7 +322,7 @@ closed form, not a tolerance anyone chose, and it is the certificate the product
 construction below inherits.</p>
 <div class="figure" style="text-align: center">
 <span id="fig:bench-fig-certificate" style="display:block;"></span>
-<img alt="A line chart with a logarithmic vertical axis. The horizontal axis is the folding parameter from zero to one. Six nearly flat curves, one per opening angle and distinguished by colour, sit together in a narrow band around ten to the power minus fifteen. A horizontal dashed line far above them at ten to the power minus ten marks the contract tolerance." src="08-building-benchmarks_files/figure-html/bench-fig-certificate-1.png" width="90%"/><p class="caption">
+<img alt="A line chart with a logarithmic vertical axis. The horizontal axis is the folding parameter from zero to one. Six nearly flat curves, one per opening angle and distinguished by colour, sit together in a narrow band around ten to the power minus fifteen. A horizontal dashed line far above them at ten to the power minus ten marks the contract tolerance." src="08-building-benchmarks_files/figure-html/bench-fig-certificate-1.png" width="90%"><p class="caption">
 Figure 8.2: Worst within-facet distance error across the folding sweep, at six opening angles spanning the range the contract asserts. The dashed line is the contract; every curve sits five orders of magnitude below it and shows no trend in either the folding parameter or the opening angle.
 </p>
 </div>
@@ -336,7 +335,7 @@ state, which is what a derivation by facet rotation tends to produce.</p>
 <h3>
 <span class="header-section-number">8.4.3</span> Products: raising intrinsic dimension without losing truth<a aria-label="anchor" class="anchor" href="#products-raising-intrinsic-dimension-without-losing-truth"><i class="fas fa-link"></i></a>
 </h3>
-<p>A folded sheet has intrinsic dimension two and every embedding in this book has
+<nav aria-label="Article view"><a href="read-benchmarks-products-raising-intrinsic-dimension-without-losing-truth.html#products-raising-intrinsic-dimension-without-losing-truth">Open as an article</a></nav><p>A folded sheet has intrinsic dimension two and every embedding in this book has
 target dimension two. That is a benchmark with no headroom, and the product
 construction supplies some.</p>
 <p><code>product_manifold(a, b)</code> takes two samples of the same size and pairs them
@@ -386,7 +385,7 @@ values; normalising gives the expression above.</p>
 <p>It is exact, it depends on the data alone, and no method appears anywhere in it.</p>
 <div class="figure" style="text-align: center">
 <span id="fig:bench-fig-spectrum" style="display:block;"></span>
-<img alt="Two panels. Panel A is a bar chart of four bars, decreasing from about 0.43 to about 0.06, labelled as shares of chart variance. Panel B is a line falling from about 0.75 at target dimension one, through 0.53 and 0.25, to zero at target dimension four; black cross markers sit exactly on the line at all four points." src="08-building-benchmarks_files/figure-html/bench-fig-spectrum-1.png" width="90%"/><p class="caption">
+<img alt="Two panels. Panel A is a bar chart of four bars, decreasing from about 0.43 to about 0.06, labelled as shares of chart variance. Panel B is a line falling from about 0.75 at target dimension one, through 0.53 and 0.25, to zero at target dimension four; black cross markers sit exactly on the line at all four points." src="08-building-benchmarks_files/figure-html/bench-fig-spectrum-1.png" width="90%"><p class="caption">
 Figure 8.3: The chart spectrum of one product cell, and the bound it produces. Panel A: the four eigenvalues of the four-dimensional chart, as shares of its variance. Panel B: the bound at each target dimension, as a line, with the rank-d projection of the chart drawn on top of it as crosses. The tail of A is the square of B.
 </p>
 </div>
@@ -436,7 +435,7 @@ responding to. <code>lift()</code> moves the first alone.</p>
 <h2>
 <span class="header-section-number">8.5</span> Results<a aria-label="anchor" class="anchor" href="#bench-results"><i class="fas fa-link"></i></a>
 </h2>
-<p>The product suite is 12960 rows: two arms, each swept over nine values
+<nav aria-label="Article view"><a href="read-benchmarks-bench-results.html#bench-results">Open as an article</a></nav><p>The product suite is 12960 rows: two arms, each swept over nine values
 of its own difficulty parameter, 20 seeds, four target
 dimensions and 9 registry entries at
 <span class="math inline">\(n = 400\)</span>.</p>
@@ -454,7 +453,7 @@ answer key that is not smooth, not the bound.</p>
 </h3>
 <div class="figure" style="text-align: center">
 <span id="fig:bench-fig-dimension" style="display:block;"></span>
-<img alt="Two panels sharing a vertical axis of normalised Procrustes error from zero to one. In each, a heavy grey line falls with target dimension one to four and the area beneath it is shaded. In the left panel, labelled crease product, three curves for ambient, geodesic and neighbourhood methods run just above the shaded region at dimensions one and two and separate from it at three and four. In the right panel, labelled roll product, the same three curves run flat near 0.95 across all four dimensions, far above a bound that falls quickly to near zero." src="08-building-benchmarks_files/figure-html/bench-fig-dimension-1.png" width="90%"/><p class="caption">
+<img alt="Two panels sharing a vertical axis of normalised Procrustes error from zero to one. In each, a heavy grey line falls with target dimension one to four and the area beneath it is shaded. In the left panel, labelled crease product, three curves for ambient, geodesic and neighbourhood methods run just above the shaded region at dimensions one and two and separate from it at three and four. In the right panel, labelled roll product, the same three curves run flat near 0.95 across all four dimensions, far above a bound that falls quickly to near zero." src="08-building-benchmarks_files/figure-html/bench-fig-dimension-1.png" width="90%"><p class="caption">
 Figure 8.4: Achieved error against target dimension, by what each method consumes, with the irreducible-loss bound as the heavy line and the region below it shaded. Both arms have a four-dimensional chart, so the bound reaches zero at target dimension four. The shaded region is unreachable by any configuration whatsoever.
 </p>
 </div>
@@ -501,7 +500,7 @@ exactly the reading standing rule 2 exists to prevent.</p>
 </h3>
 <div class="figure" style="text-align: center">
 <span id="fig:bench-fig-excess" style="display:block;"></span>
-<img alt="Two panels with independent axes. The left panel, crease product, plots excess over the floor against the folding parameter: three nearly flat curves for ambient, geodesic and neighbourhood methods sit between 0.01 and 0.10 until the folding parameter passes 0.8, where the ambient curve turns sharply upward and the geodesic one bends up more gently. The right panel, roll product, plots excess against the number of turns: three curves rise steadily together from about 0.72 to about 0.92 and stay within a hair of each other throughout." src="08-building-benchmarks_files/figure-html/bench-fig-excess-1.png" width="90%"/><p class="caption">
+<img alt="Two panels with independent axes. The left panel, crease product, plots excess over the floor against the folding parameter: three nearly flat curves for ambient, geodesic and neighbourhood methods sit between 0.01 and 0.10 until the folding parameter passes 0.8, where the ambient curve turns sharply upward and the geodesic one bends up more gently. The right panel, roll product, plots excess against the number of turns: three curves rise steadily together from about 0.72 to about 0.92 and stay within a hair of each other throughout." src="08-building-benchmarks_files/figure-html/bench-fig-excess-1.png" width="90%"><p class="caption">
 Figure 8.5: Mean excess over the floor at target dimension two, against each family’s own difficulty parameter — the folding parameter on the left, the number of turns on the right. The vertical scales differ between panels and the two arms are matched on nothing, so this is a statement about the construction and not about which family is harder.
 </p>
 </div>
@@ -554,7 +553,7 @@ argument.</p>
 <h2>
 <span class="header-section-number">8.6</span> Diagnostics<a aria-label="anchor" class="anchor" href="#bench-diagnostics"><i class="fas fa-link"></i></a>
 </h2>
-<p><strong>Do not read the two arms as a difficulty comparison.</strong> The crease arm is swept
+<nav aria-label="Article view"><a href="read-benchmarks-bench-diagnostics.html#bench-diagnostics">Open as an article</a></nav><p><strong>Do not read the two arms as a difficulty comparison.</strong> The crease arm is swept
 over the folding parameter and the roll arm over turns; the two are matched on
 nothing, and their floors differ by a factor of about
 5 for reasons about how each
@@ -616,7 +615,7 @@ construction is what the claims are about.</p>
 <h2>
 <span class="header-section-number">8.8</span> Reproduce this<a aria-label="anchor" class="anchor" href="#bench-reproduce"><i class="fas fa-link"></i></a>
 </h2>
-<p>To add a family, write the constructor in <code>R/patterns.R</code> and the folding map in
+<nav aria-label="Article view"><a href="read-benchmarks-bench-reproduce.html#bench-reproduce">Open as an article</a></nav><p>To add a family, write the constructor in <code>R/patterns.R</code> and the folding map in
 <code>R/folding.R</code>, and let <code>tests/testthat/test-folding.R</code> decide whether it
 qualifies: within-facet pairwise distances preserved to
 1e-10 across the sweep, flatness at
@@ -749,7 +748,7 @@ takes up.</p>
 <!-- verified-downloads:start -->
 
 <!-- verified-downloads:end -->
-</main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+<nav aria-label="Publication information" class="publication-links"><p><a href="https://r-heller.github.io/folding-in-r/impressum.html">Book imprint</a> · <a href="https://r-heller.github.io/website/impressum/">Legal notice (German)</a> · <a href="https://r-heller.github.io/website/privacy/">Privacy policy</a> · <a href="https://r-heller.github.io/folding-in-r/impressum.html#vg-wort">VG WORT and privacy</a></p></nav></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
 <nav aria-label="On this page" data-toggle="toc" id="toc"><h2>On this page</h2>
 <ul class="nav navbar-nav">
 <li><a class="nav-link" href="#benchmarks"><span class="header-section-number">8</span> Building crease-pattern manifolds</a></li>
@@ -790,7 +789,7 @@ takes up.</p>
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Folding in R</strong>: Origami, Manifolds, and Dimension Reduction" was written by R. Heller. It was last built on 2026-12-09.</p>
+<p>"<strong>Folding in R</strong>: Origami, Manifolds, and Dimension Reduction" was written by R. Heller. It was last built on 2026-12-18.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
