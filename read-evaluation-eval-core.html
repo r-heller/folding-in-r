@@ -165,7 +165,7 @@ preservation and <span class="math inline">\(Q_{NX}\)</span> mostly do not inver
 chart first almost everywhere, with a bump near <span class="math inline">\(\theta\)</span> = 0.05 where the
 two candidates are barely distinguishable, and a low ragged band at the largest
 <span class="math inline">\(k\)</span> that only becomes a majority in the last cell of the sweep.</p>
-<div class="sourceCode" id="cb65"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb69"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">inv</span> <span class="op">&lt;-</span> <span class="va">audit</span><span class="op">$</span><span class="va">inversions</span></span>
 <span><span class="va">flat_inversions</span>  <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">inv</span><span class="op">$</span><span class="va">inverted</span><span class="op">[</span><span class="va">inv</span><span class="op">$</span><span class="va">theta</span> <span class="op">==</span> <span class="fl">0</span><span class="op">]</span><span class="op">)</span></span>
 <span><span class="va">chart_inversions</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">inv</span><span class="op">$</span><span class="va">inverted</span><span class="op">[</span><span class="va">inv</span><span class="op">$</span><span class="va">reference</span> <span class="op">==</span> <span class="st">"chart"</span><span class="op">]</span><span class="op">)</span></span>
@@ -203,7 +203,7 @@ The contraction factor is <span class="math inline">\(\sin(\rho/2)\)</span> <em>
 straddling a fold contracts while a pair of the same chart distance inside one
 facet does not, and their order swaps. Neighbour identity therefore changes,
 and the amount it changes is measurable.</p>
-<div class="sourceCode" id="cb66"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb70"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">rk</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">D</span><span class="op">)</span> <span class="op">{</span> <span class="fu"><a href="https://rdrr.io/r/base/diag.html">diag</a></span><span class="op">(</span><span class="va">D</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="op">-</span><span class="cn">Inf</span></span>
 <span>                    <span class="fu"><a href="https://rdrr.io/r/base/t.html">t</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/apply.html">apply</a></span><span class="op">(</span><span class="va">D</span>, <span class="fl">1L</span>, <span class="va">rank</span>, ties.method <span class="op">=</span> <span class="st">"first"</span><span class="op">)</span><span class="op">)</span> <span class="op">-</span> <span class="fl">1L</span> <span class="op">}</span></span>
 <span><span class="va">agree</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">r1</span>, <span class="va">r2</span>, <span class="va">K</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/colSums.html">rowSums</a></span><span class="op">(</span><span class="va">r1</span> <span class="op">&gt;=</span> <span class="fl">1L</span> <span class="op">&amp;</span> <span class="va">r1</span> <span class="op">&lt;=</span> <span class="va">K</span> <span class="op">&amp;</span> <span class="va">r2</span> <span class="op">&gt;=</span> <span class="fl">1L</span> <span class="op">&amp;</span> <span class="va">r2</span> <span class="op">&lt;=</span> <span class="va">K</span><span class="op">)</span><span class="op">)</span> <span class="op">/</span> <span class="va">K</span></span>
@@ -228,7 +228,7 @@ because it is right.</p>
 <p>The obvious repair is to keep the metric and replace the reference: score against
 estimated geodesics instead of ambient distance, which is what a practitioner
 who has read Isomap would reach for. It does nothing, and it cannot.</p>
-<div class="sourceCode" id="cb67"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb71"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">D_gra</span> <span class="op">&lt;-</span> <span class="fu">reference_dist</span><span class="op">(</span><span class="va">m</span>, <span class="st">"graph"</span>, k <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">max</a></span><span class="op">(</span><span class="va">prov</span><span class="op">$</span><span class="va">k</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">rg</span>    <span class="op">&lt;-</span> <span class="fu">rk</span><span class="op">(</span><span class="va">D_gra</span><span class="op">)</span></span>
 <span></span>

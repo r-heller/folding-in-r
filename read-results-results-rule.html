@@ -136,7 +136,7 @@ which a method is not a candidate however well it scores; a reportable
 difference of 0.02 normalised RMSE, below which a lead is a tie;
 and a resolving-power floor of 1, below which the rule declines
 and the chapter reports a null result.</p>
-<div class="sourceCode" id="cb78"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb82"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">window</span> <span class="op">&lt;-</span> <span class="va">THETA_GRID</span><span class="op">[</span><span class="va">THETA_GRID</span> <span class="op">&gt;=</span> <span class="va">THETA_GRID</span><span class="op">[</span><span class="fl">13</span><span class="op">]</span><span class="op">]</span></span>
 <span><span class="va">r_none</span> <span class="op">&lt;-</span> <span class="fu">select_method</span><span class="op">(</span><span class="va">grid</span>, theta <span class="op">=</span> <span class="va">window</span>, noise <span class="op">=</span> <span class="st">"none"</span><span class="op">)</span></span>
 <span><span class="va">r_amb</span>  <span class="op">&lt;-</span> <span class="fu">select_method</span><span class="op">(</span><span class="va">grid</span>, theta <span class="op">=</span> <span class="va">window</span>, noise <span class="op">=</span> <span class="st">"ambient"</span><span class="op">)</span></span>
@@ -194,7 +194,7 @@ count does not.</p>
 <p>Espadoto and colleagues <span class="citation">(<a href="references.html#ref-espadoto2021survey">4</a>)</span> survey the projection-quality
 literature this chapter’s metrics come from, and Lee and Verleysen
 <span class="citation">(<a href="references.html#ref-lee2009quality">32</a>)</span> give the co-ranking framework behind <span class="math inline">\(Q_{NX}\)</span>; Kaski and
-colleagues <span class="citation">(<a href="references.html#ref-kaski2003trustworthiness">36</a>)</span> are the source of trustworthiness and
+colleagues <span class="citation">(<a href="references.html#ref-kaski2003trustworthiness">38</a>)</span> are the source of trustworthiness and
 continuity, including the scaling constant. For the methods themselves, the
 original papers remain the clearest statements of what each one consumes
 <span class="citation">(<a href="references.html#ref-tenenbaum2000isomap">6</a>–<a href="references.html#ref-mcinnes2018umap">8</a>,<a href="references.html#ref-coifman2006diffusion">27</a>,<a href="references.html#ref-belkin2003laplacian">28</a>,<a href="references.html#ref-roweis2000lle">30</a>)</span>, which is the

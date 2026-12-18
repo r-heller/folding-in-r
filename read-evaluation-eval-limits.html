@@ -169,8 +169,8 @@ biology, and it is all this chapter claims.</p>
 <code>scripts/run-evaluator-audit.R</code>, which also writes the pilot under <code>--pilot</code>.
 It carries its own provenance and this chapter refuses to render against a
 different run.</p>
-<div class="sourceCode" id="cb71"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb71-1"><a href="evaluation.html#cb71-1" tabindex="-1"></a><span class="ex">Rscript</span> scripts/run-evaluator-audit.R <span class="at">--pilot</span>   <span class="co"># the narrow decision run</span></span>
-<span id="cb71-2"><a href="evaluation.html#cb71-2" tabindex="-1"></a><span class="ex">Rscript</span> scripts/run-evaluator-audit.R           <span class="co"># the full sweep</span></span></code></pre></div>
+<div class="sourceCode" id="cb75"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb75-1"><a href="evaluation.html#cb75-1" tabindex="-1"></a><span class="ex">Rscript</span> scripts/run-evaluator-audit.R <span class="at">--pilot</span>   <span class="co"># the narrow decision run</span></span>
+<span id="cb75-2"><a href="evaluation.html#cb75-2" tabindex="-1"></a><span class="ex">Rscript</span> scripts/run-evaluator-audit.R           <span class="co"># the full sweep</span></span></code></pre></div>
 <p>The metric definitions are in <code>R/metrics.R</code> and every identity used above is a
 test in <code>tests/testthat/test-metrics.R</code>: that reflection alone is free, which is
 what forbids a determinant-one fit; that <span class="math inline">\(A(k)\)</span> agrees with a brute-forced worst
@@ -187,9 +187,9 @@ it. Run them with <code>Rscript tests/testthat.R</code>.</p>
 </h2>
 <p>Lee and Verleysen’s textbook <span class="citation">(<a href="references.html#ref-lee2007nonlinear">12</a>)</span> and their co-ranking paper
 <span class="citation">(<a href="references.html#ref-lee2009quality">32</a>)</span> are the reference for everything in the rank-metric section,
-and Kaski et al. <span class="citation">(<a href="references.html#ref-kaski2003trustworthiness">36</a>)</span> is the primary for trustworthiness
-and continuity — with Venna and Kaski <span class="citation">(<a href="references.html#ref-venna2001neighborhood">35</a>)</span> for priority and
-the information-retrieval reading <span class="citation">(<a href="references.html#ref-venna2010information">37</a>)</span> for why the pair is a
+and Kaski et al. <span class="citation">(<a href="references.html#ref-kaski2003trustworthiness">38</a>)</span> is the primary for trustworthiness
+and continuity — with Venna and Kaski <span class="citation">(<a href="references.html#ref-venna2001neighborhood">37</a>)</span> for priority and
+the information-retrieval reading <span class="citation">(<a href="references.html#ref-venna2010information">39</a>)</span> for why the pair is a
 pair. Espadoto et al. <span class="citation">(<a href="references.html#ref-espadoto2021survey">4</a>)</span> survey what is actually reported in
 practice, which is the target of the agreement result above.</p>
 <p>On the adversarial side, Machado et al. <span class="citation">(<a href="references.html#ref-machado2025necessary">3</a>)</span> is the direct

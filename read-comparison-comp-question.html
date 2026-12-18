@@ -145,7 +145,7 @@ where it pays, and this chapter is where it does not.</p>
 <h2>
 <span class="header-section-number">11.2</span> Setup<a aria-label="anchor" class="anchor" href="#comp-setup"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb79"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb83"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">classic</span> <span class="op">&lt;-</span> <span class="fu">read_run</span><span class="op">(</span><span class="st">"data/processed/classic-grid.rds"</span>,   <span class="st">"d71fb3ba0ad5de68"</span><span class="op">)</span></span>
 <span><span class="va">crease</span>  <span class="op">&lt;-</span> <span class="fu">read_run</span><span class="op">(</span><span class="st">"data/processed/benchmark-grid.rds"</span>, <span class="st">"2483a468d82d4d64"</span><span class="op">)</span></span>
 <span><span class="va">e1</span>      <span class="op">&lt;-</span> <span class="fu">read_run</span><span class="op">(</span><span class="st">"data/processed/e1-controlled.rds"</span>,  <span class="st">"01d82cfe8f45bb44"</span><span class="op">)</span></span>
@@ -177,7 +177,7 @@ arc length along the spiral paired with height. For the Archimedean spiral
 short of ground truth. What it is usually short of is the <em>right</em> ground truth:
 the key shipped with it is the generating angle, and arc length is not
 proportional to angle.</p>
-<div class="sourceCode" id="cb80"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb84"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">roll_ang</span> <span class="op">&lt;-</span> <span class="fu">swiss_roll</span><span class="op">(</span><span class="va">N_DEFAULT</span>, turns <span class="op">=</span> <span class="fl">2</span>, seed <span class="op">=</span> <span class="va">BENCH_SEEDS</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span>,</span>
 <span>                       isometric <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span><span class="va">eul_ang</span>  <span class="op">&lt;-</span> <span class="fu">swiss_roll</span><span class="op">(</span><span class="va">N_DEFAULT</span>, turns <span class="op">=</span> <span class="fl">2</span>, seed <span class="op">=</span> <span class="va">BENCH_SEEDS</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span>,</span>
@@ -204,7 +204,7 @@ recovery of a reparameterisation, and the factor by which it is wrong is a
 property of the roll rather than of the method under test.</p>
 <p>The defect is known and was fixed in 2017. Schoeneman et al. proposed the Euler
 Isometric Swiss Roll <span class="citation">(<a href="references.html#ref-schoeneman2017error">10</a>)</span>, replacing the Archimedean spiral
-with the Fresnel integrals; it has been used since <span class="citation">(<a href="references.html#ref-mahapatra2018learning">38</a>)</span>.
+with the Fresnel integrals; it has been used since <span class="citation">(<a href="references.html#ref-mahapatra2018learning">40</a>)</span>.
 Their stated reason is that curvature proportional to arc length “ensures that
 isometry is preserved”. The checkable reason is simpler: the Fresnel
 parameterisation is <strong>unit speed</strong>, so the parameter <em>is</em> arc length by

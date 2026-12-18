@@ -27,6 +27,9 @@ fig:nbr-fig-ksweep
 fig:nbr-fig-rnx
 tab:nbr-seed-budget
 fig:bench-fig-families
+fig:bench-fig-arc
+fig:bench-fig-open-pca
+fig:bench-fig-original
 fig:bench-fig-certificate
 fig:bench-fig-spectrum
 fig:bench-fig-dimension
@@ -166,6 +169,10 @@ bench-setup
 bench-background
 four-objects-four-verbs
 bench-core
+bench-open
+how-to-bend-a-row-without-stretching-a-triangle
+does-every-crease-move
+what-does-pca-lose-on-the-open-arc
 one-pattern-family-and-two-honest-gaps
 the-isometry-certificate
 products-raising-intrinsic-dimension-without-losing-truth
@@ -175,6 +182,7 @@ the-floor-bites-and-nothing-goes-under-it
 excess-as-a-curve
 why-a-benchmark-stuck-at-intrinsic-dimension-2-is-not-a-serious-benchmark
 bench-diagnostics
+erratum-from-the-first-edition
 bench-limits
 bench-reproduce
 bench-reading

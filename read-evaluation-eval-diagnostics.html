@@ -181,7 +181,7 @@ embedding and a bad one.</p>
 normalised Procrustes error <em>any</em> <span class="math inline">\(d\)</span>-dimensional configuration of these points
 could achieve — the tail of the chart’s own spectrum, by Eckart–Young
 <span class="citation">(<a href="references.html#ref-eckart1936approximation">18</a>)</span>.</p>
-<div class="sourceCode" id="cb69"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb73"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">floor_2d</span> <span class="op">&lt;-</span> <span class="fu">metric_floor</span><span class="op">(</span><span class="va">m</span>, <span class="fl">2L</span><span class="op">)</span></span>
 <span><span class="va">floor_1d</span> <span class="op">&lt;-</span> <span class="fu">metric_floor</span><span class="op">(</span><span class="va">m</span>, <span class="fl">1L</span><span class="op">)</span></span>
 <span><span class="va">prod4</span>    <span class="op">&lt;-</span> <span class="fu">product_manifold</span><span class="op">(</span><span class="va">m</span>, <span class="fu">sample_manifold</span><span class="op">(</span><span class="va">p</span>, theta <span class="op">=</span> <span class="fl">0.5</span>, n <span class="op">=</span> <span class="va">N_DEFAULT</span>,</span>
@@ -206,7 +206,7 @@ above is the score a <em>perfect</em> embedding attains under each convention. W
 that number is 0.58, an embedding scoring
 0.58 has not half failed. It has succeeded, and the
 shortfall belongs to the metric.</p>
-<div class="sourceCode" id="cb70"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb74"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">DU</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html">as.matrix</a></span><span class="op">(</span><span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/dist.html">dist</a></span><span class="op">(</span><span class="va">U</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">11L</span><span class="op">)</span></span>
 <span><span class="va">J</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html">matrix</a></span><span class="op">(</span><span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">rnorm</a></span><span class="op">(</span><span class="fl">2L</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">U</span><span class="op">)</span><span class="op">)</span>, ncol <span class="op">=</span> <span class="fl">2L</span><span class="op">)</span></span>

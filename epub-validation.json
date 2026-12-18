@@ -5,17 +5,52 @@
     "output": ""
   },
   {
-    "file": "downloads/chapters/results.epub",
-    "status": 0,
-    "output": ""
-  },
-  {
     "file": "downloads/chapters/generative.epub",
     "status": 0,
     "output": ""
   },
   {
-    "file": "downloads/chapters/notation.epub",
+    "file": "downloads/chapters/geodesic.epub",
+    "status": 0,
+    "output": ""
+  },
+  {
+    "file": "downloads/chapters/citing.epub",
+    "status": 0,
+    "output": ""
+  },
+  {
+    "file": "downloads/chapters/linear.epub",
+    "status": 0,
+    "output": ""
+  },
+  {
+    "file": "downloads/chapters/about-the-author.epub",
+    "status": 0,
+    "output": ""
+  },
+  {
+    "file": "downloads/chapters/comparison.epub",
+    "status": 0,
+    "output": ""
+  },
+  {
+    "file": "downloads/chapters/folding-geometry.epub",
+    "status": 0,
+    "output": ""
+  },
+  {
+    "file": "downloads/chapters/acknowledgments.epub",
+    "status": 0,
+    "output": ""
+  },
+  {
+    "file": "downloads/chapters/references.epub",
+    "status": 0,
+    "output": ""
+  },
+  {
+    "file": "downloads/chapters/index.epub",
     "status": 0,
     "output": ""
   },
@@ -25,7 +60,12 @@
     "output": ""
   },
   {
-    "file": "downloads/chapters/about-the-author.epub",
+    "file": "downloads/chapters/results.epub",
+    "status": 0,
+    "output": ""
+  },
+  {
+    "file": "downloads/chapters/benchmarks.epub",
     "status": 0,
     "output": ""
   },
@@ -40,7 +80,7 @@
     "output": ""
   },
   {
-    "file": "downloads/chapters/impressum.epub",
+    "file": "downloads/chapters/glossary.epub",
     "status": 0,
     "output": ""
   },
@@ -50,62 +90,17 @@
     "output": ""
   },
   {
-    "file": "downloads/chapters/datasets.epub",
-    "status": 0,
-    "output": ""
-  },
-  {
-    "file": "downloads/chapters/geodesic.epub",
-    "status": 0,
-    "output": ""
-  },
-  {
-    "file": "downloads/chapters/index.epub",
-    "status": 0,
-    "output": ""
-  },
-  {
-    "file": "downloads/chapters/benchmarks.epub",
-    "status": 0,
-    "output": ""
-  },
-  {
-    "file": "downloads/chapters/acknowledgments.epub",
-    "status": 0,
-    "output": ""
-  },
-  {
-    "file": "downloads/chapters/linear.epub",
-    "status": 0,
-    "output": ""
-  },
-  {
-    "file": "downloads/chapters/comparison.epub",
-    "status": 0,
-    "output": ""
-  },
-  {
-    "file": "downloads/chapters/citing.epub",
-    "status": 0,
-    "output": ""
-  },
-  {
-    "file": "downloads/chapters/folding-geometry.epub",
-    "status": 0,
-    "output": ""
-  },
-  {
     "file": "downloads/chapters/evaluation.epub",
     "status": 0,
     "output": ""
   },
   {
-    "file": "downloads/chapters/colophon.epub",
+    "file": "downloads/chapters/notation.epub",
     "status": 0,
     "output": ""
   },
   {
-    "file": "downloads/chapters/glossary.epub",
+    "file": "downloads/chapters/impressum.epub",
     "status": 0,
     "output": ""
   },
@@ -115,7 +110,12 @@
     "output": ""
   },
   {
-    "file": "downloads/chapters/references.epub",
+    "file": "downloads/chapters/colophon.epub",
+    "status": 0,
+    "output": ""
+  },
+  {
+    "file": "downloads/chapters/datasets.epub",
     "status": 0,
     "output": ""
   }

@@ -146,7 +146,7 @@ grid existed — for turning them into a decision.</p>
 <h2>
 <span class="header-section-number">10.2</span> Setup<a aria-label="anchor" class="anchor" href="#results-setup"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb72"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb76"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">grid</span> <span class="op">&lt;-</span> <span class="fu">read_run</span><span class="op">(</span><span class="st">"data/processed/benchmark-grid.rds"</span>, <span class="st">"2483a468d82d4d64"</span><span class="op">)</span></span>
 <span><span class="va">prov</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/attr.html">attr</a></span><span class="op">(</span><span class="va">grid</span>, <span class="st">"provenance"</span><span class="op">)</span></span>
 <span><span class="va">ok</span>   <span class="op">&lt;-</span> <span class="va">grid</span><span class="op">[</span><span class="va">grid</span><span class="op">$</span><span class="va">ran</span>, <span class="op">]</span></span></code></pre></div>
@@ -166,7 +166,7 @@ from is stated, because the difference between them is itself a result.</p>
 <h2>
 <span class="header-section-number">10.3</span> What the grid holds<a aria-label="anchor" class="anchor" href="#results-background"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb73"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb77"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">step</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/unique.html">unique</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/diff.html">diff</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sort.html">sort</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/unique.html">unique</a></span><span class="op">(</span><span class="va">grid</span><span class="op">$</span><span class="va">theta</span><span class="op">)</span><span class="op">)</span><span class="op">)</span>, <span class="fl">10</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">design</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span></span>
 <span>  Factor <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"pattern"</span>, <span class="st">"$\\theta$"</span>, <span class="st">"noise"</span>, <span class="st">"method"</span>, <span class="st">"seed"</span>, <span class="st">"cells"</span>, <span class="st">"rows"</span><span class="op">)</span>,</span>
@@ -239,7 +239,7 @@ factor with a single level is not a factor. The three noise conditions are a
 clean sheet, isotropic ambient jitter, and a sparse outlier contamination; the
 <span class="math inline">\(\theta\)</span> sweep stops short of the flat-folded state, where the sheet has no
 extent in one direction and every method is embedding a degenerate object.</p>
-<div class="sourceCode" id="cb74"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb78"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">n_unavail</span>  <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">grid</span><span class="op">$</span><span class="va">status</span> <span class="op">==</span> <span class="st">"unavailable"</span><span class="op">)</span></span>
 <span><span class="va">n_declined</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">grid</span><span class="op">$</span><span class="va">status</span> <span class="op">==</span> <span class="st">"declined"</span><span class="op">)</span></span>
 <span><span class="va">run_rate</span>   <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/tapply.html">tapply</a></span><span class="op">(</span><span class="va">grid</span><span class="op">$</span><span class="va">ran</span>, <span class="va">grid</span><span class="op">$</span><span class="va">method</span>, <span class="va">mean</span><span class="op">)</span></span>

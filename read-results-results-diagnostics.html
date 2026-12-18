@@ -142,7 +142,7 @@ MDS of a Euclidean distance matrix <em>is</em> the principal-component projectio
 <p><strong>Two of the five metrics cannot separate anything.</strong> Figure
 <a href="results.html#fig:results-fig-metrics">10.5</a> is the spread across methods, metric by metric.
 Trustworthiness and continuity, scored at <span class="math inline">\(k = 10\)</span> against <em>ambient</em>
-distance <span class="citation">(<a href="references.html#ref-kaski2003trustworthiness">36</a>)</span>, place the eight methods within a median
+distance <span class="citation">(<a href="references.html#ref-kaski2003trustworthiness">38</a>)</span>, place the eight methods within a median
 range of 0.003, while
 Procrustes RMSE spreads them over
 0.35. Chart-referenced
@@ -167,7 +167,7 @@ Isomap’s error past <span class="math inline">\(\theta = 0.4\)</span> that wou
 <h2>
 <span class="header-section-number">10.7</span> Where it fails<a aria-label="anchor" class="anchor" href="#results-limits"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb77"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb81"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">armB</span> <span class="op">&lt;-</span> <span class="fu">read_run</span><span class="op">(</span><span class="st">"data/processed/e1-armB.rds"</span>, <span class="st">"cbf9ce13782a556d"</span><span class="op">)</span></span>
 <span><span class="va">cc</span>   <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/aggregate.html">aggregate</a></span><span class="op">(</span><span class="va">rmse</span> <span class="op">~</span> <span class="va">creases</span> <span class="op">+</span> <span class="va">method</span>, <span class="va">armB</span>, <span class="va">mean</span><span class="op">)</span></span>
 <span><span class="va">iso_range</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/diff.html">diff</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/range.html">range</a></span><span class="op">(</span><span class="va">cc</span><span class="op">$</span><span class="va">rmse</span><span class="op">[</span><span class="va">cc</span><span class="op">$</span><span class="va">method</span> <span class="op">==</span> <span class="st">"isomap"</span><span class="op">]</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>

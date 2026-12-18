@@ -119,12 +119,12 @@
 <h1>Building crease-pattern manifolds — Products: raising intrinsic dimension without losing truth</h1><nav aria-label="Book and chapter downloads" class="book-downloads book-downloads--unified"><div class="book-download-group"><span class="book-download-label">Entire book</span><a aria-label="Download entire book as PDF" download="" href="folding-in-r.pdf" title="Download entire book as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download entire book as EPUB" download="" href="folding-in-r.epub" title="Download entire book as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div><div class="book-download-group"><span class="book-download-label">This chapter</span><a aria-label="Download this chapter as PDF" download="" href="downloads/chapters/benchmarks.pdf" title="Download this chapter as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download this chapter as EPUB" download="" href="downloads/chapters/benchmarks.epub" title="Download this chapter as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div></nav>
 <nav aria-label="Article navigation"><a href="benchmarks.html">8 Building crease-pattern manifolds</a> · <a href="read-benchmarks-bench-core.html">Previous article</a> · <a href="read-benchmarks-bench-results.html">Next article</a></nav><!-- page-provenance:start -->
 <div class="page-provenance">
-<p><em>R. Heller · Date: 2026-07-29 · Last changed: 2026-09-07</em></p>
+<p><em>R. Heller · Date: 2026-07-29 · Last changed: 2026-12-18</em></p>
 </div>
 <!-- page-provenance:end -->
-<div data-editorial-body="" class="article-reading"><div class="section level2" id="products-raising-intrinsic-dimension-without-losing-truth" number="8.4.3">
+<div data-editorial-body="" class="article-reading"><div class="section level2" id="products-raising-intrinsic-dimension-without-losing-truth" number="8.4.7">
 <h2>
-<span class="header-section-number">8.4.3</span> Products: raising intrinsic dimension without losing truth<a aria-label="anchor" class="anchor" href="#products-raising-intrinsic-dimension-without-losing-truth"><i class="fas fa-link"></i></a>
+<span class="header-section-number">8.4.7</span> Products: raising intrinsic dimension without losing truth<a aria-label="anchor" class="anchor" href="#products-raising-intrinsic-dimension-without-losing-truth"><i class="fas fa-link"></i></a>
 </h2>
 <p>A folded sheet has intrinsic dimension two and every embedding in this book has
 target dimension two. That is a benchmark with no headroom, and the product
@@ -141,7 +141,7 @@ factor map preserves its own term by construction, so the product map preserves
 the sum. The chart of the product is therefore the product of the charts, exactly, and
 its intrinsic dimension is the sum of the factors’ — <span class="math inline">\(2k\)</span> in ambient <span class="math inline">\(3k\)</span> for
 <span class="math inline">\(k\)</span> sheets.</p>
-<div class="sourceCode" id="cb56"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb60"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sa</span> <span class="op">&lt;-</span> <span class="fu">sample_manifold</span><span class="op">(</span><span class="va">fac_a</span>, theta <span class="op">=</span> <span class="fl">0.55</span>, n <span class="op">=</span> <span class="fl">400L</span>, seed <span class="op">=</span> <span class="va">BENCH_SEEDS</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span><span class="op">)</span></span>
 <span><span class="va">sb</span> <span class="op">&lt;-</span> <span class="fu">sample_manifold</span><span class="op">(</span><span class="va">fac_b</span>, theta <span class="op">=</span> <span class="fl">0.60</span>, n <span class="op">=</span> <span class="fl">400L</span>, seed <span class="op">=</span> <span class="va">BENCH_SEEDS</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span> <span class="op">+</span> <span class="fl">500L</span><span class="op">)</span></span>
 <span><span class="va">pr</span> <span class="op">&lt;-</span> <span class="fu">product_manifold</span><span class="op">(</span><span class="va">sa</span>, <span class="va">sb</span><span class="op">)</span></span>
@@ -162,7 +162,7 @@ achieve is 0. Exactly zero, in every cell, at every
 <span class="math inline">\(\theta\)</span>, under every noise model.</p>
 <p><strong>The bound.</strong> For an <span class="math inline">\(n \times p\)</span> chart <span class="math inline">\(U\)</span> and the normalised Procrustes error
 of <code>R/metrics.R</code> — which optimises over translation, rotation, reflection and
-isotropic scale <span class="citation">(<a href="references.html#ref-gower1975procrustes">24</a>,<a href="references.html#ref-schonemann1966procrustes">34</a>)</span> — every
+isotropic scale <span class="citation">(<a href="references.html#ref-gower1975procrustes">24</a>,<a href="references.html#ref-schonemann1966procrustes">36</a>)</span> — every
 <span class="math inline">\(n \times d\)</span> configuration <span class="math inline">\(Z\)</span> satisfies</p>
 <p><span class="math display">\[\mathrm{err}(Z, U) \;\ge\; \mathrm{floor}(d) \;=\; \sqrt{\frac{\sum_{i &gt; d}\lambda_i}{\sum_i \lambda_i}},\]</span></p>
 <p>where the <span class="math inline">\(\lambda_i\)</span> are the classical-MDS eigenvalues of the chart
@@ -177,10 +177,10 @@ values; normalising gives the expression above.</p>
 <div class="figure" style="text-align: center">
 <span id="fig:bench-fig-spectrum" style="display:block;"></span>
 <img alt="Two panels. Panel A is a bar chart of four bars, decreasing from about 0.43 to about 0.06, labelled as shares of chart variance. Panel B is a line falling from about 0.75 at target dimension one, through 0.53 and 0.25, to zero at target dimension four; black cross markers sit exactly on the line at all four points." src="08-building-benchmarks_files/figure-html/bench-fig-spectrum-1.png" width="90%"><p class="caption">
-Figure 8.3: The chart spectrum of one product cell, and the bound it produces. Panel A: the four eigenvalues of the four-dimensional chart, as shares of its variance. Panel B: the bound at each target dimension, as a line, with the rank-d projection of the chart drawn on top of it as crosses. The tail of A is the square of B.
+Figure 8.6: The chart spectrum of one product cell, and the bound it produces. Panel A: the four eigenvalues of the four-dimensional chart, as shares of its variance. Panel B: the bound at each target dimension, as a line, with the rank-d projection of the chart drawn on top of it as crosses. The tail of A is the square of B.
 </p>
 </div>
-<p>Figure <a href="benchmarks.html#fig:bench-fig-spectrum">8.3</a> shows why it is a bound rather than a
+<p>Figure <a href="benchmarks.html#fig:bench-fig-spectrum">8.6</a> shows why it is a bound rather than a
 guess: <strong>it is attained.</strong> The crosses in panel B are the chart projected onto
 its own top <span class="math inline">\(d\)</span> principal directions, scored by the same function every method
 in the book is scored by. They sit on the line, to
@@ -193,15 +193,15 @@ the noise model or with the sample’s difficulty, so “every method landed wit
 a few per cent of the floor” is a statement about a regime rather than about a
 lucky draw.</p>
 </div>
-<div class="section level2" id="lifting-to-arbitrary-ambient-dimension" number="8.4.4">
+<div class="section level2" id="lifting-to-arbitrary-ambient-dimension" number="8.4.8">
 <h2>
-<span class="header-section-number">8.4.4</span> Lifting to arbitrary ambient dimension<a aria-label="anchor" class="anchor" href="#lifting-to-arbitrary-ambient-dimension"><i class="fas fa-link"></i></a>
+<span class="header-section-number">8.4.8</span> Lifting to arbitrary ambient dimension<a aria-label="anchor" class="anchor" href="#lifting-to-arbitrary-ambient-dimension"><i class="fas fa-link"></i></a>
 </h2>
 <p>Real data does not arrive in three dimensions, and a method that only works when
 the ambient dimension is small should be caught by that rather than flattered by
 it. <code>lift()</code> maps a sample into <span class="math inline">\(\mathbb{R}^D\)</span> through a random orthonormal
 matrix.</p>
-<div class="sourceCode" id="cb58"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb62"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">lf</span> <span class="op">&lt;-</span> <span class="fu">lift</span><span class="op">(</span><span class="va">pr</span>, D <span class="op">=</span> <span class="fl">50L</span>, seed <span class="op">=</span> <span class="fl">20260901L</span><span class="op">)</span></span>
 <span><span class="va">dist_change</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">max</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">abs</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/matrix.html">as.matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/dist.html">dist</a></span><span class="op">(</span><span class="va">lf</span><span class="op">$</span><span class="va">X</span><span class="op">)</span><span class="op">)</span> <span class="op">-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html">as.matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/dist.html">dist</a></span><span class="op">(</span><span class="va">pr</span><span class="op">$</span><span class="va">X</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span>ambient <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html">ncol</a></span><span class="op">(</span><span class="va">lf</span><span class="op">$</span><span class="va">X</span><span class="op">)</span>,</span>
@@ -324,7 +324,7 @@ responding to. <code>lift()</code> moves the first alone.</p>
 <li><a href="https://github.com/r-heller/folding-in-r/edit/main/08-building-benchmarks.Rmd" id="book-edit">Edit this page <i class="fab fa-github"></i></a></li>
 </ul>
 </div>
-<ul class="nav navbar-nav"><li><a href="#products-raising-intrinsic-dimension-without-losing-truth" class="nav-link" data-scroll-target="#products-raising-intrinsic-dimension-without-losing-truth">8.4.3 Products: raising intrinsic dimension without losing truth</a></li><li><a href="#lifting-to-arbitrary-ambient-dimension" class="nav-link" data-scroll-target="#lifting-to-arbitrary-ambient-dimension">8.4.4 Lifting to arbitrary ambient dimension</a></li></ul></nav>
+<ul class="nav navbar-nav"><li><a href="#products-raising-intrinsic-dimension-without-losing-truth" class="nav-link" data-scroll-target="#products-raising-intrinsic-dimension-without-losing-truth">8.4.7 Products: raising intrinsic dimension without losing truth</a></li><li><a href="#lifting-to-arbitrary-ambient-dimension" class="nav-link" data-scroll-target="#lifting-to-arbitrary-ambient-dimension">8.4.8 Lifting to arbitrary ambient dimension</a></li></ul></nav>
 </div>
 </div>
 </div> <!-- .container -->

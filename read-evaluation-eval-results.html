@@ -144,7 +144,7 @@ they share because the normalised Procrustes score also lives on the unit
 interval. Trustworthiness and continuity are two flat lines at the top of the
 panel. They do not separate a configuration whose error is zero from one whose
 error reaches a fifth of the chart’s radius, at any fold angle in the sweep.</p>
-<div class="sourceCode" id="cb68"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb72"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">amb</span> <span class="op">&lt;-</span> <span class="va">inv</span><span class="op">[</span><span class="va">inv</span><span class="op">$</span><span class="va">reference</span> <span class="op">==</span> <span class="st">"ambient"</span>, <span class="op">]</span></span>
 <span><span class="va">amb</span><span class="op">$</span><span class="va">margin</span> <span class="op">&lt;-</span> <span class="va">amb</span><span class="op">$</span><span class="va">pca2</span> <span class="op">-</span> <span class="va">amb</span><span class="op">$</span><span class="va">truth</span>      <span class="co"># positive when the evaluator prefers PCA</span></span>
 <span><span class="va">big</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">max</a></span><span class="op">(</span><span class="va">prov</span><span class="op">$</span><span class="va">n</span><span class="op">)</span></span>

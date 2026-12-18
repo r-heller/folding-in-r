@@ -135,7 +135,7 @@ teeth the straight chart segment leaves the sheet and chart distance is a <em>lo
 bound</em> on the geodesic — Chapter <a href="folding-geometry.html#folding-geometry">2</a> measures this. An answer
 key that understates long distances penalises the geodesic method specifically,
 which is exactly the comparison being made.</p>
-<div class="sourceCode" id="cb85"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb89"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">labs</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/unique.html">unique</a></span><span class="op">(</span><span class="va">ctl</span><span class="op">$</span><span class="va">label</span><span class="op">[</span><span class="va">ctl</span><span class="op">$</span><span class="va">kind</span> <span class="op">==</span> <span class="st">"crease"</span><span class="op">]</span><span class="op">)</span></span>
 <span><span class="va">exit</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html">vapply</a></span><span class="op">(</span><span class="va">labs</span>, <span class="kw">function</span><span class="op">(</span><span class="va">l</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">q</span>   <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html">as.numeric</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/strsplit.html">strsplit</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/grep.html">sub</a></span><span class="op">(</span><span class="st">"^miura"</span>, <span class="st">""</span>, <span class="va">l</span><span class="op">)</span>, <span class="st">"/"</span><span class="op">)</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">)</span></span>
@@ -216,7 +216,7 @@ and the place to see how settled their role became. Balasubramanian and Schwartz
 gap-to-spacing argument this chapter’s first axis rests on.</p>
 <p>On the answer key, Schoeneman et al. <span class="citation">(<a href="references.html#ref-schoeneman2017error">10</a>)</span> is the paper that
 noticed the Archimedean roll’s chart was not isometric and proposed the Euler
-replacement, and Mahapatra and Chandola <span class="citation">(<a href="references.html#ref-mahapatra2018learning">38</a>)</span> use it. This
+replacement, and Mahapatra and Chandola <span class="citation">(<a href="references.html#ref-mahapatra2018learning">40</a>)</span> use it. This
 chapter’s contribution is not the observation but its size.</p>
 <p>On what a comparison of this kind can establish, Espadoto et al.
 <span class="citation">(<a href="references.html#ref-espadoto2021survey">4</a>)</span> survey the quantitative benchmarks and Machado et al.

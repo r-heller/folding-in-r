@@ -169,7 +169,7 @@ the point of having run the experiment rather than described it.</p>
 <h2>
 <span class="header-section-number">9.2</span> Setup<a aria-label="anchor" class="anchor" href="#eval-setup"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb62"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb66"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">audit</span> <span class="op">&lt;-</span> <span class="fu">read_run</span><span class="op">(</span><span class="st">"data/processed/evaluator-audit.rds"</span>, <span class="st">"d7982cf7eb3afe7d"</span><span class="op">)</span></span>
 <span><span class="va">pilot</span> <span class="op">&lt;-</span> <span class="fu">read_run</span><span class="op">(</span><span class="st">"data/processed/evaluator-audit-pilot.rds"</span>, <span class="st">"736906d41b87b8b3"</span><span class="op">)</span></span>
 <span><span class="va">grid</span>  <span class="op">&lt;-</span> <span class="fu">read_run</span><span class="op">(</span><span class="st">"data/processed/benchmark-grid.rds"</span>,  <span class="st">"2483a468d82d4d64"</span><span class="op">)</span></span>
@@ -205,7 +205,7 @@ the point of having run the experiment rather than described it.</p>
 </h3>
 <p>There is exactly one alignment convention in this book, and it lives in
 <code>procrustes_align()</code>. It is the <strong>full</strong> Procrustes fit
-<span class="citation">(<a href="references.html#ref-gower1975procrustes">24</a>,<a href="references.html#ref-schonemann1966procrustes">34</a>)</span>: the similarity group of
+<span class="citation">(<a href="references.html#ref-gower1975procrustes">24</a>,<a href="references.html#ref-schonemann1966procrustes">36</a>)</span>: the similarity group of
 translation, rotation, <strong>reflection</strong> and one isotropic scale, and nothing else.</p>
 <p>Each admission is a decision about what “the same chart” means.</p>
 <p><em>Translation and rotation</em> are free because a chart has no origin and no
@@ -221,7 +221,7 @@ detail carries the whole argument: the rotation is taken as <span class="math in
 singular value decomposition of the cross-product matrix, with <strong>no determinant
 correction</strong>. A version that forced <span class="math inline">\(\det R = 1\)</span> would score an exactly mirrored
 recovery as a failure.</p>
-<div class="sourceCode" id="cb63"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb67"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">rot</span>    <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">a</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html">matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Trig.html">cos</a></span><span class="op">(</span><span class="va">a</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/Trig.html">sin</a></span><span class="op">(</span><span class="va">a</span><span class="op">)</span>, <span class="op">-</span><span class="fu"><a href="https://rdrr.io/r/base/Trig.html">sin</a></span><span class="op">(</span><span class="va">a</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/Trig.html">cos</a></span><span class="op">(</span><span class="va">a</span><span class="op">)</span><span class="op">)</span>, <span class="fl">2L</span>, <span class="fl">2L</span><span class="op">)</span></span>
 <span><span class="va">moved</span>  <span class="op">&lt;-</span> <span class="fl">2.7</span> <span class="op">*</span> <span class="va">U</span> <span class="op"><a href="https://rdrr.io/r/base/matmult.html">%*%</a></span> <span class="fu">rot</span><span class="op">(</span><span class="fl">1.1</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html">matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">4</span>, <span class="op">-</span><span class="fl">9</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">U</span><span class="op">)</span>, <span class="fl">2L</span>, byrow <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="va">mirror</span> <span class="op">&lt;-</span> <span class="va">moved</span> <span class="op"><a href="https://rdrr.io/r/base/matmult.html">%*%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html">matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">1</span>, <span class="fl">0</span>, <span class="fl">0</span>, <span class="fl">1</span><span class="op">)</span>, <span class="fl">2L</span>, <span class="fl">2L</span><span class="op">)</span></span>
@@ -272,7 +272,7 @@ disagree.</p>
 here against a <strong>reference geometry</strong> <span class="math inline">\(D\)</span> and a neighbourhood size <span class="math inline">\(k\)</span>. Write
 <span class="math inline">\(r_{ij}\)</span> for the rank of point <span class="math inline">\(j\)</span> in point <span class="math inline">\(i\)</span>’s ordering under <span class="math inline">\(D\)</span>, and
 <span class="math inline">\(\hat r_{ij}\)</span> for the same rank in the embedding.</p>
-<p><strong>Trustworthiness</strong> and <strong>continuity</strong> <span class="citation">(<a href="references.html#ref-venna2001neighborhood">35</a>,<a href="references.html#ref-kaski2003trustworthiness">36</a>)</span> charge the embedding for the neighbours it invents
+<p><strong>Trustworthiness</strong> and <strong>continuity</strong> <span class="citation">(<a href="references.html#ref-venna2001neighborhood">37</a>,<a href="references.html#ref-kaski2003trustworthiness">38</a>)</span> charge the embedding for the neighbours it invents
 and the neighbours it loses:</p>
 <p><span class="math display">\[M_1(k) = 1 - A(k)\sum_{i}\sum_{j \in U_k(i)}\big(r_{ij} - k\big), \qquad
   M_2(k) = 1 - A(k)\sum_{i}\sum_{j \in V_k(i)}\big(\hat r_{ij} - k\big),\]</span></p>
@@ -285,7 +285,7 @@ is why <span class="math inline">\(M_1 = 0\)</span> is a floor rather than merel
 are explicit that it is a <em>scaling</em>, not a proven bound on what a real
 projection can attain, so a value slightly below zero is not necessarily a bug
 and nothing here clamps one. Read as an information-retrieval pair they are
-precision and recall of the neighbourhood <span class="citation">(<a href="references.html#ref-venna2010information">37</a>)</span>.</p>
+precision and recall of the neighbourhood <span class="citation">(<a href="references.html#ref-venna2010information">39</a>)</span>.</p>
 <p><strong><span class="math inline">\(Q_{NX}(K)\)</span></strong> is read off the co-ranking matrix of Lee and Verleysen
 <span class="citation">(<a href="references.html#ref-lee2009quality">32</a>)</span>, <span class="math inline">\(Q[k, l]\)</span> counting the ordered pairs at rank <span class="math inline">\(k\)</span> in the
 reference and <span class="math inline">\(l\)</span> in the embedding. Its top-left block is the fraction of
@@ -330,7 +330,7 @@ Isomap’s internal geometry <span class="citation">(<a href="references.html#re
 rather than <code>data</code> to keep that visible at the call site.</p>
 <p>The book’s own grid uses two of them at once, and the fact is worth stating
 plainly because it is invisible in the output.</p>
-<div class="sourceCode" id="cb64"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb68"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">D_amb</span> <span class="op">&lt;-</span> <span class="fu">reference_dist</span><span class="op">(</span><span class="va">m</span>, <span class="st">"ambient"</span><span class="op">)</span></span>
 <span><span class="va">D_cha</span> <span class="op">&lt;-</span> <span class="fu">reference_dist</span><span class="op">(</span><span class="va">m</span>, <span class="st">"chart"</span><span class="op">)</span></span>
 <span></span>
@@ -400,7 +400,7 @@ preservation and <span class="math inline">\(Q_{NX}\)</span> mostly do not inver
 chart first almost everywhere, with a bump near <span class="math inline">\(\theta\)</span> = 0.05 where the
 two candidates are barely distinguishable, and a low ragged band at the largest
 <span class="math inline">\(k\)</span> that only becomes a majority in the last cell of the sweep.</p>
-<div class="sourceCode" id="cb65"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb69"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">inv</span> <span class="op">&lt;-</span> <span class="va">audit</span><span class="op">$</span><span class="va">inversions</span></span>
 <span><span class="va">flat_inversions</span>  <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">inv</span><span class="op">$</span><span class="va">inverted</span><span class="op">[</span><span class="va">inv</span><span class="op">$</span><span class="va">theta</span> <span class="op">==</span> <span class="fl">0</span><span class="op">]</span><span class="op">)</span></span>
 <span><span class="va">chart_inversions</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">inv</span><span class="op">$</span><span class="va">inverted</span><span class="op">[</span><span class="va">inv</span><span class="op">$</span><span class="va">reference</span> <span class="op">==</span> <span class="st">"chart"</span><span class="op">]</span><span class="op">)</span></span>
@@ -438,7 +438,7 @@ The contraction factor is <span class="math inline">\(\sin(\rho/2)\)</span> <em>
 straddling a fold contracts while a pair of the same chart distance inside one
 facet does not, and their order swaps. Neighbour identity therefore changes,
 and the amount it changes is measurable.</p>
-<div class="sourceCode" id="cb66"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb70"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">rk</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">D</span><span class="op">)</span> <span class="op">{</span> <span class="fu"><a href="https://rdrr.io/r/base/diag.html">diag</a></span><span class="op">(</span><span class="va">D</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="op">-</span><span class="cn">Inf</span></span>
 <span>                    <span class="fu"><a href="https://rdrr.io/r/base/t.html">t</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/apply.html">apply</a></span><span class="op">(</span><span class="va">D</span>, <span class="fl">1L</span>, <span class="va">rank</span>, ties.method <span class="op">=</span> <span class="st">"first"</span><span class="op">)</span><span class="op">)</span> <span class="op">-</span> <span class="fl">1L</span> <span class="op">}</span></span>
 <span><span class="va">agree</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">r1</span>, <span class="va">r2</span>, <span class="va">K</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/colSums.html">rowSums</a></span><span class="op">(</span><span class="va">r1</span> <span class="op">&gt;=</span> <span class="fl">1L</span> <span class="op">&amp;</span> <span class="va">r1</span> <span class="op">&lt;=</span> <span class="va">K</span> <span class="op">&amp;</span> <span class="va">r2</span> <span class="op">&gt;=</span> <span class="fl">1L</span> <span class="op">&amp;</span> <span class="va">r2</span> <span class="op">&lt;=</span> <span class="va">K</span><span class="op">)</span><span class="op">)</span> <span class="op">/</span> <span class="va">K</span></span>
@@ -463,7 +463,7 @@ because it is right.</p>
 <p>The obvious repair is to keep the metric and replace the reference: score against
 estimated geodesics instead of ambient distance, which is what a practitioner
 who has read Isomap would reach for. It does nothing, and it cannot.</p>
-<div class="sourceCode" id="cb67"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb71"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">D_gra</span> <span class="op">&lt;-</span> <span class="fu">reference_dist</span><span class="op">(</span><span class="va">m</span>, <span class="st">"graph"</span>, k <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">max</a></span><span class="op">(</span><span class="va">prov</span><span class="op">$</span><span class="va">k</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">rg</span>    <span class="op">&lt;-</span> <span class="fu">rk</span><span class="op">(</span><span class="va">D_gra</span><span class="op">)</span></span>
 <span></span>
@@ -525,7 +525,7 @@ they share because the normalised Procrustes score also lives on the unit
 interval. Trustworthiness and continuity are two flat lines at the top of the
 panel. They do not separate a configuration whose error is zero from one whose
 error reaches a fifth of the chart’s radius, at any fold angle in the sweep.</p>
-<div class="sourceCode" id="cb68"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb72"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">amb</span> <span class="op">&lt;-</span> <span class="va">inv</span><span class="op">[</span><span class="va">inv</span><span class="op">$</span><span class="va">reference</span> <span class="op">==</span> <span class="st">"ambient"</span>, <span class="op">]</span></span>
 <span><span class="va">amb</span><span class="op">$</span><span class="va">margin</span> <span class="op">&lt;-</span> <span class="va">amb</span><span class="op">$</span><span class="va">pca2</span> <span class="op">-</span> <span class="va">amb</span><span class="op">$</span><span class="va">truth</span>      <span class="co"># positive when the evaluator prefers PCA</span></span>
 <span><span class="va">big</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">max</a></span><span class="op">(</span><span class="va">prov</span><span class="op">$</span><span class="va">n</span><span class="op">)</span></span>
@@ -758,7 +758,7 @@ embedding and a bad one.</p>
 normalised Procrustes error <em>any</em> <span class="math inline">\(d\)</span>-dimensional configuration of these points
 could achieve — the tail of the chart’s own spectrum, by Eckart–Young
 <span class="citation">(<a href="references.html#ref-eckart1936approximation">18</a>)</span>.</p>
-<div class="sourceCode" id="cb69"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb73"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">floor_2d</span> <span class="op">&lt;-</span> <span class="fu">metric_floor</span><span class="op">(</span><span class="va">m</span>, <span class="fl">2L</span><span class="op">)</span></span>
 <span><span class="va">floor_1d</span> <span class="op">&lt;-</span> <span class="fu">metric_floor</span><span class="op">(</span><span class="va">m</span>, <span class="fl">1L</span><span class="op">)</span></span>
 <span><span class="va">prod4</span>    <span class="op">&lt;-</span> <span class="fu">product_manifold</span><span class="op">(</span><span class="va">m</span>, <span class="fu">sample_manifold</span><span class="op">(</span><span class="va">p</span>, theta <span class="op">=</span> <span class="fl">0.5</span>, n <span class="op">=</span> <span class="va">N_DEFAULT</span>,</span>
@@ -783,7 +783,7 @@ above is the score a <em>perfect</em> embedding attains under each convention. W
 that number is 0.58, an embedding scoring
 0.58 has not half failed. It has succeeded, and the
 shortfall belongs to the metric.</p>
-<div class="sourceCode" id="cb70"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb74"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">DU</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html">as.matrix</a></span><span class="op">(</span><span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/dist.html">dist</a></span><span class="op">(</span><span class="va">U</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">11L</span><span class="op">)</span></span>
 <span><span class="va">J</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html">matrix</a></span><span class="op">(</span><span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">rnorm</a></span><span class="op">(</span><span class="fl">2L</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">U</span><span class="op">)</span><span class="op">)</span>, ncol <span class="op">=</span> <span class="fl">2L</span><span class="op">)</span></span>
@@ -924,8 +924,8 @@ biology, and it is all this chapter claims.</p>
 <code>scripts/run-evaluator-audit.R</code>, which also writes the pilot under <code>--pilot</code>.
 It carries its own provenance and this chapter refuses to render against a
 different run.</p>
-<div class="sourceCode" id="cb71"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb71-1"><a href="evaluation.html#cb71-1" tabindex="-1"></a><span class="ex">Rscript</span> scripts/run-evaluator-audit.R <span class="at">--pilot</span>   <span class="co"># the narrow decision run</span></span>
-<span id="cb71-2"><a href="evaluation.html#cb71-2" tabindex="-1"></a><span class="ex">Rscript</span> scripts/run-evaluator-audit.R           <span class="co"># the full sweep</span></span></code></pre></div>
+<div class="sourceCode" id="cb75"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb75-1"><a href="evaluation.html#cb75-1" tabindex="-1"></a><span class="ex">Rscript</span> scripts/run-evaluator-audit.R <span class="at">--pilot</span>   <span class="co"># the narrow decision run</span></span>
+<span id="cb75-2"><a href="evaluation.html#cb75-2" tabindex="-1"></a><span class="ex">Rscript</span> scripts/run-evaluator-audit.R           <span class="co"># the full sweep</span></span></code></pre></div>
 <p>The metric definitions are in <code>R/metrics.R</code> and every identity used above is a
 test in <code>tests/testthat/test-metrics.R</code>: that reflection alone is free, which is
 what forbids a determinant-one fit; that <span class="math inline">\(A(k)\)</span> agrees with a brute-forced worst
@@ -942,9 +942,9 @@ it. Run them with <code>Rscript tests/testthat.R</code>.</p>
 </h2>
 <p>Lee and Verleysen’s textbook <span class="citation">(<a href="references.html#ref-lee2007nonlinear">12</a>)</span> and their co-ranking paper
 <span class="citation">(<a href="references.html#ref-lee2009quality">32</a>)</span> are the reference for everything in the rank-metric section,
-and Kaski et al. <span class="citation">(<a href="references.html#ref-kaski2003trustworthiness">36</a>)</span> is the primary for trustworthiness
-and continuity — with Venna and Kaski <span class="citation">(<a href="references.html#ref-venna2001neighborhood">35</a>)</span> for priority and
-the information-retrieval reading <span class="citation">(<a href="references.html#ref-venna2010information">37</a>)</span> for why the pair is a
+and Kaski et al. <span class="citation">(<a href="references.html#ref-kaski2003trustworthiness">38</a>)</span> is the primary for trustworthiness
+and continuity — with Venna and Kaski <span class="citation">(<a href="references.html#ref-venna2001neighborhood">37</a>)</span> for priority and
+the information-retrieval reading <span class="citation">(<a href="references.html#ref-venna2010information">39</a>)</span> for why the pair is a
 pair. Espadoto et al. <span class="citation">(<a href="references.html#ref-espadoto2021survey">4</a>)</span> survey what is actually reported in
 practice, which is the target of the agreement result above.</p>
 <p>On the adversarial side, Machado et al. <span class="citation">(<a href="references.html#ref-machado2025necessary">3</a>)</span> is the direct

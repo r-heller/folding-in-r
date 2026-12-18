@@ -6,16 +6,16 @@
 <meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
 <title>A Notation | Folding in R</title>
 <meta content="R. Heller" name="author"/>
-<meta content="R. Heller · Date: 2026-07-29 · Last changed: 2026-08-30   Symbols Symbol Meaning \(\theta\) Folding parameter; the difficulty axis. \(\theta = 0\) is the flat sheet \(\rho\) Dihedral angle at a..." name="description"/>
+<meta content="R. Heller · Date: 2026-07-29 · Last changed: 2026-12-18   Symbols Symbol Meaning \(\theta\) Path fraction from flat to the endpoint for each pattern \(\beta\), \(s\), \(w\) Half the turn per..." name="description"/>
 <meta content="bookdown 0.47 with bs4_book()" name="generator"/>
 <meta content="A Notation | Folding in R" property="og:title"/>
 <meta content="book" property="og:type"/>
 <meta content="https://r-heller.github.io/folding-in-r/notation.html" property="og:url"/>
 <meta content="https://r-heller.github.io/folding-in-r/images/cover.png" property="og:image"/>
-<meta content="R. Heller · Date: 2026-07-29 · Last changed: 2026-08-30   Symbols Symbol Meaning \(\theta\) Folding parameter; the difficulty axis. \(\theta = 0\) is the flat sheet \(\rho\) Dihedral angle at a..." property="og:description"/>
+<meta content="R. Heller · Date: 2026-07-29 · Last changed: 2026-12-18   Symbols Symbol Meaning \(\theta\) Path fraction from flat to the endpoint for each pattern \(\beta\), \(s\), \(w\) Half the turn per..." property="og:description"/>
 <meta content="summary" name="twitter:card"/>
 <meta content="A Notation | Folding in R" name="twitter:title"/>
-<meta content="R. Heller · Date: 2026-07-29 · Last changed: 2026-08-30   Symbols Symbol Meaning \(\theta\) Folding parameter; the difficulty axis. \(\theta = 0\) is the flat sheet \(\rho\) Dihedral angle at a..." name="twitter:description"/>
+<meta content="R. Heller · Date: 2026-07-29 · Last changed: 2026-12-18   Symbols Symbol Meaning \(\theta\) Path fraction from flat to the endpoint for each pattern \(\beta\), \(s\), \(w\) Half the turn per..." name="twitter:description"/>
 <meta content="https://r-heller.github.io/folding-in-r/images/cover.png" name="twitter:image"/>
 <!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script crossorigin="anonymous" src="https://kit.fontawesome.com/6ecbd6c532.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
 <link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet"/>
@@ -122,7 +122,7 @@
 </h1><nav aria-label="Book and chapter downloads" class="book-downloads book-downloads--unified"><div class="book-download-group"><span class="book-download-label">Entire book</span><a aria-label="Download entire book as PDF" download="" href="folding-in-r.pdf" title="Download entire book as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download entire book as EPUB" download="" href="folding-in-r.epub" title="Download entire book as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div><div class="book-download-group"><span class="book-download-label">This chapter</span><a aria-label="Download this chapter as PDF" download="" href="downloads/chapters/notation.pdf" title="Download this chapter as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download this chapter as EPUB" download="" href="downloads/chapters/notation.epub" title="Download this chapter as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div></nav>
 <!-- page-provenance:start -->
 <div class="page-provenance">
-<p><em>R. Heller · Date: 2026-07-29 · Last changed: 2026-08-30</em></p>
+<p><em>R. Heller · Date: 2026-07-29 · Last changed: 2026-12-18</em></p>
 </div>
 <!-- page-provenance:end -->
 <!-- TODO: fill as the formal apparatus stabilises in Chapters 2, 3 and 9. -->
@@ -141,43 +141,50 @@
 <tbody>
 <tr class="odd">
 <td><span class="math inline">\(\theta\)</span></td>
-<td>Folding parameter; the difficulty axis. <span class="math inline">\(\theta = 0\)</span> is the flat sheet</td>
+<td>Path fraction from flat to the endpoint for each pattern</td>
 </tr>
 <tr class="even">
+<td>
+<span class="math inline">\(\beta\)</span>, <span class="math inline">\(s\)</span>, <span class="math inline">\(w\)</span>
+</td>
+<td>Half the turn per pitch, chord sagitta and axial row spacing in <a href="benchmarks.html#bench-open">Chapter 8</a>
+</td>
+</tr>
+<tr class="odd">
 <td><span class="math inline">\(\rho\)</span></td>
 <td>Dihedral angle at a crease. <span class="math inline">\(\rho = \pi\)</span> when <span class="math inline">\(\theta = 0\)</span>; derived from <span class="math inline">\(\theta\)</span>, not a second name for it</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><span class="math inline">\(a, b, \alpha\)</span></td>
 <td>Miura-ori cell parameters</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><span class="math inline">\(M, V\)</span></td>
 <td>Mountain and valley creases</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><span class="math inline">\(k\)</span></td>
 <td>Neighbourhood size for kNN-graph methods</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><span class="math inline">\(D\)</span></td>
 <td>Ambient dimension after linear lift</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><span class="math inline">\(\mathcal{M}\)</span></td>
 <td>The folded manifold in <span class="math inline">\(\mathbb{R}^3\)</span>
 </td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><span class="math inline">\(\mathcal{U}\)</span></td>
 <td>The exact unfolding — ground truth in <span class="math inline">\(\mathbb{R}^2\)</span>
 </td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><span class="math inline">\(d_A\)</span></td>
 <td>Ambient distance, measured in <span class="math inline">\(\mathbb{R}^3\)</span> through the fold</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><span class="math inline">\(d_U\)</span></td>
 <td>Intrinsic (path) distance, measured along the surface — equal to Euclidean distance in <span class="math inline">\(\mathcal{U}\)</span>
 </td>

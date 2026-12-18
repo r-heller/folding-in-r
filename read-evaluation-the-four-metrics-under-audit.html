@@ -130,7 +130,7 @@
 here against a <strong>reference geometry</strong> <span class="math inline">\(D\)</span> and a neighbourhood size <span class="math inline">\(k\)</span>. Write
 <span class="math inline">\(r_{ij}\)</span> for the rank of point <span class="math inline">\(j\)</span> in point <span class="math inline">\(i\)</span>’s ordering under <span class="math inline">\(D\)</span>, and
 <span class="math inline">\(\hat r_{ij}\)</span> for the same rank in the embedding.</p>
-<p><strong>Trustworthiness</strong> and <strong>continuity</strong> <span class="citation">(<a href="references.html#ref-venna2001neighborhood">35</a>,<a href="references.html#ref-kaski2003trustworthiness">36</a>)</span> charge the embedding for the neighbours it invents
+<p><strong>Trustworthiness</strong> and <strong>continuity</strong> <span class="citation">(<a href="references.html#ref-venna2001neighborhood">37</a>,<a href="references.html#ref-kaski2003trustworthiness">38</a>)</span> charge the embedding for the neighbours it invents
 and the neighbours it loses:</p>
 <p><span class="math display">\[M_1(k) = 1 - A(k)\sum_{i}\sum_{j \in U_k(i)}\big(r_{ij} - k\big), \qquad
   M_2(k) = 1 - A(k)\sum_{i}\sum_{j \in V_k(i)}\big(\hat r_{ij} - k\big),\]</span></p>
@@ -143,7 +143,7 @@ is why <span class="math inline">\(M_1 = 0\)</span> is a floor rather than merel
 are explicit that it is a <em>scaling</em>, not a proven bound on what a real
 projection can attain, so a value slightly below zero is not necessarily a bug
 and nothing here clamps one. Read as an information-retrieval pair they are
-precision and recall of the neighbourhood <span class="citation">(<a href="references.html#ref-venna2010information">37</a>)</span>.</p>
+precision and recall of the neighbourhood <span class="citation">(<a href="references.html#ref-venna2010information">39</a>)</span>.</p>
 <p><strong><span class="math inline">\(Q_{NX}(K)\)</span></strong> is read off the co-ranking matrix of Lee and Verleysen
 <span class="citation">(<a href="references.html#ref-lee2009quality">32</a>)</span>, <span class="math inline">\(Q[k, l]\)</span> counting the ordered pairs at rank <span class="math inline">\(k\)</span> in the
 reference and <span class="math inline">\(l\)</span> in the embedding. Its top-left block is the fraction of
@@ -188,7 +188,7 @@ Isomap’s internal geometry <span class="citation">(<a href="references.html#re
 rather than <code>data</code> to keep that visible at the call site.</p>
 <p>The book’s own grid uses two of them at once, and the fact is worth stating
 plainly because it is invisible in the output.</p>
-<div class="sourceCode" id="cb64"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb68"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">D_amb</span> <span class="op">&lt;-</span> <span class="fu">reference_dist</span><span class="op">(</span><span class="va">m</span>, <span class="st">"ambient"</span><span class="op">)</span></span>
 <span><span class="va">D_cha</span> <span class="op">&lt;-</span> <span class="fu">reference_dist</span><span class="op">(</span><span class="va">m</span>, <span class="st">"chart"</span><span class="op">)</span></span>
 <span></span>
