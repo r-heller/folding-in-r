@@ -169,15 +169,25 @@
 </h2>
 <p>A random split of densely spaced marks leaves most test points next to a training point. Interpolation across a missing stretch asks a harder question. Holding out an entire fold asks another one. Record which of these tasks the reported error describes.</p>
 </div>
-<div class="section level2" id="learn-reproduce" number="7.8">
+<div class="section level2" id="learn-loop" number="7.8">
 <h2>
-<span class="header-section-number">7.8</span> Reproduce the argument<a aria-label="anchor" class="anchor" href="#learn-reproduce"><i class="fas fa-link"></i></a>
+<span class="header-section-number">7.8</span> Where must a one-dimensional code fail on a loop?<a aria-label="anchor" class="anchor" href="#learn-loop"><i class="fas fa-link"></i></a>
+</h2>
+<p>Join the ends of the strip to make a circle and place twelve marks at equal intervals. Give the encoder one real-valued coordinate. A continuous scalar function on the circle has a minimum and a maximum. Unless the function is constant, two arcs connect a minimum to a maximum. On each arc the function passes through every intermediate value. Two distinct positions must therefore share a code. A deterministic decoder receiving that value cannot return both positions exactly.</p>
+<p>The finite experiment is subtler. A network can assign twelve different values to the twelve observed marks and interpolate sharply between two of them. A small training error on the marks can hide the collision. Keep the fitted network fixed and evaluate the midpoints of all twelve arcs. Refine the two intervals with the largest reconstruction errors and keep track of their angular positions. Plot the scalar code against angle as well as the decoded points on the circle.</p>
+<p>Repeat the fit after rotating the training grid by half a step. An error concentrated near a different gap suggests that the training sample influences where the network places the difficult transition. Report the worst local error with the mean. A very narrow region of large errors can contribute little to the average and still be important to someone moving along the loop.</p>
+<p>Finally allow two real coordinates. The original circular coordinates already give a continuous, one-to-one representation in that space. This removes the particular obstruction proved above. It gives no guarantee that training will find the representation, preserve arc length or behave sensibly away from the circle. The distinction separates a limit imposed by the representation from a failure of a particular fit.</p>
+<p><a href="https://arxiv.org/abs/2102.08380">Topological Obstructions to Autoencoding</a></p>
+</div>
+<div class="section level2" id="learn-reproduce" number="7.9">
+<h2>
+<span class="header-section-number">7.9</span> Reproduce the argument<a aria-label="anchor" class="anchor" href="#learn-reproduce"><i class="fas fa-link"></i></a>
 </h2>
 <p>Draw the two coordinate axes on squared paper and mark equally spaced points on either side of the origin. Apply the stretch, record consecutive gaps, then undo it before plotting the decoded points. Keep both sets of gaps beside the drawing. The decoded positions coincide even where the gaps disagree.</p>
 </div>
-<div class="section level2" id="learn-reading" number="7.9">
+<div class="section level2" id="learn-reading" number="7.10">
 <h2>
-<span class="header-section-number">7.9</span> Further reading<a aria-label="anchor" class="anchor" href="#learn-reading"><i class="fas fa-link"></i></a>
+<span class="header-section-number">7.10</span> Further reading<a aria-label="anchor" class="anchor" href="#learn-reading"><i class="fas fa-link"></i></a>
 </h2>
 <p>The chapter on ground truth and evaluators develops the distinction between recovering neighbourhoods and recovering distances. Use the same distinction when choosing a score for a learned representation.</p>
 </div>
@@ -200,8 +210,9 @@
 <li><a class="nav-link" href="#learn-results"><span class="header-section-number">7.5</span> Reading the result</a></li>
 <li><a class="nav-link" href="#learn-diagnostics"><span class="header-section-number">7.6</span> A diagnostic at the crease</a></li>
 <li><a class="nav-link" href="#learn-limits"><span class="header-section-number">7.7</span> Limits of the comparison</a></li>
-<li><a class="nav-link" href="#learn-reproduce"><span class="header-section-number">7.8</span> Reproduce the argument</a></li>
-<li><a class="nav-link" href="#learn-reading"><span class="header-section-number">7.9</span> Further reading</a></li>
+<li><a class="nav-link" href="#learn-loop"><span class="header-section-number">7.8</span> Where must a one-dimensional code fail on a loop?</a></li>
+<li><a class="nav-link" href="#learn-reproduce"><span class="header-section-number">7.9</span> Reproduce the argument</a></li>
+<li><a class="nav-link" href="#learn-reading"><span class="header-section-number">7.10</span> Further reading</a></li>
 </ul>
 <div class="book-extra">
 <ul class="list-unstyled">

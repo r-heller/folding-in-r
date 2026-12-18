@@ -169,15 +169,25 @@
 </h2>
 <p>A high rate of matching labels can coexist with a distorted arrangement of the populations. It says little about a continuous transition within a group. The protocol here illustrates a decision and its limits. A comparison on the blood-cell data remains to be run.</p>
 </div>
-<div class="section level2" id="transfer-reproduce" number="12.8">
+<div class="section level2" id="transfer-donors" number="12.8">
 <h2>
-<span class="header-section-number">12.8</span> Reproduce the decision<a aria-label="anchor" class="anchor" href="#transfer-reproduce"><i class="fas fa-link"></i></a>
+<span class="header-section-number">12.8</span> When a perfectly mixed neighbourhood is a bad result<a aria-label="anchor" class="anchor" href="#transfer-donors"><i class="fas fa-link"></i></a>
+</h2>
+<p>Imagine two donors with 100 cells each. A rare population contributes ten cells from the first donor and none from the second. A method that keeps the ten cells together gives them neighbours from a single donor. Moving five cells from the second donor into each local neighbourhood might improve a mixing score while erasing the only coherent representation of the rare population. The data contain no second-donor example against which to check alignment for this group.</p>
+<p>Construct a table with one row per annotated population and one column per donor before scoring the embedding. For populations observed in several donors, report how often neighbours come from another donor within the same annotation. Compare that fraction with the donor composition available for that population. For a population observed in only one donor, report how often the annotation survives locally and mark cross-donor agreement as unassessable.</p>
+<p>Now repeat the comparison after holding out a whole donor. Fit every learned preprocessing step on the remaining donors and state how the held-out cells enter the map. A method requiring a joint refit answers a different deployment question from one that places a new cell into a fixed reference. Keep these results in separate columns.</p>
+<p>Return to the ten cells. The plot is compatible with a real rare state, a donor-specific effect and a technical artefact. Record what additional evidence could separate them, such as an independent sample, a technical replicate or a marker panel withheld from the embedding. A decision to collect that evidence can be a more useful outcome than choosing a winner from a single overall score.</p>
+<p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8748196/">Luecken and colleagues on integration benchmarks</a></p>
+</div>
+<div class="section level2" id="transfer-reproduce" number="12.9">
+<h2>
+<span class="header-section-number">12.9</span> Reproduce the decision<a aria-label="anchor" class="anchor" href="#transfer-reproduce"><i class="fas fa-link"></i></a>
 </h2>
 <p>Archive the selected settings, seeds, input order, neighbours and annotations with the figure. Include a table of group sizes and both summaries. In the caption, describe the largest disagreement in words so that the comparison remains intelligible without colour.</p>
 </div>
-<div class="section level2" id="transfer-reading" number="12.9">
+<div class="section level2" id="transfer-reading" number="12.10">
 <h2>
-<span class="header-section-number">12.9</span> Further reading<a aria-label="anchor" class="anchor" href="#transfer-reading"><i class="fas fa-link"></i></a>
+<span class="header-section-number">12.10</span> Further reading<a aria-label="anchor" class="anchor" href="#transfer-reading"><i class="fas fa-link"></i></a>
 </h2>
 <p>The datasets and codebook appendix explains how the reference annotations were obtained. Read that provenance alongside the benchmark results before choosing an interpretation for a new dataset.</p>
 </div>
@@ -200,8 +210,9 @@
 <li><a class="nav-link" href="#transfer-results"><span class="header-section-number">12.5</span> How to read a disagreement</a></li>
 <li><a class="nav-link" href="#transfer-diagnostics"><span class="header-section-number">12.6</span> Check the unstable cases</a></li>
 <li><a class="nav-link" href="#transfer-limits"><span class="header-section-number">12.7</span> What remains unknown</a></li>
-<li><a class="nav-link" href="#transfer-reproduce"><span class="header-section-number">12.8</span> Reproduce the decision</a></li>
-<li><a class="nav-link" href="#transfer-reading"><span class="header-section-number">12.9</span> Further reading</a></li>
+<li><a class="nav-link" href="#transfer-donors"><span class="header-section-number">12.8</span> When a perfectly mixed neighbourhood is a bad result</a></li>
+<li><a class="nav-link" href="#transfer-reproduce"><span class="header-section-number">12.9</span> Reproduce the decision</a></li>
+<li><a class="nav-link" href="#transfer-reading"><span class="header-section-number">12.10</span> Further reading</a></li>
 </ul>
 <div class="book-extra">
 <ul class="list-unstyled">

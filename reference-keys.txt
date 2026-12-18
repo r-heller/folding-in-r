@@ -153,6 +153,7 @@ learn-core
 learn-results
 learn-diagnostics
 learn-limits
+learn-loop
 learn-reproduce
 learn-reading
 benchmarks
@@ -228,6 +229,7 @@ transfer-core
 transfer-results
 transfer-diagnostics
 transfer-limits
+transfer-donors
 transfer-reproduce
 transfer-reading
 notation
