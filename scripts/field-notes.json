@@ -1,0 +1,22 @@
+{
+  "application.html": {
+    "heading": "How much does one donor decide?",
+    "label": "Luecken et al. · Benchmarking atlas-level data integration",
+    "paragraphs": [
+      "Suppose two methods differ in neighbourhood preservation by +0.08, +0.06 and −0.20 for three donors with 900, 90 and 10 cells. Weight each cell equally and the difference is +0.0754. Give each donor equal weight and it becomes −0.02. The ordering changes without moving a single point in the embedding.",
+      "Which result matters depends on the next use. The first describes a randomly drawn cell from this particular collection. The second gives each observed donor the same influence. For transfer to a new donor, show the three differences and repeat the entire fit with one donor withheld at a time. Three donors provide little information about the spread in a wider population.",
+      "Keep the mixing and preservation scores side by side. A method can move every donor closer to a shared centre and still destroy the local relationships needed for a downstream comparison. Identify a population present in several donors and inspect that trade-off within it before averaging."
+    ],
+    "reference": "https://www.nature.com/articles/s41592-021-01336-8"
+  },
+  "autoencoders.html": {
+    "heading": "A small average can hide a broken seam",
+    "label": "Goodfellow, Bengio and Courville · Autoencoders",
+    "paragraphs": [
+      "Imagine 100 equally spaced test angles on a unit circle. A decoder reconstructs 99 points exactly and places the last point at its antipode. The squared distance for that point is four, yet the mean squared distance per point is only 0.04. A uniformly imperfect reconstruction with every point displaced by 0.2 has the same mean. Only the first has a catastrophic local failure.",
+      "Rotate the sampling grid by half a step and evaluate the same fitted encoder again. Plot reconstruction distance against the original angle, with the first point repeated at the end so the seam is visible. A narrow spike that shifts between adjacent grid points calls for denser evaluation in that arc.",
+      "For a control, feed the decoder two coordinates, the cosine and sine of the angle. The identity map can reconstruct the circle exactly in that representation. If a fitted two-coordinate model still shows a spike, investigate capacity and training before attributing the error to the shape of the data."
+    ],
+    "reference": "https://www.deeplearningbook.org/contents/autoencoders.html"
+  }
+}

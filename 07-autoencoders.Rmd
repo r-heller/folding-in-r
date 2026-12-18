@@ -2,17 +2,112 @@
 
 <!-- page-provenance:start -->
 ::: {.page-provenance}
-*R. Heller · Date: 2026-07-29 · Last changed: 2026-11-09*
+*R. Heller · Date: 2026-07-29 · Last changed: 2026-12-18*
 :::
 <!-- page-provenance:end -->
 
 *Can a network learn the fold and the unfold at once?*
 
-<!-- TODO: chapter content. Outline below is the plan of record. -->
+## What would count as an unfolding? {#learn-question}
 
-**Chapter status: planned.** The items below describe work still to be implemented; this chapter does not provide a trained autoencoder or benchmark results.
+A sheet folded into a narrow fan brings distant marks on the paper close together. A camera sees a compact object. Someone tracing a path along the paper still has a long way to go. An autoencoder can learn to reproduce the camera view even if its internal map gives the two marks adjoining seats. Which part of the network would reveal that mistake?
 
-- A `torch` autoencoder with a two-unit bottleneck. (`keras` would pull TensorFlow and break clean-clone reproducibility.)
-- The only method here that learns an explicit inverse: encoder = low-dimensional representation, decoder = reconstruction in the input space.
-- Reconstruction loss is the fold–unfold identity made computable.
-- Compare the learned decoder against the true unfolding, not just against the input.
+## A strip with a known answer {#learn-setup}
+
+Start with a strip marked at equal intervals along its length. Fold it back once and leave a small gap between the two layers. Keep the original distance from the left edge in a separate table keyed by mark. Give the encoder only the folded coordinates. Reserve a contiguous run of marks on each layer for evaluation.
+
+### Which direction is the fold? {#learn-direction}
+
+Consider the full sheet and a differentiable decoder before returning to the strip. Assume a continuous fold with no self-intersection and take the intrinsic distance along the paper.
+
+It is worth being pedantic about which network is which, because the naming convention runs opposite to the physical picture.
+
+The data live on the folded surface in $\mathbb{R}^3$. The decoder $g_\phi$ maps a two-dimensional latent coordinate to a point in $\mathbb{R}^3$. It is a learned parameterisation of the folded sheet, and therefore the *fold* map. The encoder $f_\psi$ is its approximate left inverse. It flattens the surface into the plane, and is therefore the *unfolding*. What gets compared against ground truth is the encoder's output.
+
+A fitted decoder interpolates, extrapolates, and can be differentiated, which is what makes the distortion diagnostic later in this chapter possible at all. The pair $(f_\psi, g_\phi)$ is a candidate factorisation of the generative model, and the reconstruction loss is the statement that the factorisation is self-consistent.
+
+For an ideal inverse pair, applying the true fold $F$ after its inverse $F^{-1}$ recovers the observed point. The empirical objective for an encoder and decoder is
+
+$$
+\mathcal{L}(\psi, \phi) \;=\; \frac{1}{n}\sum_{i=1}^{n} \bigl\lVert\, g_\phi\!\left(f_\psi(x_i)\right) - x_i \,\bigr\rVert_2^2,
+$$
+
+with $g_\phi \circ f_\psi$ standing in for $F \circ F^{-1}$ and the sum over samples standing in for "on the surface". Driving $\mathcal{L}$ to zero certifies that the composition is the identity on the data. It certifies nothing whatever about either factor separately.
+
+## What reconstruction measures {#learn-background}
+
+The encoder assigns a code to each observed point. The decoder takes a code back to the space of observations. Squared reconstruction error measures the gap between the observed point and its decoded position. A pair of maps can agree closely on that round trip while giving very different meanings to a step in the code.
+
+## A change of coordinates {#learn-core}
+
+Imagine a successful encoder whose first coordinate follows the length of the paper. Stretch the positive half of that coordinate by a factor of two. At the entrance to the decoder, halve every positive value again. Each point returns to exactly its old position after decoding. The length of a step in the positive half of the new map has doubled. A step of the same size in the negative half has stayed fixed.
+
+This thought experiment needs no training run. The two operations cancel in the composition of the maps. A single scale factor fitted to the entire strip cannot undo the stretch on just one side. A flexible correction could conceal the very distortion that the benchmark is supposed to detect.
+
+### A linear bottleneck {#learn-subspace}
+
+Consider a network with one hidden layer of two units and a linear readout, fitted to centred observations in three dimensions. Assume a unique leading two-dimensional principal subspace, with the second eigenvalue strictly greater than the third.
+
+Strip both activations and the biases and the model becomes $\hat{x} = BAx$ with $A \in \mathbb{R}^{2\times 3}$ and $B \in \mathbb{R}^{3\times 2}$. The squared-error optimum is then the rank-two truncated SVD of the centred data. It recovers the PCA subspace exactly, up to an invertible $2 \times 2$ change of basis.
+
+That last clause is the interesting part. The subspace is identified. The coordinates on it are not. Replace $(A, B)$ by $(HA, BH^{-1})$ for any invertible $H$ and the loss is unchanged. PCA resolves the ambiguity by fiat — orthonormal, variance-ordered loadings — but nothing in the objective demands it, and the network has no reason to comply.
+
+[Baldi on linear autoencoders](https://proceedings.mlr.press/v27/baldi12a.html)
+
+### What the loss can and cannot pin down {#learn-relabel}
+
+A linear model has an invertible change of basis. In a nonlinear model the corresponding mathematical operation is a change of coordinates. A particular network architecture may restrict which changes of coordinates can actually be represented.
+
+For any diffeomorphism $h : \mathbb{R}^2 \to \mathbb{R}^2$,
+
+$$
+g_\phi \circ f_\psi \;=\; \left(g_\phi \circ h^{-1}\right) \circ \left(h \circ f_\psi\right),
+$$
+
+so the pair $(h \circ f_\psi,\; g_\phi \circ h^{-1})$ achieves *exactly* the same loss, for every $h$. Nothing in $\mathcal{L}$ prefers the isometric member.
+
+[Locatello and colleagues on identifiability](https://proceedings.mlr.press/v97/locatello19a.html)
+
+## Reading the result {#learn-results}
+
+The construction establishes that a reconstruction score alone cannot identify the original geometry. It makes no prediction about how often a fitted network will choose this particular distortion. That is an empirical question for a declared training procedure and a held-out set of folds.
+
+## A diagnostic at the crease {#learn-diagnostics}
+
+Colour each mark by its original position along the strip. Compare its nearest neighbours in the code with its neighbours on the paper. Inspect pairs from different layers separately. A short jump across the gap can be cheap in the observed space and expensive along the strip.
+
+### Local stretch in the decoder {#learn-stretch}
+
+A rigid fold is piecewise affine. Each facet is mapped by a rigid motion, and the map is continuous across creases. A ReLU network is *exactly* a piecewise-affine function with polyhedral pieces.
+
+Work on a smooth patch where the two decoder derivatives are linearly independent. At a sharp crease, use one-sided diagnostics on each adjoining facet.
+
+At a latent point $z$ the Jacobian $J_\phi(z) = \partial g_\phi / \partial z \in \mathbb{R}^{3 \times 2}$ pulls the ambient metric back to the latent plane. Its singular values $\sigma_1 \ge \sigma_2$ are the local stretch factors. A latent space that is a rigid unfolding has $\sigma_1 = \sigma_2 = c$ everywhere for a single constant $c$.
+
+The local anisotropy $\log(\sigma_1/\sigma_2)$ is zero if and only if the map is conformal at $z$. The diagnostic earns its cost because it needs no ground truth. It is computed entirely from the fitted decoder.
+
+[Arvanitidis, Hansen and Hauberg on latent geometry](https://arxiv.org/abs/1710.11379)
+
+## Limits of the comparison {#learn-limits}
+
+A random split of densely spaced marks leaves most test points next to a training point. Interpolation across a missing stretch asks a harder question. Holding out an entire fold asks another one. Record which of these tasks the reported error describes.
+
+## Where must a one-dimensional code fail on a loop? {#learn-loop}
+
+Join the ends of the strip to make a circle and place twelve marks at equal intervals. Give the encoder one real-valued coordinate. A continuous scalar function on the circle has a minimum and a maximum. Unless the function is constant, two arcs connect a minimum to a maximum. On each arc the function passes through every intermediate value. Two distinct positions must therefore share a code. A deterministic decoder receiving that value cannot return both positions exactly.
+
+The finite experiment is subtler. A network can assign twelve different values to the twelve observed marks and interpolate sharply between two of them. A small training error on the marks can hide the collision. Keep the fitted network fixed and evaluate the midpoints of all twelve arcs. Refine the two intervals with the largest reconstruction errors and keep track of their angular positions. Plot the scalar code against angle as well as the decoded points on the circle.
+
+Repeat the fit after rotating the training grid by half a step. An error concentrated near a different gap suggests that the training sample influences where the network places the difficult transition. Report the worst local error with the mean. A very narrow region of large errors can contribute little to the average and still be important to someone moving along the loop.
+
+Finally allow two real coordinates. The original circular coordinates already give a continuous, one-to-one representation in that space. This removes the particular obstruction proved above. It gives no guarantee that training will find the representation, preserve arc length or behave sensibly away from the circle. The distinction separates a limit imposed by the representation from a failure of a particular fit.
+
+[Topological Obstructions to Autoencoding](https://arxiv.org/abs/2102.08380)
+
+## Reproduce the argument {#learn-reproduce}
+
+Draw the two coordinate axes on squared paper and mark equally spaced points on either side of the origin. Apply the stretch, record consecutive gaps, then undo it before plotting the decoded points. Keep both sets of gaps beside the drawing. The decoded positions coincide even where the gaps disagree.
+
+## Further reading {#learn-reading}
+
+The chapter on ground truth and evaluators develops the distinction between recovering neighbourhoods and recovering distances. Use the same distinction when choosing a score for a learned representation.

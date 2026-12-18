@@ -22,7 +22,7 @@ at source time is a file in the wrong place.
 | `figure-export.R` | geometry for the interactive figures, with isometry asserted | Ch 1 |
 | `metrics.R`       | Procrustes RMSE, $Q_{NX}$, T/C/kNN, `reference_dist()`, `metric_floor()` | Ch 4 |
 | `methods.R`       | the embedding registry — eight methods, plus the autoencoder declared unavailable | Ch 4 |
-| `patterns.R`      | `miura_ori()`; `yoshimura()` builds but does not fold, `waterbomb()` stops | Ch 2 |
+| `patterns.R`      | `miura_ori()`, `yoshimura()` and `waterbomb()` | Ch 2 |
 | `plotting.R`      | crease-pattern and embedding plots | Ch 2 |
 | `sampling.R`      | `sample_manifold()`, noise models, `boundary=` | Ch 3 |
 
@@ -50,18 +50,17 @@ class attribute — no S4, no R6, no S7. Every field below is required.
 
 ### `crease_pattern` — a flat, unfolded crease pattern
 
-Returned by `miura_ori()`. `yoshimura()` returns one too — the flat pattern is
-valid and Chapter 8 discusses it — but `fold()` refuses it (PLAN.md R1-1), and
-`waterbomb()` stops (PLAN.md E2). **The book ships one family that folds.** No
-registry may name a family that cannot be built and folded, and
-`scripts/check-artefact-producers.R` enforces that rather than restating it.
+All three constructors return a foldable sheet. Chapter 8 specifies the open
+arc shared by Yoshimura and waterbomb. The archived grid still uses Miura.
+Only buildable patterns belong in a registry. The check lives in
+`scripts/check-artefact-producers.R`.
 
 ```
 list(
   vertices = <V x 2 double>,   # coordinates in the unfolded plane, the chart U
   facets   = <list of integer vectors>,   # vertex indices, counter-clockwise
   creases  = <data.frame(i, j, assignment)>,  # assignment in "M", "V", "B"
-  family   = <"miura" | "yoshimura">,        # only "miura" folds
+  family   = <"miura" | "yoshimura" | "waterbomb">,
   params   = <named list of the generating parameters>
 )
 ```

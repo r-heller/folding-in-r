@@ -81,7 +81,12 @@ lift constructions, and the evaluation metrics live in `R/` as plain scripts,
 sourced by `_common.R` at render time. No package installation is needed for
 these helpers: they are versioned with the chapters at the same commit.
 The standalone companion package [foldbenchR](https://github.com/r-heller/foldbenchR)
-is publicly available and uses the same documented Miura construction. The
+implements the same Miura, Yoshimura and waterbomb placements.
+[Chapter 8](https://r-heller.github.io/folding-in-r/benchmarks.html#bench-open)
+derives the open triangular sheets, checks every crease and compares
+PCA over 20 paired seeds. To reproduce the book's `yoshimura(5, 6)`
+in the package, use `foldbenchR::yoshimura(6, 5, b = sqrt(3) / 2)`.
+The book takes columns first and the package takes rows first. The
 book continues to render with its own versioned helpers, preserving the
 provenance of the committed benchmark results.
 
@@ -109,10 +114,10 @@ pinned in `renv.lock`.
 One package needs a word of explanation.
 
 `torch` **is** in the lockfile but is not installed in the working checkout.
-Only Chapter 7 needs it, it pulls a large binary backend on first use, and the
+Training a network would pull a large binary backend on first use. The
 rest of the book renders without it. `renv::status()` therefore reports one
-package recorded-but-not-installed; that is the intended state locally. Install
-it when Chapter 7 is written.
+package recorded-but-not-installed; that is the intended state locally. The coordinate
+experiment in Chapter 7 runs on paper.
 
 CI is a different matter, and the README used to get this wrong.
 `r-lib/actions/setup-renv` restores the whole lockfile, so the render job has
@@ -131,9 +136,9 @@ Supporting scripts:
 
 ## Status
 
-Version 0.1.0 — work in progress. Ten body chapters contain developed material;
-Chapter 7 (learned folds) and Chapter 12 (the real-data application) remain
-explicit outlines. `drafts/` is outside the rendered book. The volume is not a
+Version 0.1.0 — work in progress. Chapter 7 derives a reconstruction counterexample.
+Chapter 12 describes a transfer protocol. Network training and the empirical
+comparison on blood cells remain open. `drafts/` is outside the rendered book. The volume is not a
 complete submission-ready manuscript. Current verification and remaining work
 are recorded in `MAINTENANCE.md`.
 

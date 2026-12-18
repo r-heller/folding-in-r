@@ -2,7 +2,7 @@
 
 <!-- page-provenance:start -->
 ::: {.page-provenance}
-*R. Heller · Date: 2026-07-29 · Last changed: 2026-08-21*
+*R. Heller · Date: 2026-07-29 · Last changed: 2026-12-18*
 :::
 <!-- page-provenance:end -->
 
@@ -19,11 +19,15 @@
   synonym for it.
 
 **Folding parameter ($\theta$)**
-: The parameter of the folding map, and the difficulty axis of the whole book.
-  $\theta = 0$ is the flat sheet, and the pattern folds monotonically as
-  $\theta$ grows. It is a parameter, not an angle read off a figure; the map
-  $\rho(\theta)$ from it to the dihedral angle is stated once per pattern in
-  Chapter \@ref(folding-geometry).
+: A fraction of the chosen path. Every sheet starts flat at $\theta=0$.
+  At $\theta=1$ Miura collapses, while the open Yoshimura and waterbomb
+  sheets reach the angular limit in [Chapter 8](#bench-open).
+  Equal fractions can give different dihedral angles.
+
+**Open triangular sheets**
+: Two finite cuts with staggered rows. The Yoshimura keeps the row
+  length fixed. The waterbomb alternates corner rows with shorter
+  rows through cell centres. Both use a symmetric circular placement.
 
 **Isometry, intrinsic and ambient**
 : An *intrinsic* isometry preserves distances measured **along** the surface.

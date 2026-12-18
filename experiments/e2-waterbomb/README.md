@@ -1,6 +1,11 @@
 # E2 — does the waterbomb tessellation fold?
 
-**Verdict: it folds, but only under an imposed symmetry — and it is not usable
+**Follow-up, December 2026.** Chapter 8 now gives a bounded circular
+placement of the pattern in `wb-b.R`. All interior creases turn along
+that path. The earlier continuation and its limitations are recorded
+below. No rows were added to the archived grid.
+
+**Original verdict: it folds, but only under an imposed symmetry — and it is not usable
 as a benchmark row as it stands.**
 
 This is the third of the three outcomes `PLAN.md` E2 pre-drafted, plus a

@@ -18,7 +18,7 @@ test_that("folding is an isometry on every facet, for every theta", {
   # Pairwise distances, not edge lengths. An implementation that preserves every
   # edge of a parallelogram while shearing it passes an edge test and is not a
   # rigid folding.
-  for (p in list(miura_ori(5L, 5L))) {
+  for (p in list(miura_ori(5L, 5L), yoshimura(5, 5), waterbomb(5, 5))) {
     worst <- max(vapply(THETAS, function(t) facet_isometry_error(p, t), numeric(1)))
     expect_lt(worst, 1e-10)          # the contract in R/README.md
     expect_lt(worst, 1e-12)          # what it actually achieves
@@ -37,7 +37,7 @@ test_that("the Miura is isometric across the alpha range the book sweeps", {
 })
 
 test_that("theta = 0 is the flat sheet exactly, not in the limit", {
-  for (p in list(miura_ori(5L, 5L))) {
+  for (p in list(miura_ori(5L, 5L), yoshimura(5, 5), waterbomb(5, 5))) {
     f <- fold(p, 0)
     expect_equal(max(abs(f$vertices3[, 3])), 0)
     expect_equal(f$vertices3[, 1:2], p$vertices, ignore_attr = TRUE)
@@ -139,13 +139,19 @@ test_that("the folded object satisfies its contract", {
   expect_true(all(f$rho[p$creases$assignment == "B"] == pi))
 })
 
-test_that("the Yoshimura refuses to fold, and says why", {
-  # Withdrawn (PLAN.md R1-1). Two rigid foldings were derived and each leaves one
-  # of the three crease families flat, which makes the folded object a
-  # parallelogram tessellation rather than a diamond one. The flat pattern is
-  # still built -- it is a valid crease pattern and Chapter 8 discusses it.
-  expect_s3_class(yoshimura(3L, 3L), "crease_pattern")
-  expect_error(fold(yoshimura(3L, 3L), 0.5), "three crease families")
+test_that("all three crease directions turn with the measured handedness", {
+  for (p in list(yoshimura(5, 5), waterbomb(5, 5), yoshimura(3, 4, height = 0.1),
+                 waterbomb(2, 1, a = 1.7, b = 0.45))) {
+    e <- p$creases
+    active <- e$assignment != "B"
+    bends <- vapply(c(0.05, 0.4, 0.85, 1), function(t) {
+      expect_equal(crease_assignment(p, t), e$assignment)
+      pi - fold(p, t)$rho[active]
+    }, numeric(sum(active)))
+    expect_gt(min(bends), 0)
+    expect_true(all(apply(bends, 1, function(x) all(diff(x) > 0))))
+    expect_gt(facet_gap(p, 1)$gap, 0)
+  }
 })
 
 # Mountain and valley live in test-crease-assignment.R.

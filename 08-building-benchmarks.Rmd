@@ -2,7 +2,7 @@
 
 <!-- page-provenance:start -->
 ::: {.page-provenance}
-*R. Heller · Date: 2026-07-29 · Last changed: 2026-09-07*
+*R. Heller · Date: 2026-07-29 · Last changed: 2026-12-18*
 :::
 <!-- page-provenance:end -->
 
@@ -32,6 +32,10 @@ argument: the constructions in `R/constructions.R` exist to raise intrinsic
 dimension while keeping the answer key exact, because a chart of dimension two
 embedded into dimension two has an irreducible loss of exactly zero and nothing
 to say.
+
+> **Edition note.** The following paragraph describes the original
+> benchmark grid. The new [open sheets study](#bench-open) builds and folds
+> both patterns separately. The archived runs keep their original inputs.
 
 The chapter also records what the benchmark does *not* contain. Two pattern
 families were specified for it and both were withdrawn on evidence, and they are
@@ -107,37 +111,226 @@ is the condition under which the answer key is the answer.
 
 ## Constructions that keep the answer key {#bench-core}
 
-### One pattern family, and two honest gaps
+### Two cuts of a triangular sheet {#bench-open}
+
+Follow the left edge in Figure \@ref(fig:bench-fig-families). On the
+Yoshimura sheet every row shifts sideways by half a pitch and the right
+edge follows it. On the waterbomb sheet the left and right edges move
+inwards together. The shorter rows pass through the centres of square
+cells. At an interior vertex the waterbomb has four sectors of $45^\circ$
+and two of $90^\circ$. Our equilateral Yoshimura has six equal sectors.
+
+```{r bench-open-examples}
+patches <- list(Yoshimura = yoshimura(5, 6), Waterbomb = waterbomb(5, 5))
+pose <- fold(patches$Waterbomb, theta = 0.6)
+head(pose$vertices3, 3)
+table(crease_assignment(patches$Waterbomb, theta = 0.6))
+```
+
+```{r bench-fig-families, echo=FALSE, fig.width=8, fig.height=3.1, out.width="100%", fig.cap="Flat sheets at unit horizontal pitch. Purple dash-dot lines mark mountains, orange dashes mark valleys and grey lines trace the cut. The two triangular sheets differ in both sector angles and boundary shape.", fig.alt="Three flat nets. Miura has parallelograms. Yoshimura has equilateral triangles in staggered rows. Waterbomb has right triangles with a shorter centre row between each pair of corner rows."}
+nets <- c(list(Miura = fac_a), patches)
+gridExtra::grid.arrange(grobs = lapply(names(nets), function(label) {
+  plot_crease_pattern(nets[[label]], title = label, linewidth = 0.48) +
+    ggplot2::theme_void(base_size = 11) +
+    ggplot2::theme(legend.position = "none", plot.title = ggplot2::element_text(
+      face = "bold", hjust = 0.5, margin = ggplot2::margin(b = 8)))
+}), ncol = 3)
+```
+
+Both triangular sheets admit several motions. Evans and colleagues show
+a Yoshimura path and discuss self-intersection [@evans2015rigidly].
+Chen and colleagues study how symmetry constrains a waterbomb with
+six creases at a vertex [@chen2016symmetric]. Here we choose one symmetry
+for both cuts. All horizontal edges of length $a$ are chords on circles
+of the same radius around a common axis. The ends stay free. We can
+therefore specify a path without claiming that a free sheet has only
+one degree of freedom.
+
+### How to bend a row without stretching a triangle
+
+Let $h$ be the flat distance to the next row. For the waterbomb this is
+half a cell. Write $q=x/a$, $j=y/h$ and let $S$ be the total width in
+pitches, including the extra half pitch on the Yoshimura. If a chord
+turns through $2\beta$ at the centre, its radius $R$, the distance $s$
+from its midpoint to the arc, and the new row spacing $w$ satisfy
+
+$$
+R=\frac{a}{2\sin\beta},\qquad
+s=\frac{a}{2}\tan\frac{\beta}{2},\qquad
+w=\sqrt{h^2-s^2}.
+$$
+
+Place a vertex at angle $u=2\beta(q-S/2)$ and coordinates
+
+$$
+(X,Y,Z)=\left(aS/2+R\sin u,\ jw,\ R(\cos u-1)\right).
+$$
+
+At zero the code returns the flat sheet directly. Each horizontal
+edge still measures $a$. From the midpoint of that edge the triangle's
+tip lies $s$ outwards and $w$ along the axis. The squared length of
+either inclined side is therefore $(a/2)^2+s^2+w^2=(a/2)^2+h^2$.
+All three sides are fixed. Interpolate **inside each triangle** to
+place a sample. Projecting every point onto the circle would bend the
+paper between creases.
+
+We set $\beta=\theta\,\beta_{\max}$, with
+
+$$
+\beta_{\max}=\frac{9}{10}\min\left\{\frac{\pi}{S},
+\ 2\arctan(2h/a),\ \frac{\pi}{2}\right\}.
+$$
+
+The first bound leaves a seam, the second keeps $w$ positive and
+the third keeps each chord within a semicircle. The factor $9/10$
+is a working margin. The endpoint is a reproducible open pose.
+
+**Why the sheet stays open.** Cut across the folded sheet at fixed $Y$.
+Since $w>0$, the cut lies in one strip of triangles or along a common
+row. In each triangle the segment runs parallel to its base. Looking
+along the axis, its direction is tangent to the circle at the base's
+middle angle. All three radii projected onto that middle direction
+are positive because $\beta<\pi/2$. Thus the polar angle along the
+segment strictly increases from left to right. Adjacent segments
+meet at their shared edge and their angles stay within the full span
+$2S\beta<2\pi$. The section cannot cross itself. This argument assumes
+zero thickness and says nothing about a glued seam.
+
+```{r bench-fig-arc, echo=FALSE, fig.width=8, fig.height=5.1, out.width="100%", fig.cap="Reading across each row, a shallow fold, a deeper fold and the end view at the open limit. The last column looks down the axis. The gap between the ends remains visible even when the side view hides it.", fig.alt="Yoshimura above waterbomb. Shaded triangular facets wrap around a common axis. At the right, two staggered sets of chords on each open circle show that the ends stay apart."}
+gridExtra::grid.arrange(grobs = open_sheet_views(patches), ncol = 3)
+```
+
+The chords in the end view cross on the page because the projection
+superimposes rows with different axial coordinates.
+
+### Does every crease move?
+
+An earlier Yoshimura placement passed the length test while leaving
+diagonals flat. The waterbomb experiment in `experiments/e2-waterbomb`
+found a symmetric motion numerically, with extra freedom at the boundary.
+Here we can measure every bend independently from the two incident
+triangles. For an interior edge the bend from flat is $\pi-\rho$.
+
+```{r bench-open-audit}
+check_patch <- function(patch) {
+  e <- patch$creases
+  active <- e$assignment != "B"
+  angles <- vapply(seq(0.05, 1, by = 0.05), function(t) {
+    pi - fold(patch, t)$rho[active]
+  }, numeric(sum(active)))
+  stopifnot(all(angles > 0),
+            all(apply(angles, 1, function(x) all(diff(x) > 0))),
+            identical(crease_assignment(patch, 1), e$assignment))
+  err <- vapply(seq(0, 1, by = 0.05), function(t) {
+    facet_isometry_error(patch, t)
+  }, numeric(1))
+  stopifnot(max(err) < TOL$isometry)
+  c(faces = length(patch$facets), moving = sum(active),
+    smallest_end_bend_deg = min(angles[, ncol(angles)]) * 180 / pi,
+    max_error = max(err))
+}
+checks <- do.call(rbind, lapply(patches, check_patch))
+```
+
+Across the sweep the largest absolute change in any side is
+`r format(max(checks[, "max_error"]), digits = 2, scientific = TRUE)` in
+pitch units. At the endpoint even the smallest bend measures
+`r round(min(checks[, "smallest_end_bend_deg"]), 1)` degrees.
+All `r checks["Yoshimura", "moving"]` interior Yoshimura creases and
+`r checks["Waterbomb", "moving"]` interior waterbomb creases move.
+Both slant directions are mountains and the horizontal creases are
+valleys when viewed from the front of the flat net. A crease angle
+is a better progress measure here than the overall height of the arch,
+which can decrease once the sheet wraps around the axis.
+
+### What does PCA lose on the open arc?
+
+For each of the `r N_SEEDS` seeds we draw the entire patch, including
+the margins, and keep the same material points at every step. PCA
+receives only their three observed coordinates. We measure the error
+after similarity alignment relative to the spread of the chart, and
+the fraction of each point's ten closest chart neighbours that survive
+in the two principal components.
+
+```{r bench-open-pca}
+sweep <- seq(0, 1, by = 0.25)
+compare_patch <- function(patch, seed) {
+  chart <- sample_manifold(patch, 0, 240, seed = seed, boundary = TRUE)$truth
+  do.call(rbind, lapply(sweep, function(t) {
+    draw <- sample_manifold(patch, t, 240, seed = seed, boundary = TRUE)
+    stopifnot(identical(draw$truth, chart))
+    fit <- stats::prcomp(draw$X)$x[, 1:2]
+    data.frame(seed = seed, theta = t,
+               error = reconstruction_error(fit, chart),
+               overlap = knn_preservation(chart, fit, 10, "overlap"))
+  }))
+}
+scores <- do.call(rbind, lapply(names(patches), function(name) {
+  runs <- lapply(BENCH_SEEDS, function(s) compare_patch(patches[[name]], s))
+  data.frame(pattern = name, do.call(rbind, runs))
+}))
+centres <- aggregate(cbind(error, overlap) ~ pattern + theta, scores, median)
+stopifnot(all(scores$error[scores$theta == 0] < 1e-10),
+          all(scores$overlap[scores$theta == 0] == 1))
+```
+
+```{r bench-fig-open-pca, echo=FALSE, fig.width=7.6, fig.height=4.8, out.width="100%", fig.cap="PCA on two open sheets. Thin curves show individual draws, with the pointwise median marked by a heavier line and dots. Each column uses the same vertical scale across cuts.", fig.alt="Two rows compare Waterbomb and Yoshimura. Normalised error increases from zero as the sheets curl. Ten-neighbour overlap falls from one to about three fifths on both sheets."}
+end <- subset(centres, theta == 1)
+curves <- rbind(
+  transform(scores, metric = "Normalised error", value = error),
+  transform(scores, metric = "Neighbour overlap", value = overlap))
+ggplot2::ggplot(curves, ggplot2::aes(theta, value, colour = pattern)) +
+  ggplot2::geom_line(ggplot2::aes(group = seed), alpha = 0.22, linewidth = 0.4) +
+  ggplot2::stat_summary(fun = median, geom = "line", linewidth = 0.95) +
+  ggplot2::stat_summary(fun = median, geom = "point", size = 1.8) +
+  ggplot2::facet_grid(pattern ~ metric) +
+  scale_colour_book(begin = 0.12, end = 0.65, guide = "none") +
+  ggplot2::scale_x_continuous(breaks = sweep) +
+  ggplot2::labs(x = expression(theta), y = NULL) +
+  ggplot2::theme_minimal(base_size = 11) +
+  ggplot2::theme(panel.grid.minor = ggplot2::element_blank(),
+                 strip.text = ggplot2::element_text(face = "bold"))
+```
+
+In Figure \@ref(fig:bench-fig-open-pca) the flat control recovers all
+ten neighbours. At the open limit median overlap falls to
+`r round(100 * end$overlap[end$pattern == "Waterbomb"], 1)`% for waterbomb
+and `r round(100 * end$overlap[end$pattern == "Yoshimura"], 1)`% for
+Yoshimura. Points far apart along the arc can land near one another
+in projection. The patches differ in area, outline and sector angles,
+so these curves describe two examples. They cannot establish a ranking
+of pattern difficulty. The archived Miura and product runs are unchanged.
+
+### Why the original grid used only Miura {#one-pattern-family-and-two-honest-gaps}
+
+> **Historical audit.** The account below records the earlier implementation.
+> Its descriptions of unavailable functions apply to that revision. The
+> [current construction](#bench-open) replaces those paths and checks every
+> interior edge. The original two-panel illustration is retained for comparison.
 
 The book ships one family that folds. That is fewer than were specified, and the
 two that were withdrawn were withdrawn for different reasons, both of which are
 worth more than the families would have been.
 
-```{r bench-fig-families, echo=FALSE, fig.width=8, fig.height=4, fig.cap="Two valid flat crease patterns. Only the left one has a certified rigid folding; the right one is drawn here and never folded anywhere in this book. Mountain and valley are distinguished by colour and by line style together.", fig.alt="Two side-by-side panels of flat crease patterns drawn in the plane. The left panel is a Miura-ori: a grid of congruent parallelograms whose transverse crease lines zigzag, with a jagged left and right edge. The right panel is a Yoshimura diamond tessellation: rows of triangles with horizontal, slanted and diagonal creases meeting six to a vertex. Both use two colours and two line styles for mountain and valley creases and a solid grey line for the sheet boundary."}
+```{r bench-fig-original, echo=FALSE, fig.width=7, fig.height=3.4, fig.cap="The two nets considered in the original audit, redrawn with the current crease assignments. Only Miura entered the archived grid.", fig.alt="The original comparison of a Miura net and a diamond net. Dash-dot mountains and dashed valleys now reflect the active paths."}
 gridExtra::grid.arrange(
-  plot_crease_pattern(fac_a, title = "A  Miura: builds, and folds"),
-  plot_crease_pattern(yoshimura(6L, 6L),
-                      title = "B  Yoshimura: builds, and does not fold"),
+  plot_crease_pattern(fac_a, title = "Miura"),
+  plot_crease_pattern(yoshimura(6L, 6L), title = "Yoshimura"),
   ncol = 2)
 ```
 
-Figure \@ref(fig:bench-fig-families) shows the Miura beside the Yoshimura. Both
+Figure \@ref(fig:bench-fig-original) shows the Miura beside the Yoshimura. Both
 panels are legitimate crease patterns. `yoshimura()` returns a `crease_pattern`
 like any other, its facets are congruent, and its interior vertices satisfy
 Kawasaki's condition — the alternating sum of the sector angles vanishes — to
 numerical noise. What it does not have is a folding.
 
-```{r bench-refusals, echo=TRUE}
+```{r bench-vertex-check, echo=FALSE}
 yo <- yoshimura(6L, 6L)
 kaw <- max(vapply(interior_vertices(yo), function(v) {
   a <- sector_angles(yo, v)
   abs(sum(a[c(TRUE, FALSE)]) - sum(a[c(FALSE, TRUE)]))
 }, numeric(1)))
-first_line <- function(e) sub("\\. See .*", ".", conditionMessage(e))
-refusals <- c(
-  yoshimura = tryCatch(fold(yo, theta = 0.5), error = first_line),
-  waterbomb = tryCatch(waterbomb(), error = first_line))
-cat(strwrap(refusals, width = 76, prefix = "  ", initial = ""), sep = "\n")
 ```
 
 Kawasaki's alternating sum is satisfied at all
@@ -181,6 +374,8 @@ planar pattern whatsoever, foldable or not. Each trap here was sprung, and each
 was caught only by a second, independent check.
 
 ### The isometry certificate
+
+> We now return to the Miura factors used in the product experiment.
 
 What a family has to produce, then, is a closed form, a fold that reaches every
 crease family, and an isometry that is exact rather than converged. The third is
@@ -520,6 +715,11 @@ $Q_{NX}$ read rank order rather than distance, and an embedding sitting on this
 floor may score better or worse on any of them than one well above it. That is
 Chapter \@ref(evaluation)'s subject, not a defect here.
 
+#### Erratum from the first edition
+
+> The following discrepancy concerned the original refusals. Both calls
+> now return usable objects, as the [live checks](#bench-open) show.
+
 **One stale message.** `waterbomb()`'s error text still says the book ships two
 families plus one negative result; it predates the Yoshimura's withdrawal and
 was never revised. The count in this chapter is the correct one — one family,
@@ -582,6 +782,9 @@ at render time: run it locally, commit the `.rds`, and let `read_run()` refuse
 any chapter whose prose was written against a different one.
 
 ## Further reading {#bench-reading}
+
+> The reading list below concerns the original grid. The open sheets
+> section also draws on [@evans2015rigidly] and [@chen2016symmetric].
 
 Miura's report [@miura1985method] introduces the one family this benchmark
 folds, and Schenk and Guest [@schenk2013geometry] give the mechanics of folded

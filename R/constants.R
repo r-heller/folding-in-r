@@ -20,16 +20,14 @@
 
 # The sweep scripts/run-benchmark-grid.R runs.
 #
-# theta is a FRACTION OF THE WAY TO FLAT-FOLDED, on [0, 1]. It is not an angle,
+# For Miura, theta is a FRACTION OF THE WAY TO FLAT-FOLDED, on [0, 1]. It is not an angle,
 # and the inherited [0, 1.4] was neither: a Miura with acute angle alpha folds
 # flat at corrugation angle alpha, so for alpha = pi/3 the sheet is already
 # fully collapsed at 1.047 and everything past it is undefined. R/folding.R
 # derives that bound; fold() now rejects anything outside [0, 1].
 #
-# Normalising also makes the families comparable. Miura and Yoshimura reach
-# their flat-folded states at different dihedral angles, so equal theta means
-# "equally far through the fold" rather than "equal angle", which is the
-# comparison Chapter 11 and E1 actually need.
+# Chapter 8 uses a separate sweep for the open triangular sheets.
+# Their endpoint depends on both width and layer height.
 #
 # The sweep stops at 0.95 rather than 1: at theta = 1 the sheet has zero
 # extent in one direction, every method is embedding a degenerate object, and
@@ -74,18 +72,8 @@ N_QUICK <- 150L
 # gap-to-spacing -- so this is the default, not the only size a chapter asks
 # for.
 #
-# One entry, because the book ships one family. This used to carry sizes for the
-# yoshimura and the waterbomb, on the argument that a size is not a promise that
-# the pattern folds -- the promise lived on run-benchmark-grid.R's PATTERNS list,
-# which was the thing forbidden to name an unbuildable pattern.
-#
-# That distinction did not survive contact. E1's FAMILIES registry named the
-# yoshimura for four days after R/folding.R withdrew it, and the script halted on
-# its first cell every time it was run; nothing noticed, because the rule was
-# stated about one list and this one looked exempt. A registry keyed by family
-# name IS a declaration of the family, whatever its values mean.
-# scripts/check-artefact-producers.R now enforces that on every registry it can
-# find, this one included, by building and folding each name.
+# This registry reproduces the archived Miura experiment. The additional
+# open sheets in Chapter 8 have a different endpoint and a separate design.
 PATTERN_GRID <- list(
   miura = c(nx = 6L, ny = 6L)
 )

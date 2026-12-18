@@ -1,0 +1,9 @@
+{
+  "read-neighbor-nbr-core.html": {
+    "heading": "What a repeated run can tell you",
+    "paragraphs": [
+      "Take two runs of a neighbour embedding with identical settings and different starting positions. Circle a point close to the apparent edge of a cluster. Write down its nearest neighbours by identifier in both runs. If the entire map rotates, those lists remain unchanged. If one side of the cluster folds across the other, a large share of the names can change even when both plots retain a similar outline.",
+      "Keep the input neighbourhood for the same point beside the two lists. Agreement between runs measures repeatability. Agreement with the input neighbourhood measures fidelity to the chosen input distance. A method can be very consistent about keeping the wrong points together. On the folded sheet, repeat the comparison against the known neighbours on the paper to find out which kind of agreement matters for unfolding."
+    ]
+  }
+}

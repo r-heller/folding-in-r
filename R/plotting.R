@@ -1,6 +1,6 @@
 # Figures.
 #
-# Every function here returns a ggplot object and none of them prints. Chapters
+# Plot helpers return a ggplot or a list of panels without printing. Chapters
 # call these inside chunks, where knitr prints the returned value; a function
 # that printed as a side effect would emit each figure twice, once from the
 # side effect and once from the value.
@@ -560,4 +560,55 @@ plot_embedding <- function(emb, truth,
     ggplot2::labs(title = title, subtitle = subtitle,
                   x = "embedding 1", y = "embedding 2") +
     theme_fold()
+}
+
+# Open sheets viewed obliquely and down the axis. Use each triangular
+# face once and shade by its normal. The end view shows actual chords.
+open_sheet_views <- function(patches) {
+  panel <- function(p, t, title) {
+    v <- fold(p, t)$vertices3
+    if (t == 1) {
+      e <- p$creases
+      e <- e[p$vertices[e$i, 2] == p$vertices[e$j, 2], ]
+      seg <- unique(data.frame(x = v[e$i, 1], y = v[e$i, 3],
+                               xend = v[e$j, 1], yend = v[e$j, 3]))
+      view <- ggplot2::ggplot(seg, ggplot2::aes(x, y)) +
+        ggplot2::geom_segment(ggplot2::aes(xend = xend, yend = yend),
+                              linewidth = 0.65, colour = "#5B247A") +
+        ggplot2::geom_point(data = unique(data.frame(x = v[, 1], y = v[, 3])),
+                            colour = "#B34216", size = 1.8)
+    } else {
+      # Orthographic camera facing the outer surface.
+      a <- pi / 14
+      b <- pi / 4
+      x <- v[, 1] * cos(a) + v[, 2] * sin(a)
+      d <- v[, 2] * cos(a) - v[, 1] * sin(a)
+      y <- d * sin(b) + v[, 3] * cos(b)
+      z <- -d * cos(b) + v[, 3] * sin(b)
+      faces <- p$facets[order(vapply(p$facets, function(f) mean(z[f]), 0))]
+      mesh <- do.call(rbind, lapply(seq_along(faces), function(k) {
+        f <- faces[[k]]
+        n <- .facet_normal(v[f, ])
+        data.frame(x = x[f], y = y[f], id = k,
+                   shade = sum(n * c(-0.65, -0.5, 0.57)))
+      }))
+      view <- ggplot2::ggplot(mesh, ggplot2::aes(x, y, group = id, fill = shade)) +
+        ggplot2::geom_polygon(colour = "#302444", linewidth = 0.26,
+                              linejoin = "round") +
+        ggplot2::scale_fill_gradientn(
+          colours = c("#352163", "#80409B", "#C86288", "#FBA66A", "#FFE6AB"),
+          limits = c(-1, 1), guide = "none")
+    }
+    view + ggplot2::coord_equal() + ggplot2::labs(title = title) +
+      ggplot2::theme_void(base_size = 11) +
+      ggplot2::theme(plot.title = ggplot2::element_text(
+        face = "bold", hjust = 0.5, margin = ggplot2::margin(b = 6)),
+        plot.margin = ggplot2::margin(4, 8, 8, 8))
+  }
+  panels <- lapply(names(patches), function(label) {
+    p <- patches[[label]]
+    list(panel(p, 0.25, paste(label, " /  25%")),
+         panel(p, 0.6, "60%"), panel(p, 1, "100%  /  end view"))
+  })
+  do.call(c, panels)
 }

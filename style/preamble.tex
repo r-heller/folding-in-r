@@ -31,3 +31,11 @@
 \usepackage{fvextra}
 \fvset{breaklines=true,breakanywhere=true}
 \usepackage{xurl}
+
+% Public links for the printed edition.
+\AtEndDocument{\par\medskip\begingroup\small\raggedright
+Book imprint\par\url{https://r-heller.github.io/folding-in-r/impressum.html}\par
+Legal notice (German)\par\url{https://r-heller.github.io/website/impressum/}\par
+Privacy policy\par\url{https://r-heller.github.io/website/privacy/}\par
+VG WORT and privacy\par\url{https://r-heller.github.io/folding-in-r/impressum.html\#vg-wort}\par
+\endgroup}

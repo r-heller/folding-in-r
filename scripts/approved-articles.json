@@ -1,0 +1,383 @@
+{
+  "site": "https://r-heller.github.io/folding-in-r/",
+  "imprint": "impressum.html",
+  "links": [
+    "https://r-heller.github.io/folding-in-r/impressum.html",
+    "https://r-heller.github.io/website/impressum/",
+    "https://r-heller.github.io/website/privacy/",
+    "https://r-heller.github.io/folding-in-r/impressum.html#vg-wort"
+  ],
+  "articles": {
+    "datasets.html": {
+      "characters": 3471,
+      "sha256": "97bbe741eea7a8c608b0f8dfc343d0a6e5be9d4ce2abf9acb425c89c8ee4ad40",
+      "image_sha256": "877f4d3339555a651fd9a061aa5b9ace1e873784f362e661a9e33ca7206e7fea"
+    },
+    "how-to-use-this-book.html": {
+      "characters": 2347,
+      "sha256": "e19549922048f7ac6c496b94dc76d37516cbac7f048568e99deb67048175bdb8",
+      "image_sha256": "71d68dd9d4c81741cdaa5c6e5dd6f7fcad11161bb9e9cc9a888a7a7dbe3e73af"
+    },
+    "index.html": {
+      "characters": 1833,
+      "sha256": "ec6604ca7a040f3f52ece17adaa777e5d5f491ba9563765fdbaa08ce309dc5ee",
+      "image_sha256": "31d522bd197df7f39d0b7afc48794ac9214fcebc843de886350c0b045b342de1"
+    },
+    "read-benchmarks-bench-core.html": {
+      "characters": 3750,
+      "sha256": "b5439845fa1cc2fa7bc5ccb7c3168044d3cbd65d11aac99ceb4545a0757074e2",
+      "image_sha256": "29c39a4cd5b4591ad21153ca03bf60b552b22ed65b40b052372bf1c97b393861"
+    },
+    "read-benchmarks-bench-diagnostics.html": {
+      "characters": 3382,
+      "sha256": "2299d6e579d7b6afa3fbb03b8424e2482fb6590e082567207327c9e45a6ad0b7",
+      "image_sha256": "1930ec103eba8f1dbe4be1e279dbcd4003336e2d29ccfb0008eea6f78773a4e9"
+    },
+    "read-benchmarks-bench-question.html": {
+      "characters": 3576,
+      "sha256": "5edb90bdf82a5adf7f77bd9849767b53e733b95d8ad96eebb4792bb014bf9e1e",
+      "image_sha256": "452b0b1748f8cd09f52b11efdccf169d64afe5e5adc0312c57398a1dceb96afc"
+    },
+    "read-benchmarks-bench-reproduce.html": {
+      "characters": 1805,
+      "sha256": "8af2c85c8eb17127807942624c81c5c30650ff93558e034ff9e69d314591c550",
+      "image_sha256": "894ba83fde274d16ac12f93f72dae3ae364a83d4520a447fba7d18347de942dd"
+    },
+    "read-benchmarks-bench-results.html": {
+      "characters": 4263,
+      "sha256": "59e4e71f66916c91e54f1626548539c68e32f2a7698422876492d0a0080796cc",
+      "image_sha256": "010f87805646427f3751a64ea5f549e257b0e9e54ad51cc88eacfc6ddde3fead"
+    },
+    "read-benchmarks-products-raising-intrinsic-dimension-without-losing-truth.html": {
+      "characters": 3552,
+      "sha256": "dff63a9d4a45d0ac8a454d7ce35013f339465815b9d857354c4676960307bc8a",
+      "image_sha256": "eef5eb038468b6bc458ef5feb1671544265a892495376978fc36fe557c9ce6f8"
+    },
+    "read-comparison-comp-core.html": {
+      "characters": 4247,
+      "sha256": "6b98d028af081f5f436318d003fcda49f21d84fb10d018ec4caa9d78dddfd203",
+      "image_sha256": "9ff2dc36eb72958a94ca84ff973b2bf975c5ef328725270d60e17f289a3908b8"
+    },
+    "read-comparison-comp-diagnostics.html": {
+      "characters": 3927,
+      "sha256": "66fe0457a0722c58ef88fe63d768c563445b7dc61208d956bd21902a81bee263",
+      "image_sha256": "f1b43038aaab79f73f95d86be2c3ae0f2c4433a592b4d9e3fc068d59d84e9840"
+    },
+    "read-comparison-comp-question.html": {
+      "characters": 3701,
+      "sha256": "4db8067be69c8dae6db2eba1ede14effca58c8f6c698e1a8c7f4d4ced461d586",
+      "image_sha256": "6437e564c30d052d57f097843dc8bf617320d3e2c65041be00b7a7cecc95af14"
+    },
+    "read-comparison-comp-results.html": {
+      "characters": 3867,
+      "sha256": "d6f4edc1b3fab49f9afde542ce1f3072079970c5d975ebf3c7c8ed50d128e139",
+      "image_sha256": "e3179499c702ee94b292cd46a97756569aa52a90ea5247b3a5e27a13ef976b9d"
+    },
+    "read-evaluation-eval-background.html": {
+      "characters": 2423,
+      "sha256": "62271f82f8fe297e959ac66c0a7cfa2304411bb0fe00c3d92e8f78a9b87de822",
+      "image_sha256": "c89bb6f268eb736ce7ecd81639bfed02ba8480979af83fa31406492976b98ba0"
+    },
+    "read-evaluation-eval-core.html": {
+      "characters": 5680,
+      "sha256": "0427088f3db3f9881d3f91ce69cbe5e954235b65e110bb0b3dc544f14f54f47a",
+      "image_sha256": "d8722945c9c46c60bdb2f1488dc06b915941a849b1a4d98786585cd77c813069"
+    },
+    "read-evaluation-eval-diagnostics.html": {
+      "characters": 3940,
+      "sha256": "57764c24c616b94dccab68b0c2e27d874e6c659044a4846ce814f8f0edae8cf8",
+      "image_sha256": "9b7dcc396ab57a8cb3a32ec45824ec1942f8db5ebf5e13e8113ccf97a7f0c872"
+    },
+    "read-evaluation-eval-limits.html": {
+      "characters": 3431,
+      "sha256": "c487332c30bcfa538f25ed6dfc00d17efecba432dd86ebff9af888f7a3bbe12b",
+      "image_sha256": "6a64d7c5949467f60e4a7836b50d74c8ed86699edacbe762b8e999126f17d41f"
+    },
+    "read-evaluation-eval-question.html": {
+      "characters": 2733,
+      "sha256": "702c3c6639e9e0fd93dbd3481c3cd444a181fc8b8464b4f4d6fa799a56f37def",
+      "image_sha256": "fc86d18443b7cb30c471d971067fbbe5d83085dfe33f165011027a2e238de210"
+    },
+    "read-evaluation-eval-results.html": {
+      "characters": 4576,
+      "sha256": "f4d1872c0fe59b6b640c946240ec07315cd4eb79eb52a655289129af62bd8bfa",
+      "image_sha256": "262c91dad7ad732a8e74d9f0c9147cc568d57aaa617e76980303445e5a36ad14"
+    },
+    "read-evaluation-the-four-metrics-under-audit.html": {
+      "characters": 3132,
+      "sha256": "4c564a68e44ed2558a44690d6baa04552429ec2450305d879119c3342c3d033b",
+      "image_sha256": "e43149d8d5ecc901bdb720f05808cb9502e1a497f6dd5afb5412bf6e37c6fba2"
+    },
+    "read-folding-geometry-four-what-folding-does-to-distance-through-space.html": {
+      "characters": 3751,
+      "sha256": "443ef1be4ed335d2f4d9e275eae07cb1c03ba44ec9064aa1706e9e9e688d97ac",
+      "image_sha256": "7fdd627cec9bdbb94469a1768922160b1eabf8c3bd007a46ab1b372d7713321c"
+    },
+    "read-folding-geometry-geom-core.html": {
+      "characters": 3398,
+      "sha256": "0f5be1931cf6fcec54b1c877db4e19b1e5367925191d5501b5b0363bf9972189",
+      "image_sha256": "02378efb2e69357f77b3ada03dac8cf6f909057784fb30cbe0b448e26b0b3c50"
+    },
+    "read-folding-geometry-geom-diagnostics.html": {
+      "characters": 2296,
+      "sha256": "317500de4f969b23be360a59d13d238e92f35e13e8d152f55d57bfe898650222",
+      "image_sha256": "3bae047c664ac490a73b97bd5a3bfe8e2a1414cbb9651d38d6684aae46614e83"
+    },
+    "read-folding-geometry-geom-limits.html": {
+      "characters": 3900,
+      "sha256": "aabbbb390cfd90c1dfbbc19178b32a18c8513587ed8fd9c41e410256da32dcc0",
+      "image_sha256": "2181d13a357f28b16c9b889c23f78c8891b467ad22aed6281a71fe44ec89902d"
+    },
+    "read-folding-geometry-geom-question.html": {
+      "characters": 3221,
+      "sha256": "932de9ef71764bf08a937b4bb442983ad404c9408f8f776b6be8afe0736c91c2",
+      "image_sha256": "2e0dc6274fc8dcd228d20f02025a1db395108f8fe75416703b7853aa587debe4"
+    },
+    "read-folding-geometry-two-kinds-of-isometry.html": {
+      "characters": 2598,
+      "sha256": "d9197b0beec6bc41e1df0b854b6985c07e9de038bb4b945d6d87e9659d4e6f71",
+      "image_sha256": "84f14eb42d51cfa0abde6514122fa55dba9774a233f64f2fcc808af898519e35"
+    },
+    "read-generative-gen-core.html": {
+      "characters": 3250,
+      "sha256": "ab6d81001c888d7b84485c8a2ed4a23ec2310347c39e3715bce5568ef0730ec0",
+      "image_sha256": "39a65b13f50bea0198813119f1532da0c94a14e8ddaee8d26b8f0a93b48a932e"
+    },
+    "read-generative-gen-diagnostics.html": {
+      "characters": 4646,
+      "sha256": "48ca299d3fe63f83cbcbc039d40645bfd702e654af8f3a365549524d14d26d5b",
+      "image_sha256": "cd342a807a081f2d09aeb4e9871b393192b456e1f38a7fb8f4156d7922ad84d7"
+    },
+    "read-generative-gen-question.html": {
+      "characters": 3536,
+      "sha256": "8c6b9c6288596cfb84ac9073d6669e2eccfb801f2c84e49790159e321d132885",
+      "image_sha256": "70dccb01e5f810ce38b299885a63579a97e8d56be5b40a40ae0ad7e0318562c3"
+    },
+    "read-generative-gen-results.html": {
+      "characters": 3411,
+      "sha256": "8d8bf5547ca77a028c363671e707c7128b9199d6126266bfb79d684ff88139a4",
+      "image_sha256": "9942b1d2d9d1663b4b7c2f4613f270f9473b6410437aea51a90646e722b60ad4"
+    },
+    "read-generative-gen-sampling.html": {
+      "characters": 2827,
+      "sha256": "f5ca4bd21e02c026f42dedb0281c026640449c1dd53bc28d810e7ce21d5ef60d",
+      "image_sha256": "ee614f0497673f05b5b62bfa121a7fbdd9d441bbb8ee6f0340e9f102de731f6b"
+    },
+    "read-geodesic-geo-bridge.html": {
+      "characters": 3312,
+      "sha256": "321d46d85d3eb6934f13065e500942f7451599e1acf392f252471502914944a3",
+      "image_sha256": "7451739e663eb846642016fc8a8b7f6c3ce58047c538684b853c23f9528f1403"
+    },
+    "read-geodesic-geo-core.html": {
+      "characters": 4346,
+      "sha256": "c735bd5210fea9852f09eb262e85e038ac3b98a6f0c4721977c6675ac5e59c07",
+      "image_sha256": "38b265ad66913c8bbbbe42626332cf221040e2ce9fb29c3a0c759422ec74640b"
+    },
+    "read-geodesic-geo-diagnostics.html": {
+      "characters": 2152,
+      "sha256": "f0cb49b4a4b70d4117283457c04b7d8680ffe0c4a8b896b10fb029c2a78709fa",
+      "image_sha256": "b96d2d13313f01b9cf13f067c580e6abb7d0c5db3968a1e3605f392b3b472082"
+    },
+    "read-geodesic-geo-limits.html": {
+      "characters": 3514,
+      "sha256": "3fcb8a4a01d78d14d54660f3b401675dd26754b88ba393684bccf99b09b2cf3b",
+      "image_sha256": "10d8d64dda1443b015f788b43946ed9cb45ddc9b2f03ebafdcded08dca6469be"
+    },
+    "read-geodesic-geo-question.html": {
+      "characters": 4350,
+      "sha256": "2e499009cda8caffdf13a756a2e0bd69bc8d46942316f9592d2aff5d65911c83",
+      "image_sha256": "1dae892f7625406c294c2fe97d603f14353a1251a653634fd89125e09a8f24df"
+    },
+    "read-intro-intro-core.html": {
+      "characters": 2751,
+      "sha256": "a6df8949ab7508f8ffc5da938570c6ef7c5324c6e8631f5e8649efc0c3f7a2f8",
+      "image_sha256": "e4378b8c0d37fc00080a28f5cc38aaf9292c64a23b6773932c9008b94b7b3e89"
+    },
+    "read-intro-intro-limits.html": {
+      "characters": 3714,
+      "sha256": "6f232d8126b2cb6915d26f26fafe2a856c39fe27a2df3eb06dc8e56f9b2fa3ac",
+      "image_sha256": "71ad7b35420c8feafc53b716bd6c3cfa0c6767f3be64bb010956b0396e2a61c2"
+    },
+    "read-intro-intro-question.html": {
+      "characters": 4250,
+      "sha256": "f56775eb58b3f78732dcc19494239a73e839138312f9a1d5193ab9ab1e7e094a",
+      "image_sha256": "2bda449c19d8fc39a9d24c2df6a6b85251eb8e8138ee3e7f6623d9dd24414c36"
+    },
+    "read-intro-intro-roadmap.html": {
+      "characters": 3121,
+      "sha256": "d44b0ec681456385d6d70449f175310e13af7ec49c821432f48905780bae04b9",
+      "image_sha256": "79ff5baacde3525f7bdd7974ccbe25879bff965962c84631a117dde56e1489b8"
+    },
+    "read-linear-lin-core.html": {
+      "characters": 3350,
+      "sha256": "52bee8b033c31dc70c46cdbebb83fd58df14951ad3876661976637daffaf2c9f",
+      "image_sha256": "d21cc2eea003d3865a1328db3fa9873296db7e34409d624263c80ddc631a67e6"
+    },
+    "read-linear-lin-limits.html": {
+      "characters": 2544,
+      "sha256": "6a567109b20e2fa5312621413f922d6d4b5ef0cdd79aa3335084dd3f8648fe37",
+      "image_sha256": "c5f603cef7fb2ff45c5c9238bea657b664fb011653c966a15a6a5284a6f5974a"
+    },
+    "read-linear-lin-question.html": {
+      "characters": 4321,
+      "sha256": "2faa9ff9de2dde69ac3f2948833e240114a532f71d0b0c2908f07293e0a4b83c",
+      "image_sha256": "d8856ae46d272b62fd17b5c22c0a4646e58a2e01b8e197b96035d8132eb79cf1"
+    },
+    "read-linear-lin-results.html": {
+      "characters": 3606,
+      "sha256": "8de6e40210dd36e5640c101a01f120d4819aff11547cd13331da6a6c115238bc",
+      "image_sha256": "09f374a324cea1cda07f6f8b0455248833260d14b9d50906e6db12b7bc65fa5b"
+    },
+    "read-neighbor-nbr-core.html": {
+      "characters": 1847,
+      "sha256": "364d2f9b2db3c868cebae1b618f0c4bd9df10311448dddfd88c50f1907b9a4b9",
+      "source_blocks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "source_revision": "73842a6deafd9403d7c4e0d06bbfcf20d411375c",
+      "image_sha256": "e192201e94219929adbdff4dffa173c59212fcaaf42d0f430543ce4a4f13b1fe"
+    },
+    "read-neighbor-nbr-diagnostics.html": {
+      "characters": 2861,
+      "sha256": "d915a5a2bb05275160ead6cd2fd5d8dd9fff0f3dd47c7f445706e084847db599",
+      "image_sha256": "aded18a270e9427bc68df0b180e9c6edfe585366877b9bfecbae4342579072b1"
+    },
+    "read-neighbor-nbr-limits.html": {
+      "characters": 4420,
+      "sha256": "80a4d229d0e71b8008e32df35ff2a53d54491656fe3201bc86fde149c39f8f06",
+      "image_sha256": "d868a5cb377087991300284efe2209fd55d46357867550436b07d7f0387f8035"
+    },
+    "read-neighbor-nbr-question.html": {
+      "characters": 3173,
+      "sha256": "79173a8b936146d13173eb47767d82114e0878dbc64c755ea9c1c1f7fc66e9f9",
+      "image_sha256": "272792f1f7ac8b1eed838ff336ebed0cb0848f01435cf860eaddba166ef2b7c3"
+    },
+    "read-neighbor-nbr-results.html": {
+      "characters": 3524,
+      "sha256": "83c4cb89a020f851fde745b2863d6f496b9c2c91e5d3d3c0ffb5c3c626a58190",
+      "image_sha256": "4b3d67b7289f103c10cd05ad8b1bccf86a3d3a52a551de1b11788e8fb4b20486"
+    },
+    "read-results-results-core.html": {
+      "characters": 3377,
+      "sha256": "16808a3f2dbe85a514381c39146517bc9294ee3ddd89922efa1e6cd7a029f885",
+      "image_sha256": "c66309f510d859dd73dd0e14c3dcf8c0d78614b35a35dcdc9c65634a7b33816b"
+    },
+    "read-results-results-diagnostics.html": {
+      "characters": 3037,
+      "sha256": "4582233db2b8fb04697460a4f3945613de3166098947ef39add5ffcc9e50a0cf",
+      "image_sha256": "72b4fe35d1b5f98a47d71af2b76a565447f9705aed00d4d5a7be5085029c776e"
+    },
+    "read-results-results-question.html": {
+      "characters": 3069,
+      "sha256": "99d0f17328094ae8f67ffa40942d60debd69e2b3a964e3bc63b57c6f70e1aecb",
+      "image_sha256": "db3d55149481fd47b28c93d1c8d5b27821b58f06067684ddb5148073040b5512"
+    },
+    "read-results-results-results.html": {
+      "characters": 3029,
+      "sha256": "c64172c2f86206ac5505c98c51c3035712527de7388026c0e5a29e781e22c032",
+      "image_sha256": "cbc3ef2fc7c678a4f0330bd3c0ffc9cc7162278f27fd0db5d6e73316e6431126"
+    },
+    "read-results-results-rule.html": {
+      "characters": 3346,
+      "sha256": "82c1bcefd5cfe176bb8d1fd12301c2ec0a10712d9ccaa24e57eb750d3eeb374a",
+      "image_sha256": "72061bf38092d11f9a4beb150e1f4bd87e1cbe923b96ca377ccc82cbd4c1c780"
+    },
+    "application.html": {
+      "characters": 2433,
+      "sha256": "6c6aeb3c84e0ce9d943d30bb7a22f3930d49021d5ea081440d5e97b912f77bdd",
+      "paragraph_sha256": [
+        "e09cc0bbaa1c251d4e9165e8ef3269e20508dcdebb0856e7c4de9b313e032507",
+        "01e545dd5edd4b3711f24b36815a34892ed95bf3ddb1320c9b94551ddd063a82",
+        "4f8ca1de4f7a32fab106de4a65d306c772ac6b2925ed241bc425c71892053b4f",
+        "a3b89611b53d0f9078e20aae2986b5b89b493eab49f547e5bb88c96ffcf4c79c",
+        "e58b8b25d30254511d7bee833af795cd8841ad9bd0b976595001bc39f8a334eb",
+        "7008eaa86c25f1e9b804ea369d795aa258a9c13fd564cfc73942435d9e2331fc",
+        "a443a6f2f56fddb998c10fba07ee23e813dc9c1d5fd398a03734bbd5259fc1ab",
+        "5221350057e2c7c33b966ecc4d6a58b587003e479ae0b447af36d53fdf5c9954",
+        "997b584fae61ae2db6f7257f32c8bab5d7529e7df0d01300b91e6d58f88d1b1f"
+      ],
+      "image_sha256": "7cae39890e3f282c8a1021b3745f82f628d71ac2525e2e7f02d535812beeaab0"
+    },
+    "autoencoders.html": {
+      "characters": 2075,
+      "sha256": "60b99e45a2d52171f61a618e2da01c1311d4735a82f590a6e30cd077798d475e",
+      "paragraph_sha256": [
+        "5806aa0be2ee4821e10a4af4124d335f9fbc72517fda69fda6358373dfb81588",
+        "86cda930ace15f7fde9f24cf4b3ce3809fcad0064cf11e56c2f3902d6684e9b3",
+        "99fb2ce99e27498b62ed5ecdd4e6337de0b9377d59b45e49fa6637df3c323ef5",
+        "9d3bee02100ebec32b86f7c51a133db4077bfa1aa792f00618d18b676e48fe9f",
+        "9ebd1b40b6df88d58fa7cddd5ffc241d6f5352fe8db98e96dab43c2149bc8ce6",
+        "91b18e1e1173a234355e868e80d4d1b550bb3f3c97124d96147d087cd7926742",
+        "fa3fbf196e251bb291a18b868414f91553e693d1cb3962a26445583af6109a02",
+        "0948ea89cb6e433e6cd914f39d69b02624025132654537dfebbfc0b12f949261",
+        "706ffdf44f2bd044d40532b825e22e61057ca25bc09070c7f6f6d8489c3024f7"
+      ],
+      "image_sha256": "3dd3bfc8d6aa8829000c45c3766866424c2f79daa76d4cec35325e946c9a1153"
+    }
+  },
+  "readings": [
+    "application.html",
+    "autoencoders.html",
+    "datasets.html",
+    "how-to-use-this-book.html",
+    "index.html",
+    "read-benchmarks-bench-core.html",
+    "read-benchmarks-bench-diagnostics.html",
+    "read-benchmarks-bench-question.html",
+    "read-benchmarks-bench-reproduce.html",
+    "read-benchmarks-bench-results.html",
+    "read-benchmarks-products-raising-intrinsic-dimension-without-losing-truth.html",
+    "read-comparison-comp-core.html",
+    "read-comparison-comp-diagnostics.html",
+    "read-comparison-comp-question.html",
+    "read-comparison-comp-results.html",
+    "read-evaluation-eval-background.html",
+    "read-evaluation-eval-core.html",
+    "read-evaluation-eval-diagnostics.html",
+    "read-evaluation-eval-limits.html",
+    "read-evaluation-eval-question.html",
+    "read-evaluation-eval-results.html",
+    "read-evaluation-the-four-metrics-under-audit.html",
+    "read-folding-geometry-four-what-folding-does-to-distance-through-space.html",
+    "read-folding-geometry-geom-core.html",
+    "read-folding-geometry-geom-diagnostics.html",
+    "read-folding-geometry-geom-limits.html",
+    "read-folding-geometry-geom-question.html",
+    "read-folding-geometry-two-kinds-of-isometry.html",
+    "read-generative-gen-core.html",
+    "read-generative-gen-diagnostics.html",
+    "read-generative-gen-question.html",
+    "read-generative-gen-results.html",
+    "read-generative-gen-sampling.html",
+    "read-geodesic-geo-bridge.html",
+    "read-geodesic-geo-core.html",
+    "read-geodesic-geo-diagnostics.html",
+    "read-geodesic-geo-limits.html",
+    "read-geodesic-geo-question.html",
+    "read-intro-intro-core.html",
+    "read-intro-intro-limits.html",
+    "read-intro-intro-question.html",
+    "read-intro-intro-roadmap.html",
+    "read-linear-lin-core.html",
+    "read-linear-lin-limits.html",
+    "read-linear-lin-question.html",
+    "read-linear-lin-results.html",
+    "read-neighbor-nbr-core.html",
+    "read-neighbor-nbr-diagnostics.html",
+    "read-neighbor-nbr-limits.html",
+    "read-neighbor-nbr-question.html",
+    "read-neighbor-nbr-results.html",
+    "read-results-results-core.html",
+    "read-results-results-diagnostics.html",
+    "read-results-results-question.html",
+    "read-results-results-results.html",
+    "read-results-results-rule.html"
+  ]
+}

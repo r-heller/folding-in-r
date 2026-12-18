@@ -121,13 +121,10 @@ miura_ori <- function(nx = 6L, ny = 6L, a = 1, b = 1, alpha = pi / 3) {
 #' consecutive rows offset by half a cell, so every interior vertex has degree
 #' six and every facet is congruent.
 #'
-#' The literature's negative result on Yoshimura rigid-foldability concerns the
-#' closed CYLINDER, where circumferential closure removes the mechanism. A
-#' finite planar patch is a different object and is what this returns; the
-#' verification in tests/testthat is against the patch.
+#' This patch has free ends. Chapter 8 derives a symmetric open path.
 yoshimura <- function(nx = 6L, ny = 6L, a = 1, height = NULL) {
-  stopifnot(nx >= 1L, ny >= 1L, a > 0)
   h <- if (is.null(height)) a * sqrt(3) / 2 else height   # equilateral by default
+  .check_diamond_grid(nx, ny, a, h)
 
   idx <- function(i, j) j * (nx + 1L) + i + 1L
 
@@ -138,10 +135,7 @@ yoshimura <- function(nx = 6L, ny = 6L, a = 1, height = NULL) {
     y = jj * h
   )
 
-  # Each cell splits into two triangles. The diagonal alternates direction with
-  # the row so that the pattern is a genuine diamond tessellation rather than a
-  # sheared grid -- an unalternated diagonal gives every vertex the same
-  # orientation and the sheet cannot fold.
+  # Alternate diagonals to give every slanted edge a half-pitch run.
   facets <- list()
   for (j in 0:(ny - 1L)) for (i in 0:(nx - 1L)) {
     if (j %% 2L == 0L) {
@@ -153,49 +147,71 @@ yoshimura <- function(nx = 6L, ny = 6L, a = 1, height = NULL) {
     }
   }
 
-  cr <- list()
-  add <- function(v1, v2, assignment) {
-    cr[[length(cr) + 1L]] <<- data.frame(i = v1, j = v2, assignment = assignment,
-                                         stringsAsFactors = FALSE)
-  }
-  for (j in 0:ny) for (i in 0:(nx - 1L)) {
-    add(idx(i, j), idx(i + 1L, j),
-        if (j == 0L || j == ny) "B" else if (j %% 2L == 1L) "M" else "V")
-  }
-  for (j in 0:(ny - 1L)) for (i in 0:nx) {
-    boundary <- (i == 0L || i == nx)
-    add(idx(i, j), idx(i, j + 1L), if (boundary) "B" else "V")
-  }
-  # the alternating diagonals
-  for (j in 0:(ny - 1L)) for (i in 0:(nx - 1L)) {
-    if (j %% 2L == 0L) add(idx(i + 1L, j), idx(i, j + 1L), "M")
-    else               add(idx(i, j),      idx(i + 1L, j + 1L), "M")
-  }
-  creases <- do.call(rbind, cr)
-
+  creases <- .triangle_creases(vertices, facets)
   crease_pattern(vertices, facets, creases, "yoshimura",
                  list(nx = nx, ny = ny, a = a, height = h))
 }
 
-#' Waterbomb tessellation
-#'
-#' Deliberately not implemented. PLAN.md E2 is a go/no-go investigation into
-#' whether this tessellation admits a one-parameter rigid folding at all: a
-#' degree-6 vertex with sectors (45, 45, 90, 45, 45, 90) satisfies Kawasaki and
-#' is therefore flat-foldable AS AN ISOLATED VERTEX, which does not imply the
-#' tessellation folds without extra symmetry imposed.
-#'
-#' The hard rule from that plan is that no PATTERNS entry may exist in
-#' run-benchmark-grid.R for a pattern that cannot be built, because a grid row
-#' that silently fails is worse than a missing one. This stop() is that rule,
-#' enforced where it cannot be forgotten.
-waterbomb <- function(nx = 6L, ny = 6L, ...) {
-  stop("waterbomb() is not implemented: whether this tessellation admits a ",
-       "one-parameter rigid folding is an open question in this project, not a ",
-       "coding task. See PLAN.md E2 and scratch-waterbomb/. Until it is ",
-       "resolved the book ships one verified family plus two documented ",
-       "negative results, which is the pre-drafted outcome.",
-       call. = FALSE)
+#' Open waterbomb tessellation, using the corner and centre lattice of E2.
+#' Each cell contributes two layers. The default pitches give right isosceles
+#' faces. Unequal pitches describe a rectangular variant.
+waterbomb <- function(nx = 6L, ny = 6L, a = 1, b = a) {
+  .check_diamond_grid(nx, ny, a, b / 2)
+  if (nx < 2) stop("Waterbomb requires at least two columns.", call. = FALSE)
+  mesh <- .waterbomb_mesh(as.integer(nx), as.integer(ny), a, b)
+  cr <- .triangle_creases(mesh$vertices, mesh$facets)
+  crease_pattern(mesh$vertices, mesh$facets, cr, "waterbomb",
+                 list(nx = nx, ny = ny, a = a, b = b, height = b / 2))
+}
+
+.check_diamond_grid <- function(nx, ny, a, h) {
+  positive <- function(x) is.numeric(x) && is.null(dim(x)) &&
+    length(x) == 1L && is.finite(x) && x > 0
+  stopifnot(all(vapply(list(nx, ny, a, h), positive, logical(1))),
+            nx == floor(nx), ny == floor(ny),
+            (nx + 1) * (ny + 1) + nx * ny <= 1e6,
+            is.finite((nx + 1) * a), is.finite(2 * ny * h),
+            a / 2 > 0, a + h > a, a + h > h)
+}
+
+# A row of nx centres spans nx - 1 horizontal edges. Leave the two
+# outside half-cells open so that no vertical crease is introduced.
+.waterbomb_mesh <- function(nx, ny, a, b) {
+  corners <- expand.grid(col = 0:nx, row = 0:ny)
+  centres <- expand.grid(col = seq_len(nx) - 0.5, row = seq_len(ny) - 0.5)
+  grid <- rbind(corners, centres)
+  vertices <- cbind(x = grid$col * a, y = grid$row * b)
+  left <- seq_len(nx * ny)
+  i <- (left - 1L) %% nx
+  corner <- left + (left - 1L) %/% nx
+  mid <- nrow(corners) + left
+  inside <- i < nx - 1L
+  m <- mid[inside]
+  c0 <- corner[inside]
+  triangles <- rbind(
+    cbind(corner, corner + 1L, mid),
+    cbind(corner + nx + 2L, corner + nx + 1L, mid),
+    cbind(m, m + 1L, c0 + nx + 2L),
+    cbind(m + 1L, m, c0 + 1L)
+  )
+  facets <- lapply(seq_len(nrow(triangles)), function(k) unname(triangles[k, ]))
+  list(vertices = vertices, facets = facets)
+}
+
+.triangle_creases <- function(vertices, facets) {
+  f <- do.call(rbind, facets)
+  i <- as.vector(t(f))
+  j <- as.vector(t(f[, c(2, 3, 1)]))
+  lo <- pmin(i, j)
+  hi <- pmax(i, j)
+  key <- lo + as.double(nrow(vertices)) * (hi - 1)
+  first <- !duplicated(key)
+  shared <- duplicated(key, fromLast = TRUE)[first]
+  horizontal <- vertices[lo[first], 2] == vertices[hi[first], 2]
+  data.frame(
+    i = lo[first], j = hi[first],
+    assignment = ifelse(shared, ifelse(horizontal, "V", "M"), "B")
+  )
 }
 
 # ── Accessors ───────────────────────────────────────────────────────────────

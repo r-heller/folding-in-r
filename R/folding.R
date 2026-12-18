@@ -4,18 +4,9 @@
 # theta. It knows nothing about how the pattern was constructed; patterns.R
 # knows nothing about folding.
 #
-# THETA IS A PARAMETER, NOT AN ANGLE. It runs on [0, 1]: 0 is the flat sheet
-# and 1 is the flat-folded state, where the sheet has collapsed onto itself. The
-# glossary already says this -- "the parameter of the folding map ... not an
-# angle read off a figure" -- and the alternative is worse in two ways. A
-# dihedral angle is family-specific and its valid range depends on the cell
-# parameters (a Miura with acute angle alpha folds flat at corrugation angle
-# alpha, so [0, 1.4] is not a legal sweep for alpha = pi/3), and a normalised
-# parameter makes Miura, Yoshimura and any later family directly comparable at
-# equal fold fraction. The dihedral angles are derived and returned in `rho`.
-#
-# The sweep in scripts/run-benchmark-grid.R was [0, 1.4], inherited from an
-# accordion-fold stand-in that no longer exists. It is corrected to this scale.
+# theta runs from the flat sheet to a family-specific endpoint. Miura
+# reaches collapse. The triangular sheets stop on an open circular arc.
+# Neither absolute curvature nor benchmark difficulty is matched by theta.
 #
 # HOW THE FOLDINGS ARE DERIVED. Not by rotating facets about creases and hoping
 # the placement closes -- by writing down the folded vertex positions with
@@ -33,20 +24,20 @@ folded_pattern <- function(pattern, theta, vertices3, rho) {
 
 fold <- function(pattern, theta) {
   stopifnot(inherits(pattern, "crease_pattern"))
-  if (theta < 0 || theta > 1) {
-    stop("theta is the folding parameter and runs on [0, 1]: 0 is the flat ",
-         "sheet, 1 the flat-folded state. Got ", theta,
-         ". If you meant a dihedral angle, see the glossary -- they are not the ",
-         "same thing and conflating them is the error this book already made ",
-         "once.", call. = FALSE)
+  if (!is.numeric(theta) || !is.null(dim(theta)) || length(theta) != 1L ||
+      !is.finite(theta) || theta < 0 || theta > 1) {
+    stop("theta is the folding parameter and must be a scalar in [0, 1].",
+         call. = FALSE)
   }
   v3 <- switch(
     pattern$family,
     miura     = .fold_miura(pattern, theta),
-    yoshimura = .fold_yoshimura(pattern, theta),
+    yoshimura = ,
+    waterbomb = .diamond_vertices(pattern$vertices, .diamond_geometry(pattern, theta)),
     stop("no folding map for family '", pattern$family, "'", call. = FALSE)
   )
-  folded_pattern(pattern, theta, v3, .dihedrals(pattern, v3))
+  rho <- if (theta == 0) rep(pi, nrow(pattern$creases)) else .dihedrals(pattern, v3)
+  folded_pattern(pattern, theta, v3, rho)
 }
 
 # ── Miura ───────────────────────────────────────────────────────────────────
@@ -102,67 +93,36 @@ fold <- function(pattern, theta) {
   )
 }
 
-# ── Yoshimura ───────────────────────────────────────────────────────────────
-#
-# Every facet is a triangle, so facet rigidity is equivalent to edge-length
-# preservation alone -- there is no angle condition to impose and no planarity
-# to check. Take the folded placement
-#
-#     x = i a + (j mod 2) a/2,   y = j Ly,   z = (j mod 2) H,
-#
-# corrugating across the rows. The horizontal edges keep length a with no
-# contraction. Both the zigzag and the diagonal edges give the same condition,
-#
-#     (a/2)^2 + Ly^2 + H^2 = a^2,   i.e.   Ly^2 + H^2 = 3a^2/4,
-#
-# for the equilateral patch, and in general Ly^2 + H^2 = h^2 with h the row
-# height. Writing Ly = h cos(psi), H = h sin(psi) solves it identically, psi
-# runs on [0, pi/2], and theta = 2 psi / pi.
-#
-# The literature's negative result about Yoshimura rigid-foldability is about
-# the closed CYLINDER, where circumferential closure removes the mechanism. A
-# finite planar patch has free boundary and is a different object.
-# ── Yoshimura: WITHDRAWN, and why ───────────────────────────────────────────
-#
-# No certified one-parameter rigid folding of this pattern in which all three
-# crease families fold. Two were derived, implemented and verified here, and
-# each leaves one family flat:
-#
-#   z = (i mod 2) H            horizontals and one slanted family fold;
-#                              19 of 25 diagonals sit at rho = pi.
-#   z = ((i + j) mod 2) H      horizontals and the diagonals fold;
-#                              17 of 20 of the other slanted family sit at pi.
-#
-# Both are exact rigid foldings -- facet isometry 7.8e-16 across the whole theta
-# sweep, flat at theta = 0 -- which is exactly what makes this worth recording
-# rather than quietly patching. A folding that leaves a family flat is a folding
-# of a DIFFERENT, coarser pattern: fuse the facets across the unfolded creases
-# and what remains is a parallelogram tessellation. It is a Miura wearing the
-# Yoshimura's crease pattern, and shipping it as a second, independent family
-# would have been a claim about pattern variety that the geometry does not
-# support.
-#
-# The first version of this function shipped for three days and was worse: a
-# plain accordion pleat. It passed the facet-isometry test perfectly, because a
-# pleat IS a rigid folding, and it passed Kawasaki, because the flat pattern was
-# never the problem. What caught it was deriving the mountain/valley assignment
-# from the folded geometry and testing Maekawa on the result -- 12 of 16
-# interior vertices failed. An isometry test alone cannot tell a fold from a
-# pleat; a Maekawa test on derived labels can.
-#
-# So the pattern is withdrawn from the benchmark on the same rule the waterbomb
-# was: no PATTERNS entry may exist for a pattern that cannot be built. The book
-# ships ONE verified family and two documented kinematics results, which is a
-# smaller book and a true one. E1's decisive arms swept miura_ori only, so
-# nothing downstream of this depends on it.
-.fold_yoshimura <- function(pattern, theta) {
-  stop("no rigid folding of the Yoshimura pattern is certified in which all ",
-       "three crease families fold. Two were derived and each leaves one ",
-       "family flat, which makes the folded object a parallelogram ",
-       "tessellation rather than a diamond one -- a Miura in this pattern's ",
-       "clothing. See the note above this function and PLAN.md R1-1. Until it ",
-       "is resolved the book ships one verified family plus two documented ",
-       "negative results.", call. = FALSE)
+# Chapter 8 places horizontal chords on coaxial circles. Alternating rows
+# shift by half a pitch. Their axial separation compensates for the sagitta,
+# keeping both slant lengths fixed while all three crease directions turn.
+# Half the turning angle between successive horizontal chords. The
+# three bounds keep the seam open, the rise positive and chords minor.
+.diamond_geometry <- function(pattern, theta) {
+  p <- pattern$params
+  square_grid <- pattern$family == "waterbomb"
+  h <- p$height
+  span <- p$nx + if (square_grid) 0 else 0.5
+  beta <- theta * 0.9 * min(pi / span, 2 * atan2(h, p$a / 2), pi / 2)
+  ratio <- (p$a / 2 * tan(beta / 2)) / h
+  rise <- h * sqrt((1 - ratio) * (1 + ratio))
+  list(a = p$a, h = h, span = span, beta = beta, rise = rise)
+}
+
+# Half-angle form of R * (cos(angle) - 1) avoids cancellation near flat.
+.arc <- function(q, g) {
+  if (g$beta == 0) return(cbind(x = q * g$a, z = 0))
+  u <- (q - g$span / 2) * g$beta
+  cbind(
+    x = g$a * (g$span / 2 + sin(2 * u) / (2 * sin(g$beta))),
+    z = -g$a * (sin(u) / sin(g$beta)) * sin(u)
+  )
+}
+
+.diamond_vertices <- function(v, g) {
+  if (g$beta == 0) return(cbind(v, z = 0))
+  arc <- .arc(v[, 1] / g$a, g)
+  cbind(x = arc[, 1], y = (v[, 2] / g$h) * g$rise, z = arc[, 2])
 }
 
 # ── Derived quantities ──────────────────────────────────────────────────────

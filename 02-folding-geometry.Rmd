@@ -2,7 +2,7 @@
 
 <!-- page-provenance:start -->
 ::: {.page-provenance}
-*R. Heller · Date: 2026-07-29 · Last changed: 2026-08-31*
+*R. Heller · Date: 2026-07-29 · Last changed: 2026-12-18*
 :::
 <!-- page-provenance:end -->
 
@@ -364,6 +364,11 @@ wrong. Both were caught, both are cheap to state, and both generalise past
 origami.
 
 ### An isometry test cannot tell a fold from a pleat
+
+> **What changed.** The old pleat below motivated the all-crease test in
+> [Chapter 8](#bench-open). The open Yoshimura and waterbomb
+> sheets now pass that test. For both, $\theta=1$ leaves an open seam.
+> The collapse at one described above is specific to Miura.
 
 A second pattern family, the Yoshimura, shipped for three days with a folding
 that was not one. It folded its horizontal creases and left every diagonal at

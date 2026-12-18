@@ -5,7 +5,8 @@
 
 PATTERNS <- list(
   miura     = function(n = 5L) miura_ori(n, n),
-  yoshimura = function(n = 5L) yoshimura(n, n)
+  yoshimura = function(n = 5L) yoshimura(n, n),
+  waterbomb = function(n = 5L) waterbomb(n, n)
 )
 
 test_that("the contract is satisfied", {
@@ -46,14 +47,15 @@ test_that("facets are simple, counter-clockwise, and tile the sheet", {
     expected <- switch(
       nm,
       miura     = with(p$params, nx * ny * a * b * sin(alpha)),
-      yoshimura = with(p$params, nx * ny * a * height)
+      yoshimura = with(p$params, nx * ny * a * height),
+      waterbomb = with(p$params, (nx - 0.5) * ny * a * b)
     )
     expect_equal(sum(area), expected, tolerance = 1e-12, info = nm)
   }
 })
 
 test_that("every facet is congruent to every other", {
-  # Both families tile with a single cell shape. If this ever fails, the
+  # All three patterns tile with a single cell shape. If this ever fails, the
   # sampler's area weighting and the isometry argument both need revisiting.
   for (nm in names(PATTERNS)) {
     p <- PATTERNS[[nm]]()
@@ -144,8 +146,19 @@ test_that("miura_ori is congruent across the alpha range the book sweeps", {
   }
 })
 
-test_that("waterbomb refuses to be built", {
-  # PLAN.md E2's hard rule: no pattern may exist that cannot be folded. A grid
-  # row that silently fails is worse than a missing one.
-  expect_error(waterbomb(), "not implemented")
+test_that("waterbomb matches E2 including the free boundary", {
+  source("../../experiments/e2-waterbomb/wb-b.R", local = TRUE)
+  p <- waterbomb(5L, 5L)
+  old <- wb_tess_B(5L, 5L)
+  key <- function(f) sort(vapply(f, function(v) paste(sort(v), collapse = "-"), ""))
+  expect_equal(unname(p$vertices), old$vertices)
+  expect_identical(key(p$facets), key(old$facets))
+  expect_equal(nrow(p$creases), 150L)
+  expect_length(interior_vertices(p), 31L)
+  for (v in interior_vertices(p)) {
+    expect_equal(sort(sector_angles(p, v) * 180 / pi), c(rep(45, 4), 90, 90))
+  }
+  expect_error(waterbomb(1, 3), "two columns")
+  expect_error(yoshimura(3, 3, height = 0))
+  expect_error(waterbomb(2.5, 4))
 })

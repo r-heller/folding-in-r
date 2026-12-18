@@ -8,6 +8,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Open Yoshimura and waterbomb paths, geometric checks and a 20-seed
+  PCA comparison with flat, folded and axial views in Chapter 8.
+  The archived Miura and product grids retain their original scope.
+
 - Repository structure, `renv` project, and build configuration.
 - Bookdown configuration for HTML (`bs4_book`), PDF (xelatex) and EPUB.
 - Style assets: Hugo Coder palette, Inter and JetBrains Mono, LaTeX preamble.

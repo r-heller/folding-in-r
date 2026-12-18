@@ -2,7 +2,7 @@
 
 <!-- page-provenance:start -->
 ::: {.page-provenance}
-*R. Heller · Date: 2026-07-29 · Last changed: 2026-08-30*
+*R. Heller · Date: 2026-07-29 · Last changed: 2026-12-18*
 :::
 <!-- page-provenance:end -->
 
@@ -12,7 +12,8 @@
 
 | Symbol | Meaning |
 |---|---|
-| $\theta$ | Folding parameter; the difficulty axis. $\theta = 0$ is the flat sheet |
+| $\theta$ | Path fraction from flat to the endpoint for each pattern |
+| $\beta$, $s$, $w$ | Half the turn per pitch, chord sagitta and axial row spacing in [Chapter 8](#bench-open) |
 | $\rho$ | Dihedral angle at a crease. $\rho = \pi$ when $\theta = 0$; derived from $\theta$, not a second name for it |
 | $a, b, \alpha$ | Miura-ori cell parameters |
 | $M, V$ | Mountain and valley creases |

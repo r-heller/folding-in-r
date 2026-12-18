@@ -58,16 +58,8 @@ if (!is.na(shard) && merge_only) {
 
 source("_common.R")   # BENCH_SEEDS, N_SEEDS
 
-# No waterbomb row. PLAN.md E2's hard rule: no PATTERNS entry may exist for a
-# pattern that cannot be built, because a grid row that silently fails is worse
-# than a missing one. Whether the waterbomb tessellation admits a one-parameter
-# rigid folding is an open question, not a coding task -- waterbomb() stops with
-# a message saying so, and this list will gain a third row if and only if that
-# question is answered yes.
-# One family. The waterbomb has no certified folding (E2); the Yoshimura has
-# two, and each leaves a crease family flat, which makes the folded object a
-# parallelogram tessellation rather than a diamond one (PLAN.md R1-1). The rule
-# is the same in both cases: no entry here for a pattern that cannot be built.
+# Reproduce the original Miura grid. Chapter 8 runs a separate paired study
+# of the open triangular sheets without changing this experiment.
 PATTERNS <- list(
   miura = function() miura_ori(6, 6)
 )

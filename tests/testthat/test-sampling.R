@@ -22,11 +22,6 @@
 # PATTERN_GRID lookups for the two withdrawn families: PATTERN_GRID now names
 # only what the book ships, and a candidate here is meant to drop out because
 # fold() refuses it, not because a constant lookup returned NULL.
-# Only the Miura folds now: the waterbomb has no certified folding (E2) and the
-# Yoshimura was withdrawn (PLAN.md R1-1). Both drop out here rather than being
-# named and skipped, which is what lets this file survive either outcome. Two
-# Miura shapes are swept in their place so the loops below still vary the
-# geometry rather than testing one object twice.
 sampling_patterns <- function() {
   candidates <- list(
     miura       = function() miura_ori(PATTERN_GRID$miura[["nx"]],
@@ -35,14 +30,7 @@ sampling_patterns <- function() {
     yoshimura   = function() yoshimura(6L, 6L),
     waterbomb   = function() waterbomb(4L, 4L)
   )
-  out <- list()
-  for (fam in names(candidates)) {
-    p <- try(candidates[[fam]](), silent = TRUE)
-    if (!inherits(p, "crease_pattern")) next
-    if (inherits(try(fold(p, 0.8), silent = TRUE), "try-error")) next
-    out[[fam]] <- p
-  }
-  out
+  lapply(candidates, function(build) build())
 }
 
 # Shoelace area of one polygon, independent of .fan_triangles().
@@ -99,12 +87,7 @@ chart_diameter <- function(pattern) {
 
 test_that("the patterns this file samples exist and fold", {
   pats <- sampling_patterns()
-  # If a pattern silently dropped out, every loop below would iterate over a
-  # shorter list and pass by testing less. Two must survive.
-  expect_true(all(c("miura", "miura_steep") %in% names(pats)))
-  expect_gte(length(pats), 2L)
-  # And the withdrawn families must really be absent, not quietly present.
-  expect_false(any(c("yoshimura", "waterbomb") %in% names(pats)))
+  expect_setequal(names(pats), c("miura", "miura_steep", "yoshimura", "waterbomb"))
   for (p in pats) expect_s3_class(p, "crease_pattern")
 })
 
