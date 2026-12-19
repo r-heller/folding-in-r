@@ -446,7 +446,7 @@ The rest is checked by the suite, which runs on every push:
 - `test-artefacts.R` — *"a chapter cannot render against a run it was not written
   against"*.
 
-Run them with `Rscript tests/testthat.R` from the repository root.
+To run these tests, execute `Rscript tests/testthat.R` from the repository root.
 
 ## Further reading {#lin-reading}
 

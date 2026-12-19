@@ -212,9 +212,8 @@ contraction of distances until neighbour identity changes.
 Every one of the four takes a distance matrix and does not care where it came
 from. That is the lever.
 
-- **ambient** — Euclidean distance in $\mathbb{R}^3$ between the points as
-  observed. This is what PCA, MDS, t-SNE and UMAP actually consume, and what
-  essentially every published evaluation uses [@espadoto2021survey].
+- **ambient** — Euclidean distance in $\mathbb{R}^3$ between the observed points. This distance is used by PCA, MDS, t-SNE
+  and UMAP and in virtually all published evaluations [@espadoto2021survey].
 - **chart** — Euclidean distance in the exact two-dimensional truth. On this
   construction that *is* the geodesic distance on the folded surface, exactly
   and not as an estimate.

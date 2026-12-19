@@ -588,9 +588,9 @@ what measures it rather than assuming it.
 
 Every claim above is an assertion in the suite, which runs on every push:
 
-- `tests/testthat/test-sampling.R` — area-uniformity against an independent
-  shoelace computation, points lying in the facet they claim and on the folded
-  surface, seed reproducibility, and the RNG-stream restore.
+- `tests/testthat/test-sampling.R` — area-uniformity assessed against an independent shoelace calculation, location of the points within their
+  assigned facets and on the folded surface, reproducibility for a given seed and restoration of the RNG
+  stream.
 - `tests/testthat/test-folding.R` — facet isometry over the $\theta$ sweep and
   the $\alpha$ range, the derived dihedral contract, and the absence of
   self-intersection.

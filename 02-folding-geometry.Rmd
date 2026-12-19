@@ -530,7 +530,7 @@ Every claim above is an assertion in the test suite, and the suite runs on every
 push:
 
 - `tests/testthat/test-folding.R` — facet isometry across the $\theta$ sweep and
-  the $\alpha$ range, no self-intersection, the dihedral contract.
+  the $\alpha$ range, absence of self-intersection and the dihedral contract.
 - `tests/testthat/test-patterns.R` — congruence, Kawasaki, Maekawa, vertex
   degree.
 - `tests/testthat/test-crease-assignment.R` — the mountain/valley derivation
@@ -539,7 +539,7 @@ push:
 - `tests/testthat/test-contraction.R` — $\sin(\rho/2)$ and the floating-point
   floor.
 
-Run them with `Rscript tests/testthat.R` from the repository root.
+To run these tests, execute `Rscript tests/testthat.R` from the repository root.
 
 ## Further reading {#geom-reading}
 

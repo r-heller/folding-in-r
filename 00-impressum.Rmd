@@ -21,7 +21,9 @@ This is a living document. The version you are reading was rendered on
 
 ## VG WORT and your privacy {#vg-wort .unnumbered}
 
-When you open a measured article in this online book, your browser requests a one-pixel image from Verwertungsgesellschaft WORT (VG WORT). VG WORT uses the METIS count to determine remuneration for online texts. The image identifies the article. Its request sends your IP address, the time of access and browser information to VG WORT. The referring address can include the page path and query parameters, so please keep personal information out of links to this book.
+When you open a measured article in this online book, your browser requests a one-pixel image from Verwertungsgesellschaft WORT (VG WORT). VG WORT uses the METIS count to determine remuneration for online texts. The image identifies the article. Its request sends your IP address, the time of access and browser information to VG WORT.
+
+With JavaScript enabled, your browser may send the public page path to VG WORT as a referrer when you open the article at its canonical HTTPS address. The image request excludes query parameters and fragments from the referrer. If you follow a link with a query string, use a different address or disable JavaScript, the referrer contains at most the site’s origin (scheme, host and port).
 
 VG WORT describes the use of a session cookie to detect repeated requests and prevent misuse. You can restrict cookies or block the image in your browser and still read the text. Reading a downloaded PDF or EPUB does not load the counting image.
 

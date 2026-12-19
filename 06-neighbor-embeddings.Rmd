@@ -561,8 +561,7 @@ cannot ask [@espadoto2021survey].
 - `scripts/run-part2-sweeps.R` → `data/processed/part2-sweeps.rds`, the $k$
   sweep at three fixed $\theta$.
 - `scripts/measure-seed-budget.R` → `data/processed/seed-budget.rds`.
-- `tests/testthat/test-methods.R` asserts the unseeded refusal, the
-  seed-to-seed variation of `Rtsne` and `uwot`, and the `umap::umap`
+- `tests/testthat/test-methods.R` checks rejection of unseeded calls, variation between seeds for `Rtsne` and `uwot`, and the `umap::umap`
   behaviour above.
 
 Each script's header declares the artefact it writes, and

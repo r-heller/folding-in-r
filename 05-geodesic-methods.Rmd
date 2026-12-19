@@ -650,10 +650,10 @@ The claims the chapter rests on are assertions in the test suite:
 - `tests/testthat/test-metrics.R` — `reference_dist()`'s three geometries, the
   neighbourhood graph's connectivity repair, and the shortest paths against a
   reference implementation.
-- `tests/testthat/test-methods.R` — the registry contract, including that a
-  stochastic method called without a seed is an error.
+- `tests/testthat/test-methods.R` — the registry contract, including the requirement that invoking a stochastic method without a seed raises an
+  error.
 
-Run them with `Rscript tests/testthat.R` from the repository root.
+To run these tests, execute `Rscript tests/testthat.R` from the repository root.
 
 ## Further reading {#geo-reading}
 

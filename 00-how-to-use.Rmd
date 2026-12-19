@@ -79,9 +79,9 @@ can be traced to the run that generated it.
 Five callout classes are defined in `style/style.css`, each with a LaTeX
 fallback so they survive into the PDF.
 
-- `boxinfo` — context a reader can skip without losing the thread.
-- `boximportant` — a result that is easy to misread, or a default that will bite.
-- `boxquestion` — something to try, with the answer available in the sources.
+- `boxinfo` — additional context that can be omitted without affecting the argument.
+- `boximportant` — a result prone to misinterpretation or a default setting that will cause problems.
+- `boxquestion` — an exercise for which the answer is available in the source files.
 - `boxreport` — an aside on provenance, attribution or the state of the
   literature.
 - `boxempty` — an unadorned block, no icon and no colour. It carries the

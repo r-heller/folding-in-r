@@ -98,8 +98,7 @@ matrix under test enters the assignment.
 Two caveats belong in the chapter rather than in a footnote, because both bound
 what a per-label result can mean.
 
-- The assignment is made in gene-expression space — the same space the
-  embeddings are computed from. It is independent of the *embedding*, which is
+- Assignment takes place in the same gene-expression space from which the embeddings are calculated. It is independent of the *embedding*, which is
   the circularity that would matter here, but it is not an independent
   measurement of cell identity, and the chapter should not describe it as
   ground truth. The book reserves that phrase for the crease patterns, where it
