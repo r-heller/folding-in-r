@@ -119,7 +119,7 @@
 <h1>Ground truth and the evaluators — The four metrics under audit</h1><nav aria-label="Book and chapter downloads" class="book-downloads book-downloads--unified"><div class="book-download-group"><span class="book-download-label">Entire book</span><a aria-label="Download entire book as PDF" download="" href="folding-in-r.pdf" title="Download entire book as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download entire book as EPUB" download="" href="folding-in-r.epub" title="Download entire book as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div><div class="book-download-group"><span class="book-download-label">This chapter</span><a aria-label="Download this chapter as PDF" download="" href="downloads/chapters/evaluation.pdf" title="Download this chapter as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download this chapter as EPUB" download="" href="downloads/chapters/evaluation.epub" title="Download this chapter as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div></nav>
 <nav aria-label="Article navigation"><a href="evaluation.html">9 Ground truth and the evaluators</a> · <a href="read-evaluation-eval-background.html">Previous article</a> · <a href="read-evaluation-eval-core.html">Next article</a></nav><!-- page-provenance:start -->
 <div class="page-provenance">
-<p><em>R. Heller · Date: 2026-07-29 · Last changed: 2026-09-07</em></p>
+<p><em>R. Heller · Date: 2026-07-29 · Last changed: 2026-12-19</em></p>
 </div>
 <!-- page-provenance:end -->
 <div data-editorial-body="" class="article-reading"><div class="section level2" id="the-four-metrics-under-audit" number="9.3.2">
@@ -172,9 +172,8 @@ contraction of distances until neighbour identity changes.</p>
 from. That is the lever.</p>
 <ul>
 <li>
-<strong>ambient</strong> — Euclidean distance in <span class="math inline">\(\mathbb{R}^3\)</span> between the points as
-observed. This is what PCA, MDS, t-SNE and UMAP actually consume, and what
-essentially every published evaluation uses <span class="citation">(<a href="references.html#ref-espadoto2021survey">4</a>)</span>.</li>
+<strong>ambient</strong> — Euclidean distance in <span class="math inline">\(\mathbb{R}^3\)</span> between the observed points. This distance is used by PCA, MDS, t-SNE
+and UMAP and in virtually all published evaluations <span class="citation">(<a href="references.html#ref-espadoto2021survey">4</a>)</span>.</li>
 <li>
 <strong>chart</strong> — Euclidean distance in the exact two-dimensional truth. On this
 construction that <em>is</em> the geodesic distance on the folded surface, exactly
@@ -323,7 +322,7 @@ they are not answering the same question.</p>
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Folding in R</strong>: Origami, Manifolds, and Dimension Reduction" was written by R. Heller. It was last built on 2026-12-18.</p>
+<p>"<strong>Folding in R</strong>: Origami, Manifolds, and Dimension Reduction" was written by R. Heller. It was last built on 2026-12-19.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
