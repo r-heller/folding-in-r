@@ -8,7 +8,7 @@ const fs=require('node:fs/promises'),path=require('node:path'),http=require('nod
   const page=await browser.newPage({viewport:{width:1440,height:1000}});
   page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(/(?:met\.)?vgwort\.de/i.test(r.url()))tracking.push(r.url())});
   await page.goto(base,{waitUntil:'networkidle'});
-  await page.locator('#mode-switch').click();assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
+  await page.locator('.cttir-mode-button').click();await page.locator('#cttir-mode-panel [data-bs-theme-value="dark"]').click();assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
   await page.reload({waitUntil:'networkidle'});assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
   await page.locator('#search').fill('Miura');await page.locator('.aa-suggestion').first().waitFor();assert.ok(await page.locator('.aa-suggestion').count());
   await page.locator('#search').fill('');
